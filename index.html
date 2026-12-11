@@ -12,8 +12,10 @@ section{background:var(--card);border-radius:14px;padding:16px;margin:16px 0}
 h1{font-size:1.5em}h2{font-size:1.2em;margin:0 0 6px}p{margin:6px 0}
 button,input[type=file]{font:inherit;width:100%;padding:16px;margin:8px 0;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:var(--acf);font-weight:700}
 input[type=file],select,input[type=number],textarea{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--fg)}
-input[type=range]{width:100%;height:36px}
-input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
+input[type=range]{width:100%;height:48px;margin:4px 0}
+input[type=checkbox]{width:28px;height:28px;vertical-align:middle;flex:0 0 auto;margin:0}
+/* Pe telefon, rândul cu bifa (eticheta întreagă) are cel puțin 48 de pixeli, ca să se atingă ușor cu degetul. */
+label:has(>input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:48px}
 label{display:block;font-weight:700;margin-top:12px}
 :focus-visible{outline:4px solid var(--fg);outline-offset:2px}
 [hidden]{display:none!important}button.pv{width:auto;padding:6px 14px;margin:2px 0 10px;font-size:.85em}dialog{max-width:92vw;max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border:3px solid var(--ac);border-radius:14px;padding:16px}dialog::backdrop{background:#000a}h4{margin:14px 0 4px}#st{min-height:4.6em;font-weight:700;padding:12px;border:2px dashed var(--ac);border-radius:12px}
