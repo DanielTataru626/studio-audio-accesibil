@@ -11,3 +11,4 @@ Surse și licențe:
 - storage.googleapis.com/magentadata/js/checkpoints/ddsp/tenor_saxophone: modelul DDSP de saxofon tenor (Google Magenta), licența Apache 2.0.
 - cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0: TensorFlow.js, licența Apache 2.0.
 - cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1: lamejs, pentru salvarea în MP3, licența LGPL 3.0.
+- smpldsnds.github.io/drum-machines: tobele aparatelor Roland TR-808 și LinnDrum LM-2, colecția publicată ca domeniu public (public domain); țin locul tobelor din „tobe-noi” pe telefon și pe site.
