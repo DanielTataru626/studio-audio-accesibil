@@ -42,7 +42,8 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <p>Aceste două alegeri se folosesc la toate butoanele care descarcă: melodia, înregistrările, rezultatul final și versiunea frumoasă.</p>
 <label for="sfmt">Formatul fișierului</label><select id="sfmt"><option value="mp3">MP3, 320 kbps: fișier mic, bun de trimis pe WhatsApp sau pe e-mail</option><option value="wav">WAV: calitate întreagă, fișier mare</option></select>
 <label for="slufs">Volumul final</label><select id="slufs"><option value="14">Potrivit pentru YouTube și Spotify: −14 LUFS, cu vârfurile sub −1,5 dB</option><option value="0">Neschimbat, cum se aude în aplicație</option></select>
-<p>LUFS este tăria pe care o măsoară YouTube și Spotify. O melodie mai tare decât −14 LUFS o dau ei mai încet, iar una mai slabă rămâne slabă; la −14 LUFS se aude exact cum ai făcut-o.</p></section>
+<p>LUFS este tăria pe care o măsoară YouTube și Spotify. O melodie mai tare decât −14 LUFS o dau ei mai încet, iar una mai slabă rămâne slabă; la −14 LUFS se aude exact cum ai făcut-o.</p>
+<div id="shrw" hidden><p>Pe telefon, după ce salvezi un fișier, îl poți trimite direct: pe WhatsApp, pe e-mail, în Drive sau în altă aplicație.</p><button type="button" id="shr">Trimite ultimul fișier salvat</button></div></section>
 
 <section aria-labelledby="a15"><h2 id="a15">Cântă oricine</h2>
 <p>Această secțiune este pentru oricine vrea să cânte, chiar dacă crede că nu are voce sau talent. Aplicația te înregistrează, îți corectează notele false și îți face vocea mai frumoasă, dar vocea rămâne a ta, ca să te recunoști. Nu trebuie să știi nimic despre muzică.</p>
@@ -98,6 +99,9 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <div data-r="rlv|Cât de tare se aud tobele|0|150|5|80| la sută|100 înseamnă că tobele sunt cam la fel de tari ca melodia."></div>
 <div data-r="alv|Cât de tare se aude acompaniamentul, adică basul și acordurile|0|150|5|70| la sută|0 înseamnă doar tobe. 100 înseamnă un acompaniament plin, dar tot mai încet decât vocea."></div>
 <p>Tobele sunt din pachetele gratuite MusicRadar SampleRadar, din dosarul „tobe-noi”: aparate de tobe (Roland TR-8, Jomox Airbase 99) și lovituri de electro house, inclusiv percuțiile și cinelele. Le poți folosi în muzica ta, dar nu se pot da mai departe ca mostre, deci stau doar pe acest calculator. Pe telefon și pe site, în locul lor se folosesc tobe libere: aparatele Roland TR-808 și LinnDrum LM-2 (domeniul public), plus setul electronic Sonic Pi și percuțiile VCSL. Dacă pui mostrele tale în dosarul „samples”, ele au întâietate. Ce lipsește, aplicația face prin sinteză.</p>
+<div id="smweb" hidden><p>Pe telefon și pe site, mostrele tale de tobe le alegi de aici. Numele fișierului spune ce tobă este: kick, snare, clap, hihat, hihat-open, rim, tom, conga, bongo, shaker, tambourine, cowbell, crash, impact, darbuka-low sau darbuka-high (de exemplu kick.wav sau snare-2.mp3). Le țin minte în aplicație, pe acest dispozitiv, și au întâietate față de tobele libere.</p>
+<label for="smf">Adaugă mostrele tale de tobe (poți alege mai multe fișiere deodată)</label><input type="file" id="smf" multiple accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a">
+<button type="button" id="smls">Ce mostre am adăugat?</button> <button type="button" id="smdel">Șterge mostrele mele</button></div>
 <label for="kks">Toba mare</label><select id="kks"><option value="m">Din mostre: întâi dosarul „samples”, apoi „tobe-noi”</option><option value="club">Creată de aplicație: de club și house, cu atac clar</option><option value="deep">Creată de aplicație: adâncă, cu sub-bas lung</option><option value="tight">Creată de aplicație: scurtă și strânsă, ca o tobă reală</option></select>
 <label for="jsx">Saxofon</label><select id="jsx"><option value="1">Da: în locurile fără voce, adică la început, la mijloc și la final, cu ritornele și improvizații</option><option value="2">Da, și răspunsuri scurte între frazele vocii</option><option value="0">Fără saxofon</option></select>
 <label for="jsxs">Sunetul saxofonului</label><select id="jsxs"><option value="d">Expresiv: îl cântă un model neuronal mic de saxofon tenor (DDSP), cu legături între note</option><option value="m">Mostre înregistrate de saxofon tenor (MTG), cu sunet mai clar</option></select>
@@ -402,6 +406,9 @@ const RSL=u=>{try{const x=new URL(u);return(location.protocol==='file:'?AIU+'/':
 async function rfetch(u,o){const l=RSL(u);if(l){try{const r=await fetch(l,o);if(r.ok)return r}catch(e){if(o&&o.signal&&o.signal.aborted)throw e}}return fetch(u,o)}
 // adresa de folosit pentru un fișier care nu se cere cu fetch (scriptul TensorFlow.js, modelul DDSP): copia locală dacă există, altfel cea de pe internet
 async function rUrl(u){const l=RSL(u);if(l){try{const r=await fetch(l);if(r.ok)return l}catch(e){}}return u}
+// Ce spun când separarea cu inteligență artificială nu a mers: pe laptop, cu pagina locală, e vorba de server; pe site și pe telefon, de modelul din aplicație.
+const AIWEB=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const AIL=dupa=>AIWEB?'Separarea cu inteligență artificială din aplicație nu a mers acum: pe telefon are nevoie de acces la placa video și, prima dată, de descărcarea modelului de 86 MB.':'Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou'+dupa+'.';
 function aiTxt(){const t=!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':AINO?'Pe acest telefon, browserul nu lasă aplicația să folosească placa video, iar pe procesor separarea cu inteligență artificială ar dura peste o jumătate de oră. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta. Cu Chrome actualizat, pe un telefon mai nou, poate merge.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
 async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),1500),r=await fetch(AIU+'/api/ping',{cache:'no-store',signal:c.signal});clearTimeout(tm);AIok=r.ok&&!!(await r.json()).ai}catch(e){AIok=false}aiTxt();return AIok||brOk()}
 // Trimite melodia la server, așteaptă separarea și întoarce {acapela, negativ, faraTobe} ca AudioBuffer, la aceeași rată ca melodia. null dacă nu merge.
@@ -413,7 +420,7 @@ async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=ne
 // Modelul (86 MB, greutățile păstrate pe jumătate de mărime, calculul la precizie întreagă) se descarcă o singură dată și rămâne în telefon (lucrătorul din fundal îl ține minte).
 // Versiunea 2 a modelului: atenția se calculează pe bucăți și ultimele straturi fac doar vocea (același rezultat, mult mai puțină memorie).
 // Pe telefon merge doar cu placa video (WebGPU): pe procesorul telefonului ar dura peste o jumătate de oră și ar cere prea multă memorie.
-const BRM='model-voce/htdemucs-voce-v2.onnx',ORTD='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',BRSEG=343980,BRN=4096,BRH=1024,BRF=2048,BRT=336;
+const BRM='model-voce/htdemucs-voce-tobe.onnx',ORTD='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',BRSEG=343980,BRN=4096,BRH=1024,BRF=2048,BRT=336;
 let BRS=null,BRORT=null,BREP='',BRP=null;
 const brOk=()=>typeof WebAssembly==='object'&&typeof fetch==='function'&&!(AINO&&!navigator.gpu);
 // FFT complex, radix 2, pe loc (semnul minus = directă, plus = inversă fără împărțire)
@@ -452,8 +459,9 @@ async function brSession(){if(BRS)return BRS;if(BRP)return BRP;BRP=(async()=>{
  if(!BRS)throw err||new Error('sesiune');BRORT=ort;
  try{const c=await caches.open('sa-sunete-1');for(const k of await c.keys())if(/\/model-voce\//.test(k.url)&&!k.url.endsWith(BRM))await c.delete(k)}catch(e){}
  return BRS})();try{return await BRP}catch(e){BRP=null;throw e}}
-// Separă vocea din b (AudioBuffer). Întoarce {acapela, negativ, faraTobe:null}, la rata și lungimea melodiei, sau null dacă nu merge.
-async function brSep(b,ce){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br')return aiMem.get(key).r;
+// Separă vocea din b (AudioBuffer). Întoarce {acapela, negativ, faraTobe}, la rata și lungimea melodiei, sau null dacă nu merge.
+// tobe=true: modelul dă și tobele, iar faraTobe = melodia fără tobe (voce, bas și restul), ca la server; altfel faraTobe este null (nu mai țin încă o melodie în memorie).
+async function brSep(b,ce,tobe){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br'&&(!tobe||aiMem.get(key).r.faraTobe))return aiMem.get(key).r;
  try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în aplicație. Pregătesc modelul.',true);await tick();
   const s=await brSession(),ort=BRORT,SR=44100;
   let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
@@ -463,6 +471,7 @@ async function brSep(b,ce){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br
   const W=new Float32Array(BRSEG),hS=BRSEG>>1;for(let i=0;i<BRSEG;i++)W[i]=i<hS?(i+1):(BRSEG-i);const wm=Math.max(...[W[hS-1],W[hS]]);for(let i=0;i<BRSEG;i++)W[i]/=wm;
   // Rezultatul se scrie direct în bufferul final (fără copii ale melodiei întregi), ca pe telefon să încapă în memorie și melodiile lungi.
   let vb=AC.createBuffer(2,n,SR);const oL=vb.getChannelData(0),oR=vb.getChannelData(1),mag=new Float32Array(4*BRF*BRT),mix=new Float32Array(2*BRSEG),vL=new Float32Array(BRSEG),vR=new Float32Array(BRSEG);
+  let db=null,dL=null,dR=null,tL=null,tR=null;if(tobe){db=AC.createBuffer(2,n,SR);dL=db.getChannelData(0);dR=db.getChannelData(1);tL=new Float32Array(BRSEG);tR=new Float32Array(BRSEG)}
   const t0=Date.now();let last=0;
   for(let k=0;k<offs.length;k++){const o=offs[k],vl=Math.min(BRSEG,n-o),a=mix.subarray(0,BRSEG),c=mix.subarray(BRSEG);a.fill(0);c.fill(0);
    for(let i=0;i<vl;i++){a[i]=(L0[o+i]-mu)/sd;c[i]=(R0[o+i]-mu)/sd}
@@ -470,18 +479,22 @@ async function brSep(b,ce){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br
    const res=await s.run({mag:new ort.Tensor('float32',mag,[1,4,BRF,BRT]),mix:new ort.Tensor('float32',mix,[1,2,BRSEG])}),sp=res.spec.data,wv=res.wave.data;
    brISpec(sp,0,vL);brISpec(sp,1,vR);
    for(let i=0;i<vl;i++){const w=W[i];oL[o+i]+=w*(vL[i]+wv[i]);oR[o+i]+=w*(vR[i]+wv[BRSEG+i])}
-   if(res.spec.dispose){res.spec.dispose();res.wave.dispose()}
+   if(db){if(res.dspec){const ds=res.dspec.data,dw=res.dwave.data;brISpec(ds,0,tL);brISpec(ds,1,tR);for(let i=0;i<vl;i++){const w=W[i];dL[o+i]+=w*(tL[i]+dw[i]);dR[o+i]+=w*(tR[i]+dw[BRSEG+i])}}else db=null}
+   for(const t of Object.values(res))if(t&&t.dispose)t.dispose()
    const p=Math.floor((k+1)*100/offs.length),el=(Date.now()-t0)/1000,rem=el*(offs.length-k-1)/(k+1);
    if(k===0&&offs.length>1)say('Prima bucată e gata. Toată melodia mai durează cam '+(rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde'))(Math.max(1,Math.round(rem/10)*10)):((m)=>m===1?'un minut':m+(m<20?' minute':' de minute'))(Math.round(rem/60)))+'.',true);
    else if(Math.floor(p/25)>last&&p<100){last=Math.floor(p/25);say('Separarea a ajuns la '+p+' la sută.',true)}
    await tick()}
   // Suma ponderilor în fiecare punct (cel mult două bucăți se suprapun), calculată pe loc în loc să țin încă o melodie întreagă în memorie.
-  for(let i=0;i<n;i++){const k=Math.floor(i/stride);let w=0;for(let j=Math.max(0,k-1);j<=k&&j<offs.length;j++){const d=i-offs[j];if(d>=0&&d<BRSEG)w+=W[d]}w=w||1;oL[i]=oL[i]/w*sd+mu;oR[i]=oR[i]/w*sd+mu}
+  for(let i=0;i<n;i++){const k=Math.floor(i/stride);let w=0;for(let j=Math.max(0,k-1);j<=k&&j<offs.length;j++){const d=i-offs[j];if(d>=0&&d<BRSEG)w+=W[d]}w=w||1;oL[i]=oL[i]/w*sd+mu;oR[i]=oR[i]/w*sd+mu;if(db){dL[i]=dL[i]/w*sd+mu;dR[i]=dR[i]/w*sd+mu}}
+  if(db&&SR!==b.sampleRate){const oc=new OfflineAudioContext(2,b.length,b.sampleRate),sn=oc.createBufferSource();sn.buffer=db;sn.connect(oc.destination);sn.start();db=await oc.startRendering()}
   if(SR!==b.sampleRate){const oc=new OfflineAudioContext(2,b.length,b.sampleRate),sn=oc.createBufferSource();sn.buffer=vb;sn.connect(oc.destination);sn.start();vb=await oc.startRendering()}
   const N=b.length,ng=AC.createBuffer(2,N,b.sampleRate);for(let ch=0;ch<2;ch++){const m=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),v=vb.getChannelData(ch),o=ng.getChannelData(ch);for(let i=0;i<N;i++)o[i]=m[i]-(v[i]||0)}
-  const r={acapela:vb,negativ:ng,faraTobe:null,br:BREP,sec:(Date.now()-t0)/1000};aiMem.set(key,{q:'br',r});return r}
+  // Fără tobe = melodia minus tobele (scriu direct peste bufferul tobelor, ca să nu mai fac o copie).
+  let ft=null;if(db){for(let ch=0;ch<2;ch++){const m=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),d=db.getChannelData(ch);for(let i=0;i<N;i++)d[i]=m[i]-(d[i]||0)}ft=db}
+  const r={acapela:vb,negativ:ng,faraTobe:ft,br:BREP,sec:(Date.now()-t0)/1000};aiMem.set(key,{q:'br',r});return r}
  catch(e){console.warn('brSep',e);say(e&&e.message==='refuzat'?'Bine, nu descarc modelul. Folosesc metoda simplă.':'Separarea cu inteligență artificială în aplicație nu a mers pe acest dispozitiv. Folosesc metoda simplă.',true);return null}}
-async function aiSep(b,ce){if(!AIok)return brSep(b,ce);const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
+async function aiSep(b,ce,tobe){if(!AIok)return brSep(b,ce,tobe);const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
  try{const est=Math.max(1,Math.round(b.duration*(q?4.5:1.5)/60));say((ce||'Separ vocea')+' cu inteligență artificială'+(q?', la calitate maximă':'')+'. Durează cam '+est+(est===1?' minut':' minute')+'. Îți spun cum avansez. Poți face altceva între timp, dar nu închide pagina.',true);
   const r0=await fetch(AIU+'/api/separa?calitate='+q,{method:'POST',body:wav(b),headers:{'Content-Type':'audio/wav'}});if(!r0.ok)throw new Error('server');const {id}=await r0.json();let last=-1;
   for(;;){const s=await (await fetch(AIU+'/api/stare?id='+id,{cache:'no-store'})).json();if(s.stare==='gata')break;if(s.stare==='eroare'||s.stare==='necunoscut')throw new Error(s.mesaj||'eroare');
@@ -792,7 +805,7 @@ const DSU={dm:'https://smpldsnds.github.io/drum-machines/',sp:'https://smpldsnds
  DSM={},DSMERR={};
 // O mostră: descărcată o singură dată, cu liniștea de la început tăiată (unele înregistrări încep după 10-40 ms, ceea ce ar întârzia lovitura), apoi adusă la vârful 1.
 async function dsmLoad(u){if(DSM[u])return DSM[u];if(DSMERR[u])return null;
- try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000),r=await rfetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);const b0=await AC.decodeAudioData(await r.arrayBuffer());clearTimeout(tm);
+ try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000),r=u.startsWith('idb:')?await(async()=>{const bl=await IDBM.get(decodeURIComponent(u.slice(4)));return bl?{ok:true,arrayBuffer:()=>bl.arrayBuffer()}:{ok:false,status:404}})():await rfetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);const b0=await AC.decodeAudioData(await r.arrayBuffer());clearTimeout(tm);
   const nc=b0.numberOfChannels,sr=b0.sampleRate;let pk=0;for(let ch=0;ch<nc;ch++){const a=b0.getChannelData(ch);for(let i=0;i<a.length;i++)pk=Math.max(pk,Math.abs(a[i]))}if(!(pk>0))throw new Error('gol');
   let on=b0.length;for(let ch=0;ch<nc;ch++){const a=b0.getChannelData(ch);for(let i=0;i<Math.min(on,a.length);i++)if(Math.abs(a[i])>pk*0.05){on=i;break}}on=Math.max(0,on-Math.round(sr*0.001));
   const bf=AC.createBuffer(nc,b0.length-on,sr);for(let ch=0;ch<nc;ch++){const a=b0.getChannelData(ch).subarray(on),o=new Float32Array(a.length),fi=Math.round(sr*0.001);for(let i=0;i<a.length;i++)o[i]=a[i]/pk*(i<fi?i/fi:1);bf.copyToChannel(o,ch)}
@@ -816,12 +829,32 @@ async function dsmSpec(sp){if(DSPC[sp]!==undefined)return DSPC[sp];const ls=awai
 // Lista vine de la server (/api/mostre). Fără server sau fără fișiere, nu se întâmplă nimic: rămân „tobe-noi” și sinteza. Lista se ține minte 30 de secunde.
 const SMN={kick:['kick','toba-mare','bd','bass-drum'],snare:['snare','toba-mica','sd'],clap:['clap','palme'],hatC:['hihat-closed','hihat','hh','closed-hat','chh'],hatO:['hihat-open','open-hat','ohh'],rim:['rim','rimshot'],tom:['tom'],cong:['conga'],bong:['bongo'],shak:['shaker'],tmb:['tambourine','tamburina'],cow:['cowbell','clopot'],cinel:['crash','cinel','cymbal'],revc:['reverse-crash','cinel-intors'],imp:['impact'],darD:['darbuka-low','darbuka-dum'],darT:['darbuka-high','darbuka-tek']};
 // smpList: lista fișierelor din dosarul „samples” (de la server), ținută minte 30 de secunde; fără server, lista e goală și nu apare nicio eroare.
+// Pe telefon și pe site nu există dosarul „samples”: mostrele alese de utilizator stau în IndexedDB (în browser, pe acest dispozitiv), cu numele fișierului.
+const IDBM={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((ok,no)=>{const q=indexedDB.open('studio-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('mostre');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});return this.db},
+ async run(mode,f){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction('mostre',mode),st=t.objectStore('mostre'),q=f(st);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
+ keys(){return this.run('readonly',st=>st.getAllKeys())},get(k){return this.run('readonly',st=>st.get(k))},put(k,v){return this.run('readwrite',st=>st.put(v,k))},clear(){return this.run('readwrite',st=>st.clear())}};
+const smWeb=()=>AIWEB&&typeof indexedDB==='object';
+if(smWeb())DSU.sm='idb:';
 let SML=null,SMLT=0;
-async function smpList(){if(SML&&Date.now()-SMLT<30000)return SML;let l=[];if(!AINO)try{const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),2500),r=await fetch((AIU||'')+'/api/mostre',{signal:ct.signal,cache:'no-store'});clearTimeout(tm);
+async function smpList(){if(SML&&Date.now()-SMLT<30000)return SML;let l=[];if(smWeb()){try{l=(await IDBM.keys()).map(String)}catch(e){}SML=l;SMLT=Date.now();return l}if(!AINO)try{const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),2500),r=await fetch((AIU||'')+'/api/mostre',{signal:ct.signal,cache:'no-store'});clearTimeout(tm);
  if(r.ok){const j=await r.json();l=(j.fisiere||[]).filter(f=>!/[\^<*~!|+]/.test(f))}}catch(e){}SML=l;SMLT=Date.now();return l}
 // smpKit: tobele din „samples” (fără subdosarul „instrumente”)
-async function smpKit(){const K={},by={};for(const f of await smpList()){if(/^instrumente\//i.test(f))continue;const b=f.split('/').pop().toLowerCase().replace(/\.(wav|ogg|mp3|flac)$/,'').replace(/[ _]+/g,'-').replace(/-?\d+$/,'');(by[b]=by[b]||[]).push(f)}
+async function smpKit(){const K={},by={};for(const f of await smpList()){if(/^instrumente\//i.test(f))continue;const b=f.split('/').pop().toLowerCase().replace(/\.(wav|ogg|mp3|flac|m4a|aac|opus)$/,'').replace(/[ _]+/g,'-').replace(/-?\d+$/,'');(by[b]=by[b]||[]).push(f)}
  for(const id in SMN){const fs=SMN[id].flatMap(n=>by[n]||[]);if(fs.length)K[id]='sm:'+fs.join('|')}return K}
+// Alegerea mostrelor pe telefon și pe site (secțiunea „Compune un negativ”): verific că fiecare fișier e sunet și că numele spune ce tobă este, apoi îl țin minte.
+const SMRO={kick:'toba mare',snare:'toba mică',clap:'palme',hatC:'hi-hat închis',hatO:'hi-hat deschis',rim:'rimshot',tom:'tom',cong:'conga',bong:'bongo',shak:'shaker',tmb:'tamburină',cow:'cowbell (talăngă)',cinel:'cinel',revc:'cinel întors',imp:'impact',darD:'darbuka gravă (dum)',darT:'darbuka ascuțită (tek)'};
+const smTip=f=>{const b=f.toLowerCase().replace(/\.(wav|ogg|mp3|flac|m4a|aac|opus)$/,'').replace(/[ _]+/g,'-').replace(/-?\d+$/,'');for(const id in SMN)if(SMN[id].includes(b))return id;return null};
+const smUita=()=>{SML=null;for(const k of Object.keys(DSM))if(k.startsWith('idb:'))delete DSM[k];for(const k of Object.keys(DSMERR))if(k.startsWith('idb:'))delete DSMERR[k]};
+if(smWeb()){$('smweb').hidden=false;{const o=$('kks').querySelector('option[value="m"]');if(o)o.textContent='Din mostre: întâi mostrele tale, apoi tobele libere'}
+ $('smf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;say('Verific '+(fs.length===1?'mostra aleasă':fs.length+' mostre')+'.',true);const ok=[],nu=[],rau=[];
+  for(const f of fs){const nm=f.name.replace(/[\/\\]/g,'-'),id=smTip(nm);if(!id){nu.push(nm);continue}
+   try{await AC.decodeAudioData(await f.arrayBuffer());await IDBM.put(nm,new Blob([f],{type:f.type||'audio/wav'}));ok.push(SMRO[id]+' ('+nm+')')}catch(x){rau.push(nm)}}
+  smUita();say((ok.length?'Am adăugat '+(ok.length===1?'o mostră: ':ok.length+' mostre: ')+ok.join(', ')+(ok.length===1?'. O folosesc':'. Le folosesc')+' la următorul negativ.':'Nu am adăugat nicio mostră.')+(nu.length?' Nu știu ce tobă este în '+nu.join(', ')+': numele fișierului trebuie să fie numele tobei, ca în lista de mai sus, de exemplu kick.wav sau snare-2.mp3.':'')+(rau.length?' Nu am putut citi ca sunet: '+rau.join(', ')+'.':''),true)};
+ $('smls').onclick=async()=>{let l=[];try{l=(await IDBM.keys()).map(String)}catch(x){}if(!l.length)return say('Nu ai adăugat încă mostre. Folosesc tobele libere.',true);
+  say('Ai '+(l.length===1?'o mostră':l.length+' mostre')+': '+l.map(f=>(SMRO[smTip(f)]||'?')+' ('+f+')').join(', ')+'.',true)};
+ $('smdel').onclick=async()=>{let l=[];try{l=await IDBM.keys()}catch(x){}if(!l.length)return say('Nu ai mostre de șters.',true);if(!confirm('Șterg toate cele '+l.length+' mostre adăugate de tine? Fișierele tale din telefon rămân neatinse.'))return say('Nu am șters nimic.',true);
+  try{await IDBM.clear();smUita();say('Am șters mostrele tale din aplicație. Folosesc din nou tobele libere.',true)}catch(x){say('Nu am putut șterge mostrele.',true)}};
+}
 // Toba mare aleasă (kks): m = din mostre; club, deep, tight = creată de aplicație (vezi KP în voices). La cele create, mostra de tobă mare nu se mai folosește.
 const kDsm=(d,kp)=>kp&&kp!=='m'?Object.fromEntries(Object.entries(d).filter(([k])=>k!=='kick')):d,kPre=kp=>kp&&kp!=='m'?kp:undefined;
 // Întoarce {dsm: pentru fiecare tobă, loviturile găsite, kits: seturile folosite, synth: tobele care au rămas create de aplicație, src: setul din care vine fiecare tobă}.
@@ -1374,7 +1407,9 @@ async function zipBytes(name,u){const nb=new TextEncoder().encode(name),c=crc(u)
  let p=L;o.setUint32(p,0x02014b50,true);o.setUint16(p+4,20,true);o.setUint16(p+6,20,true);o.setUint32(p+16,c,true);o.setUint32(p+20,u.length,true);o.setUint32(p+24,u.length,true);o.setUint16(p+28,n,true);a.set(nb,p+46);
  p+=46+n;o.setUint32(p,0x06054b50,true);o.setUint16(p+8,1,true);o.setUint16(p+10,1,true);o.setUint32(p+12,46+n,true);o.setUint32(p+16,L,true);return a}
 // dl: salvarea, cu alegerile de la „Salvarea fișierelor”: întâi volumul final (dacă e cerut), apoi MP3 sau WAV.
-// În browser, MP3-ul se descarcă direct; WAV-ul, ca până acum, într-o arhivă zip. În aplicația Claude, amândouă într-o arhivă zip.
+// În browser, MP3-ul se descarcă direct; WAV-ul, de pe calculator (fișierul local), într-o arhivă zip, iar pe site și pe telefon direct, ca să se poată deschide și trimite. În aplicația Claude, amândouă într-o arhivă zip.
+// Ultimul fișier făcut rămâne în SHL, ca butonul „Trimite ultimul fișier salvat” să-l dea mai departe prin meniul de partajare al telefonului.
+let SHL=null;const shOk=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array(1)],'a.mp3',{type:'audio/mpeg'})]}))}catch(e){return false}})();
 async function dl(base,b){try{const fm=$('sfmt')?$('sfmt').value:'wav',lt=$('slufs')?+$('slufs').value:0;let info='',data=null,name='';
  if(lt){say('Potrivesc volumul final pentru YouTube și Spotify.');await new Promise(r=>setTimeout(r,30));const r=await loudFix(b,-lt);
   if(isFinite(r.L0)){b=r.b;info=' Volumul final: '+dB1(r.L1)+' LUFS (înainte era '+dB1(r.L0)+' LUFS), cu vârful cel mai mare la '+dB1(r.pk)+' dB.'+(r.L1<-lt-1?' Înregistrarea era foarte încetă, așa că am ridicat-o doar cât s-a putut fără să crească prea mult zgomotul.':'')}else info=' Melodia e aproape liniște, așa că nu i-am schimbat volumul.'}
@@ -1382,9 +1417,12 @@ async function dl(base,b){try{const fm=$('sfmt')?$('sfmt').value:'wav',lt=$('slu
  if(!data){data=new Uint8Array(await wav(b).arrayBuffer());name=base+'.wav'}
  const d=window.claude&&await window.claude.use('downloads');
  if(!d){if(window.claude)return say('Descărcarea nu este disponibilă aici. Deschide meniul playerului și alege Descarcă.');const mp=name.endsWith('.mp3'),a=document.createElement('a');
-  a.href=URL.createObjectURL(mp?new Blob([data],{type:'audio/mpeg'}):new Blob([await zipBytes(name,data)],{type:'application/zip'}));a.download=mp?name:base+'.zip';document.body.appendChild(a);a.click();a.remove();
-  return say('Am pornit descărcarea fișierului '+(mp?name:base+'.zip')+'.'+info)}
+  const dir=mp||AIWEB;SHL={name,data,type:mp?'audio/mpeg':'audio/wav'};
+  a.href=URL.createObjectURL(dir?new Blob([data],{type:SHL.type}):new Blob([await zipBytes(name,data)],{type:'application/zip'}));a.download=dir?name:base+'.zip';document.body.appendChild(a);a.click();a.remove();
+  return say('Am pornit descărcarea fișierului '+(dir?name:base+'.zip')+'.'+info+(shOk?' Ca să-l trimiți pe WhatsApp, pe e-mail sau în Drive, apasă „Trimite ultimul fișier salvat”, la secțiunea Salvarea fișierelor.':''))}
  say('Pregătesc fișierul. Va apărea o fereastră de confirmare. Alege Salvează.');await d.save({filename:base+'.zip',data:await zipBytes(name,data)});say('Gata, fișierul este salvat: '+name+', într-o arhivă zip.'+info)}catch(e){console.error(e);say(e&&e.code==='declined'?'Ai refuzat salvarea.':'Nu am putut salva fișierul.')}}
+if(shOk){$('shrw').hidden=false;$('shr').onclick=async()=>{if(!SHL)return say('Încă nu ai salvat niciun fișier. Salvează întâi, apoi apasă aici.',true);
+ try{await navigator.share({files:[new File([SHL.data],SHL.name,{type:SHL.type})],title:SHL.name});say('Am trimis fișierul '+SHL.name+'.',true)}catch(e){say(e&&e.name==='AbortError'?'Nu am trimis fișierul.':'Nu am putut trimite fișierul. Îl găsești în Descărcări.',true)}}}
 const tget=()=>takes[+$('tk').value];
 $('tw').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');voice=t.v;voiceRaw=t.raw;say('Lucrezi acum la '+t.n+'.');build(true,true)};
 $('tl').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');const p=$('pl');plNow=null;p.src=URL.createObjectURL(wav(t.v));p.play().catch(()=>{});say('Ascult '+t.n+'.')};
@@ -1853,7 +1891,7 @@ async function clubOver(b,si,lvl,offMs,tr,O){O=O||{};const C=CLUB_STY[si]||CLUB_
  // Întâi cu inteligența artificială (serverul local, versiunea 2), altfel direct în pagină (drumsOut). Vocea lăsată singură nu are tobe de scos.
  // Când ascult doar tobele noi (O.only), melodia nu se aude, deci nu are rost să scot tobele vechi.
  let bw=b,drm='';
- if(O.dr&&!O.only){if(nodr)drm='voce';else{if(await aiPing()&&AIok){const r=await aiSep(b,'Scot tobele vechi ale melodiei');if(r&&r.faraTobe){const f=r.faraTobe;bw=mkBuf(f.getChannelData(0),f.getChannelData(f.numberOfChannels>1?1:0),sr,n);drm='ai'}}
+ if(O.dr&&!O.only){if(nodr)drm='voce';else{if(await aiPing()){const r=await aiSep(b,'Scot tobele vechi ale melodiei',true);if(r&&r.faraTobe){const f=r.faraTobe;bw=mkBuf(f.getChannelData(0),f.getChannelData(f.numberOfChannels>1?1:0),sr,n);drm='ai'}}
   if(!drm){say('Scot tobele vechi ale melodiei, direct în pagină. Poate dura jumătate de minut.',true);await new Promise(r=>setTimeout(r,20));bw=await drumsOut(b);drm='pagina'}}}
  // ===== Generatorul ritmului (fără bucle) =====
  // ENR: energia măsurii (refren 1; strofă mai puțin, după „Atmosfera ritmului”; primele 2 măsuri puțin mai ușoare). dropAt: măsura pe care cade un „drop”
@@ -1995,7 +2033,7 @@ async function clubOver(b,si,lvl,offMs,tr,O){O=O||{};const C=CLUB_STY[si]||CLUB_
  // La probă: intrare de 15 ms și ieșire de 0,3 secunde, ca bucata să nu înceapă sau să se termine cu un pocnet.
  if(O.win){const fi=Math.round(sr*0.015),fo=Math.min(n,Math.round(sr*0.3));for(let c=0;c<out.numberOfChannels;c++){const a=out.getChannelData(c);for(let i=0;i<fi&&i<n;i++)a[i]*=i/fi;for(let i=0;i<fo;i++)a[n-1-i]*=i/fo}}
  const chords=[...used.entries()].sort((x,y)=>y[1]-x[1]).slice(0,4).map(x=>x[0]);
- return{buf:out,bpm:Math.round(60/beat),key:KS[0].k,keys:KS,clear,chords,acc:!!(ir&&ig>0),am,vo,atm:O.atm||'bal',sax:{asked:+O.sx||0,on:!!sxb,src:SX?(SX.dd?(DDE?'mtg':'ddsp'):'mtg'):'synth',est:SXV?SXV.est:false,fills:SXP?SXP.fills.length:0,slots:SXP?SXP.slots.map(s=>({t:Math.max(0,ph+s.q*hbar),kind:s.kind,n:s.n})):[],win:O.win||null},forced,padAdd:vo&&!C.ch.some(c=>c[0]==='pad'),kw:keyAt(W0+0.01),accName:am===1?'un acompaniament simplu: bas pe fiecare bătaie, fără sărituri, și acorduri lungi, fără arpegiu':AT.min&&!vo?'doar basul stilului, fără acorduri, cum cere atmosfera minimală':C.an,kn:C.desc+([...DKT.kits].includes('sm')?', cu mostrele tale din dosarul „samples”':'')+([...DKT.kits].includes('tn')?', cu mostrele din dosarul „tobe-noi”':'')+(kPre(O.kp)?', cu toba mare creată de aplicație ('+{club:'de club',deep:'adâncă',tight:'scurtă și strânsă'}[O.kp]+')':''),down:HM.dec,drm,kits:DKT.kits.map(x=>DKN[x]),bykit:DKT.kits.map(x=>[DKN[x],[...new Set(Object.keys(DKT.src).filter(i=>DKT.src[i]===x).map(i=>DNM[i]||i))]]),gm:DKT.gm.map(i=>DNM[i]||i),synth:DKT.synth,real:Object.keys(DKT.dsm).length+DKT.gm.length,genre:C.nm}}
+ return{buf:out,bpm:Math.round(60/beat),key:KS[0].k,keys:KS,clear,chords,acc:!!(ir&&ig>0),am,vo,atm:O.atm||'bal',sax:{asked:+O.sx||0,on:!!sxb,src:SX?(SX.dd?(DDE?'mtg':'ddsp'):'mtg'):'synth',est:SXV?SXV.est:false,fills:SXP?SXP.fills.length:0,slots:SXP?SXP.slots.map(s=>({t:Math.max(0,ph+s.q*hbar),kind:s.kind,n:s.n})):[],win:O.win||null},forced,padAdd:vo&&!C.ch.some(c=>c[0]==='pad'),kw:keyAt(W0+0.01),accName:am===1?'un acompaniament simplu: bas pe fiecare bătaie, fără sărituri, și acorduri lungi, fără arpegiu':AT.min&&!vo?'doar basul stilului, fără acorduri, cum cere atmosfera minimală':C.an,kn:C.desc+([...DKT.kits].includes('sm')?(smWeb()?', cu mostrele tale':', cu mostrele tale din dosarul „samples”'):'')+([...DKT.kits].includes('tn')?', cu mostrele din dosarul „tobe-noi”':'')+(kPre(O.kp)?', cu toba mare creată de aplicație ('+{club:'de club',deep:'adâncă',tight:'scurtă și strânsă'}[O.kp]+')':''),down:HM.dec,drm,kits:DKT.kits.map(x=>DKN[x]),bykit:DKT.kits.map(x=>[DKN[x],[...new Set(Object.keys(DKT.src).filter(i=>DKT.src[i]===x).map(i=>DNM[i]||i))]]),gm:DKT.gm.map(i=>DNM[i]||i),synth:DKT.synth,real:Object.keys(DKT.dsm).length+DKT.gm.length,genre:C.nm}}
 // Ritmul unei melodii se află o singură dată (TPC), ca proba, informațiile și ritmul întreg să nu-l calculeze de mai multe ori.
 const TPC=new WeakMap(),tempoC=b=>{let x=TPC.get(b);if(!x){x=tempoOf(b);TPC.set(b,x)}return x};
 // clubRef: melodia pe care pun ritmul (dacă melodia de acum este chiar rezultatul ritmului de club, pornesc din nou de la melodia de dinainte) și melodia din care aflu ritmul și gama.
@@ -2013,16 +2051,16 @@ const clubOpt=R=>({ref:R.ref,ts:R.ts,st:R.st,alv:+$('alv').value,am:+$('jam').va
 // Mesajul despre atmosfera ritmului.
 const ATN={bal:'',club:' Atmosfera este de club: strofele sunt mai ușoare, iar la intrarea în fiecare refren vine un „drop”, cu zgomot care urcă, cinel întors și impact; tranzițiile vin la fiecare 4 măsuri.',chill:' Atmosfera este relaxată: tobele sunt mai încete, hi-hat-urile mai blânde, ecoul mai larg, iar tranzițiile mai rare.',min:' Atmosfera este minimală și percutivă: fără acorduri, doar bas și percuție, cu strofe mai goale decât refrenele.'};
 // Mesajul despre saxofon: de unde vine, ce cântă și unde (la început, la mijloc, la final, răspunsuri între fraze).
-function saxMsg(r){const x=r.sax;if(!x||!x.asked)return'';if(!x.on)return' Saxofonul nu a avut unde să cânte: '+(x.est?'fără inteligența artificială nu am găsit pauze sigure ale vocii, de cel puțin două măsuri. Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou, ca să le găsesc pe toate.':'vocea nu are pauze de cel puțin două măsuri.')+(x.asked===1?' Alege la Saxofon varianta cu răspunsuri scurte între frazele vocii, ca să-l auzi.':'');
+function saxMsg(r){const x=r.sax;if(!x||!x.asked)return'';if(!x.on)return' Saxofonul nu a avut unde să cânte: '+(x.est?'fără inteligența artificială nu am găsit pauze sigure ale vocii, de cel puțin două măsuri. '+AIL(', ca să le găsesc pe toate'):'vocea nu are pauze de cel puțin două măsuri.')+(x.asked===1?' Alege la Saxofon varianta cu răspunsuri scurte între frazele vocii, ca să-l auzi.':'');
  const KN={intro:'la început, înainte să intre vocea',mid:'la mijloc',outro:'la final'},pl=x.slots.map(s=>KN[s.kind]+(s.kind==='intro'?'':', de la minutul '+mmss(s.t)));
- return' Saxofonul tenor'+(x.src==='ddsp'?', cântat expresiv de un model neuronal mic (DDSP, Google Magenta, licența Apache 2.0),':x.src==='mtg'?', înregistrat de MTG (Universitat Pompeu Fabra, licența CC BY 4.0), cu note încete și tari și respirații,':', creat de aplicație, pentru că nu am putut descărca saxofonul adevărat,')+' cântă în gama melodiei o ritornelă care revine și improvizații: '+lstRo(pl)+(x.fills?(pl.length?', plus ':'')+(x.fills===1?'un răspuns scurt':x.fills+' răspunsuri scurte')+' între frazele vocii':'')+'.'+(x.est?' Fără inteligența artificială găsesc doar locurile unde sigur nu se cântă, ca saxofonul să nu acopere vocea. Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou, ca saxofonul să găsească toate pauzele vocii.':'')}
+ return' Saxofonul tenor'+(x.src==='ddsp'?', cântat expresiv de un model neuronal mic (DDSP, Google Magenta, licența Apache 2.0),':x.src==='mtg'?', înregistrat de MTG (Universitat Pompeu Fabra, licența CC BY 4.0), cu note încete și tari și respirații,':', creat de aplicație, pentru că nu am putut descărca saxofonul adevărat,')+' cântă în gama melodiei o ritornelă care revine și improvizații: '+lstRo(pl)+(x.fills?(pl.length?', plus ':'')+(x.fills===1?'un răspuns scurt':x.fills+' răspunsuri scurte')+' între frazele vocii':'')+'.'+(x.est?' Fără inteligența artificială găsesc doar locurile unde sigur nu se cântă, ca saxofonul să nu acopere vocea. '+AIL(', ca saxofonul să găsească toate pauzele vocii'):'')}
 // Mesajul despre tobele folosite: setul stilului, apoi de unde vine fiecare tobă.
 function drumMsg(r){const sy=[...new Set(r.synth.map(i=>i.startsWith('dar')?'darbuka':DNM[i]||(INS[i]?INS[i][0].toLowerCase():i)))];
  if(!r.real)return' Nu am găsit tobele din dosarul „tobe-noi”, așa că am folosit tobele create de aplicație: sunete curate, fără „note” care coboară.';
  return' Setul de tobe: '+r.kn+'. Sunt mostre reale, moderne și gratuite: '+r.bykit.map(([k,l])=>lstRo(l)+' din '+k).concat(r.gm.length?[lstRo(r.gm)+' din colecția MusyngKite']:[]).join('; ')+'.'+(sy.length?' Nu am putut descărca: '+lstRo(sy)+'; pentru ele am folosit sunete curate create de aplicație.':'')}
 $('j5').onclick=async()=>{const b0=cur();if(!b0)return;say('Caut ritmul melodiei și adaug ritmul de club. La o melodie întreagă poate dura un minut sau două. Îți spun cum avansez.',true);await tick();
  try{const R=clubRef(b0),ref=R.ref,ts=R.ts,r=await clubOver(R.b,+$('jcs').value,+$('rlv').value,+$('rof').value,R.tr,clubOpt(R));clubSrc=R.b;clubOut=r.buf;backing=r.buf;playBuf(backing);const hb=Math.round(30000/r.bpm/10)*10;
-  const dm=r.drm==='ai'?' Am scos tobele vechi ale melodiei cu inteligență artificială.':r.drm==='pagina'?' Am scos o mare parte din tobele vechi ale melodiei, direct în pagină. Se mai aud încet, iar vocea poate suna puțin mai subțire. Ca să le scot de tot, e nevoie de serverul local: pornește singur odată cu Windows, iar dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou.':r.drm==='voce'?' Melodia de acum este doar voce, deci nu a avut tobe vechi de scos.':' Am păstrat tobele vechi ale melodiei.';
+  const dm=r.drm==='ai'?' Am scos tobele vechi ale melodiei cu inteligență artificială.':r.drm==='pagina'?' Am scos o mare parte din tobele vechi ale melodiei, direct în pagină. Se mai aud încet, iar vocea poate suna puțin mai subțire. Ca să le scot de tot, e nevoie de separarea cu inteligență artificială. '+AIL('')+'':r.drm==='voce'?' Melodia de acum este doar voce, deci nu a avut tobe vechi de scos.':' Am păstrat tobele vechi ale melodiei.';
   const gs=r.keys.length>1?' în gama '+kname(r.keys[0].k)+r.keys.slice(1).map(x=>', apoi '+kname(x.k)+' de la minutul '+mmss(x.t)).join('')+', pentru că melodia își schimbă gama':' în gama '+kname(r.key);
   // Peste vocea izolată, orchestrația completă se pune automat (vezi clubOver); mesajul spune asta clar și de ce.
   const ac=r.vo&&r.acc?' Pentru că melodia de acum este doar vocea, am adăugat automat o orchestrație completă peste vocea izolată: '+r.accName+(r.padAdd?', plus un fundal ținut, ca să sune legat':'')+(r.clear?','+gs+(ref?', aflată din melodia originală':'')+'. Acordurile cele mai folosite: '+r.chords.join(', ')+'.':'. Nu am putut afla sigur gama, așa că am cântat-o în '+kname(r.key)+', cu acordurile obișnuite ale genului.')+' Orchestrația este mai prezentă decât pe o melodie plină, dar tot sub voce.'+(r.forced?' Am pus-o completă chiar dacă alesesesi alt acompaniament sau un volum mic, pentru că altfel s-ar fi auzit doar vocea și tobele.':''):
