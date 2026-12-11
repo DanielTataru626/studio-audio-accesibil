@@ -264,13 +264,15 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 
 <dialog id="dlg" aria-labelledby="dt"><div id="dt" role="heading" aria-level="2" style="font-size:1.3em;font-weight:700"></div><p id="dd2"></p><div id="db"></div><button id="dok">Gata</button><button id="dno" class="ex">Renunț</button></dialog>
 <script>
+// APP: pagina rulează în aplicația Android (coaja nativă din dosarul android), care îi dă window.AndroidApp: salvare, trimitere, voce și separarea nativă.
+const APP=!!window.AndroidApp;
 const $=id=>document.getElementById(id);
 const AC=new (window.AudioContext||window.webkitAudioContext)();
 // browserele țin sunetul oprit până la prima apăsare: îl pornesc la orice atingere sau tastă, fără mesaje
 {const acUnlock=()=>{if(AC.state!=='running')AC.resume().catch(()=>{})};['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,acUnlock,{passive:true,capture:true}))}
 const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10],NM=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
 let backing=null,voice=null,rec=null,chunks=[],stream=null,bsrc=null,kc={},fromC=false,voiceRaw=null,vk={},guideBuf=null,gsrc=null,takes=[],mon=null,lastOut=null;
-function say(t,force){if(rec&&rec.state==='recording'&&!force)return;{const m=$('st2');if(m)m.textContent=t}{const s=$('st');s.textContent='';setTimeout(()=>{s.textContent=t},60)}if($('sp').checked){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';speechSynthesis.speak(u)}catch(e){}}}
+function say(t,force){if(rec&&rec.state==='recording'&&!force)return;{const m=$('st2');if(m)m.textContent=t}{const s=$('st');s.textContent='';setTimeout(()=>{s.textContent=t},60)}if($('sp').checked){if(APP){try{AndroidApp.vorbeste(t)}catch(e){}}else try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';speechSynthesis.speak(u)}catch(e){}}}
 document.querySelectorAll('[data-r]').forEach(e=>{const[id,l,mn,mx,st,v,u,h]=e.dataset.r.split('|');e.innerHTML=`<label for="${id}">${l}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}" data-u="${u}">${h?'<p>'+h+'</p>':''}`;const r=e.querySelector('input'),f=()=>r.setAttribute('aria-valuetext',r.value+u);r.oninput=f;f()});
 $('ky').innerHTML='<option value="auto">Automat, din negativ</option><option value="voice">Gama în care cânt, detectată din voce</option>'+[0,1].flatMap(m=>NM.map((n,i)=>`<option value="${i},${m}">${n} ${m?'minor':'major'}</option>`)).join('');
 const PM=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],Pm=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
@@ -283,7 +285,7 @@ function keyOf(b){const sr=b.sampleRate,d=b.getChannelData(0),N=4096,step=Math.m
  res.c=best;return res}
 function keyVal(){const v=$('ky').value;if(v==='auto'){if(!backing)return null;if(kc.b!==backing){kc.b=backing;kc.v=keyOf(backing)}return kc.v}if(v==='voice')return vkey();const[a,b]=v.split(',');return{root:+a,minor:b==='1'}}
 const kname=k=>NM[k.root]+(k.minor?' minor':' major');
-try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&location.pathname.indexOf('/artifact')<0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if(!APP&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&location.pathname.indexOf('/artifact')<0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 let takeNoHp=false;
 function hpTxt(){const e=$('hph');if(e)e.textContent=$('hp').value==='1'?'Cu căști este cel mai curat. Negativul se aude doar în căști și nu intră în microfon.':'Fără căști, negativul se aude din difuzor și intră puțin în microfon. După înregistrare, aplicația scoate urma lui din vocea ta. Ține telefonul aproape de gură, într-o cameră liniștită, și dă negativul mai încet.'}
 let lastFile=null;document.addEventListener('change',e=>{const t=e.target;if(t&&t.type==='file'&&t.files&&t.files[0])lastFile=t.files[0]},true);
@@ -410,8 +412,8 @@ async function rfetch(u,o){const l=RSL(u);if(l){try{const r=await fetch(l,o);if(
 async function rUrl(u){const l=RSL(u);if(l){try{const r=await fetch(l);if(r.ok)return l}catch(e){}}return u}
 // Ce spun când separarea cu inteligență artificială nu a mers: pe laptop, cu pagina locală, e vorba de server; pe site și pe telefon, de modelul din aplicație.
 const AIWEB=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-const AIL=dupa=>AIWEB?'Separarea cu inteligență artificială din aplicație nu a mers acum: pe telefon are nevoie de acces la placa video și, prima dată, de descărcarea modelului de 86 MB.':'Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou'+dupa+'.';
-function aiTxt(){const t=!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':AINO?'Pe acest telefon, browserul nu lasă aplicația să folosească placa video, iar pe procesor separarea cu inteligență artificială ar dura peste o jumătate de oră. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta. Cu Chrome actualizat, pe un telefon mai nou, poate merge.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
+const AIL=dupa=>APP?'Separarea cu inteligență artificială nu a mers acum pe acest telefon.':AIWEB?'Separarea cu inteligență artificială din aplicație nu a mers acum: pe telefon are nevoie de acces la placa video și, prima dată, de descărcarea modelului de 86 MB.':'Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou'+dupa+'.';
+function aiTxt(){const t=APP?'Separarea cu inteligență artificială se face direct în telefon, cu modelul inclus în aplicație: nu se descarcă nimic și merge și fără internet. Lucrează pe procesorul telefonului: la o melodie de 3 minute, de la vreo 5 minute pe un telefon nou până la un sfert de oră sau mai mult pe unul mai vechi. Eu îți spun ce fac și, după prima bucată, cât mai durează. Cât lucrează, poți bloca ecranul: procentul îl vezi și în notificări.':!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':AINO?'Pe acest telefon, browserul nu lasă aplicația să folosească placa video, iar pe procesor separarea cu inteligență artificială ar dura peste o jumătate de oră. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta. Cu Chrome actualizat, pe un telefon mai nou, poate merge.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
 async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),1500),r=await fetch(AIU+'/api/ping',{cache:'no-store',signal:c.signal});clearTimeout(tm);AIok=r.ok&&!!(await r.json()).ai}catch(e){AIok=false}aiTxt();return AIok||brOk()}
 // Trimite melodia la server, așteaptă separarea și întoarce {acapela, negativ, faraTobe} ca AudioBuffer, la aceeași rată ca melodia. null dacă nu merge.
 // faraTobe (voce + bas + restul instrumentelor) vine doar de la serverul nou (versiunea 2); la unul vechi este null.
@@ -424,7 +426,9 @@ async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=ne
 // Pe telefon merge doar cu placa video (WebGPU): pe procesorul telefonului ar dura peste o jumătate de oră și ar cere prea multă memorie.
 const BRM='model-voce/htdemucs-voce-tobe.onnx',ORTD='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',BRSEG=343980,BRN=4096,BRH=1024,BRF=2048,BRT=336;
 let BRS=null,BRORT=null,BREP='',BRP=null;
-const brOk=()=>typeof WebAssembly==='object'&&typeof fetch==='function'&&!(AINO&&!navigator.gpu);
+// Cât mai durează, spus corect în română: „10 secunde”, „20 de secunde”, „un minut”, „25 de minute”.
+const brCat=rem=>rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde'))(Math.max(1,Math.round(rem/10)*10)):((m)=>m===1?'un minut':m+(m%100<20?' minute':' de minute'))(Math.round(rem/60));
+const brOk=()=>APP||(typeof WebAssembly==='object'&&typeof fetch==='function'&&!(AINO&&!navigator.gpu));
 // FFT complex, radix 2, pe loc (semnul minus = directă, plus = inversă fără împărțire)
 const BRW=(()=>{const w=new Float64Array(BRN);for(let n=0;n<BRN;n++)w[n]=0.5-0.5*Math.cos(2*Math.PI*n/BRN);return w})(),
  BRFT=(()=>{const N=BRN,rev=new Uint16Array(N),c=new Float64Array(N/2),s=new Float64Array(N/2);let b=Math.log2(N);for(let i=0;i<N;i++){let r=0,x=i;for(let j=0;j<b;j++){r=(r<<1)|(x&1);x>>=1}rev[i]=r}for(let i=0;i<N/2;i++){c[i]=Math.cos(2*Math.PI*i/N);s[i]=Math.sin(2*Math.PI*i/N)}return{rev,c,s}})();
@@ -464,6 +468,7 @@ async function brSession(){if(BRS)return BRS;if(BRP)return BRP;BRP=(async()=>{
 // Separă vocea din b (AudioBuffer). Întoarce {acapela, negativ, faraTobe}, la rata și lungimea melodiei, sau null dacă nu merge.
 // tobe=true: modelul dă și tobele, iar faraTobe = melodia fără tobe (voce, bas și restul), ca la server; altfel faraTobe este null (nu mai țin încă o melodie în memorie).
 async function brSep(b,ce,tobe){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br'&&(!tobe||aiMem.get(key).r.faraTobe))return aiMem.get(key).r;
+ if(APP)return brSepApp(b,ce,tobe);
  try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în aplicație. Pregătesc modelul.',true);await tick();
   const s=await brSession(),ort=BRORT,SR=44100;
   let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
@@ -484,18 +489,48 @@ async function brSep(b,ce,tobe){const key=b;if(aiMem.has(key)&&aiMem.get(key).q=
    if(db){if(res.dspec){const ds=res.dspec.data,dw=res.dwave.data;brISpec(ds,0,tL);brISpec(ds,1,tR);for(let i=0;i<vl;i++){const w=W[i];dL[o+i]+=w*(tL[i]+dw[i]);dR[o+i]+=w*(tR[i]+dw[BRSEG+i])}}else db=null}
    for(const t of Object.values(res))if(t&&t.dispose)t.dispose()
    const p=Math.floor((k+1)*100/offs.length),el=(Date.now()-t0)/1000,rem=el*(offs.length-k-1)/(k+1);
-   if(k===0&&offs.length>1)say('Prima bucată e gata. Toată melodia mai durează cam '+(rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde'))(Math.max(1,Math.round(rem/10)*10)):((m)=>m===1?'un minut':m+(m<20?' minute':' de minute'))(Math.round(rem/60)))+'.',true);
+   if(k===0&&offs.length>1)say('Prima bucată e gata. Toată melodia mai durează cam '+brCat(rem)+'.',true);
    else if(Math.floor(p/25)>last&&p<100){last=Math.floor(p/25);say('Separarea a ajuns la '+p+' la sută.',true)}
    await tick()}
   // Suma ponderilor în fiecare punct (cel mult două bucăți se suprapun), calculată pe loc în loc să țin încă o melodie întreagă în memorie.
   for(let i=0;i<n;i++){const k=Math.floor(i/stride);let w=0;for(let j=Math.max(0,k-1);j<=k&&j<offs.length;j++){const d=i-offs[j];if(d>=0&&d<BRSEG)w+=W[d]}w=w||1;oL[i]=oL[i]/w*sd+mu;oR[i]=oR[i]/w*sd+mu;if(db){dL[i]=dL[i]/w*sd+mu;dR[i]=dR[i]/w*sd+mu}}
+  return await brFin(b,vb,db,SR,t0,key)}
+ catch(e){console.warn('brSep',e);say(e&&e.message==='refuzat'?'Bine, nu descarc modelul. Folosesc metoda simplă.':'Separarea cu inteligență artificială în aplicație nu a mers pe acest dispozitiv. Folosesc metoda simplă.',true);return null}}
+// Partea de la sfârșit, comună separării din pagină și celei din aplicația Android: înapoi la rata melodiei, negativul = melodia minus vocea, iar fără tobe = melodia minus tobele.
+async function brFin(b,vb,db,SR,t0,key){
   if(db&&SR!==b.sampleRate){const oc=new OfflineAudioContext(2,b.length,b.sampleRate),sn=oc.createBufferSource();sn.buffer=db;sn.connect(oc.destination);sn.start();db=await oc.startRendering()}
   if(SR!==b.sampleRate){const oc=new OfflineAudioContext(2,b.length,b.sampleRate),sn=oc.createBufferSource();sn.buffer=vb;sn.connect(oc.destination);sn.start();vb=await oc.startRendering()}
   const N=b.length,ng=AC.createBuffer(2,N,b.sampleRate);for(let ch=0;ch<2;ch++){const m=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),v=vb.getChannelData(ch),o=ng.getChannelData(ch);for(let i=0;i<N;i++)o[i]=m[i]-(v[i]||0)}
   // Fără tobe = melodia minus tobele (scriu direct peste bufferul tobelor, ca să nu mai fac o copie).
   let ft=null;if(db){for(let ch=0;ch<2;ch++){const m=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),d=db.getChannelData(ch);for(let i=0;i<N;i++)d[i]=m[i]-(d[i]||0)}ft=db}
   const r={acapela:vb,negativ:ng,faraTobe:ft,br:BREP,sec:(Date.now()-t0)/1000};aiMem.set(key,{q:'br',r});return r}
- catch(e){console.warn('brSep',e);say(e&&e.message==='refuzat'?'Bine, nu descarc modelul. Folosesc metoda simplă.':'Separarea cu inteligență artificială în aplicație nu a mers pe acest dispozitiv. Folosesc metoda simplă.',true);return null}}
+// În aplicația Android, separarea se face nativ (ONNX Runtime pentru Android, pe procesorul telefonului), cu același model și același calcul ca mai sus.
+// Pagina trimite melodia (44 100 Hz, 16 biți) pe bucăți, pornește lucrul și întreabă din secundă în secundă cum merge; rezultatul îl citește din /sep/.
+const b64=a=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>{const u=f.result;r(u.slice(u.indexOf(',')+1))};f.onerror=j;f.readAsDataURL(new Blob([a]))});
+async function brSepApp(b,ce,tobe){const A=window.AndroidApp,key=b,SR=44100,t0=Date.now();
+ try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în telefon. Întâi pregătesc melodia.',true);await tick();
+  let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
+  const n=x.length;let r=A.sepIncep(SR,n);if(r!=='ok')throw new Error(r);
+  const CH=1<<20;for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let o=0;o<n;o+=CH){const m=Math.min(CH,n-o),a=new Int16Array(m);for(let i=0;i<m;i++){const v=d[o+i];a[i]=v>=1?32767:v<=-1?-32768:Math.round(v*32767)}r=A.sepBucata(await b64(a));if(r!=='ok')throw new Error(r)}}
+  x=null;try{A.ecranAprins(true)}catch(e){}
+  r=A.sepPornesc(!!tobe);if(r!=='ok')throw new Error(r);
+  let last=0,zisM=false,zis0=false,zis1=false;
+  for(;;){await new Promise(z=>setTimeout(z,1000));const s=JSON.parse(A.sepStare());
+   if(s.stare==='gata')break;
+   if(s.stare==='eroare')throw new Error(s.mesaj==='memorie'?'memorie':'nativ: '+s.mesaj);
+   if(s.stare==='oprit')throw new Error('oprit');
+   if(s.stare==='model'&&!zisM){zisM=true;say('Încarc modelul de separare în memoria telefonului. Durează câteva secunde.',true)}
+   else if(s.stare==='lucrez'){const T=s.total,k=s.gata;
+    if(k===0){if(!zis0){zis0=true;say('Am început separarea. Melodia are '+T+(T===1?' bucată':T%100<20?' bucăți':' de bucăți')+' de câte 8 secunde. '+(T>1?'Îți spun cât mai durează după prima.':''),true)}}
+    else if(!zis1&&T>1&&k<T){zis1=true;last=Math.floor(k*4/T);say('Prima bucată e gata. Toată melodia mai durează cam '+brCat(s.sec*(T-k)/k)+'.',true)}
+    else{const p=Math.floor(k*100/T),q=Math.floor(p/25);if(q>last&&p<100){last=q;say('Separarea a ajuns la '+p+' la sută.',true)}}}}
+  say('Separarea e gata. Pregătesc rezultatul.',true);
+  const rd=async f=>new Float32Array(await (await fetch('/sep/'+f+'?'+Date.now())).arrayBuffer());
+  let v=await rd('voce.f32');const vb=AC.createBuffer(2,n,SR);vb.copyToChannel(v.subarray(0,n),0);vb.copyToChannel(v.subarray(n,2*n),1);v=null;
+  let db=null;if(tobe){let d=await rd('tobe.f32');db=AC.createBuffer(2,n,SR);db.copyToChannel(d.subarray(0,n),0);db.copyToChannel(d.subarray(n,2*n),1);d=null}
+  BREP='telefon';return await brFin(b,vb,db,SR,t0,key)}
+ catch(e){console.warn('brSepApp',e);say(e&&e.message==='memorie'?'Telefonul nu a avut destulă memorie pentru separarea cu inteligență artificială. Închide celelalte aplicații și încearcă din nou, sau folosește o melodie mai scurtă. Acum folosesc metoda simplă.':'Separarea cu inteligență artificială nu a mers pe acest telefon. Folosesc metoda simplă.',true);return null}
+ finally{try{A.ecranAprins(false)}catch(e){}}}
 async function aiSep(b,ce,tobe){if(!AIok)return brSep(b,ce,tobe);const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
  try{const est=Math.max(1,Math.round(b.duration*(q?4.5:1.5)/60));say((ce||'Separ vocea')+' cu inteligență artificială'+(q?', la calitate maximă':'')+'. Durează cam '+est+(est===1?' minut':' minute')+'. Îți spun cum avansez. Poți face altceva între timp, dar nu închide pagina.',true);
   const r0=await fetch(AIU+'/api/separa?calitate='+q,{method:'POST',body:wav(b),headers:{'Content-Type':'audio/wav'}});if(!r0.ok)throw new Error('server');const {id}=await r0.json();let last=-1;
@@ -1417,13 +1452,19 @@ async function dl(base,b){try{const fm=$('sfmt')?$('sfmt').value:'wav',lt=$('slu
   if(isFinite(r.L0)){b=r.b;info=' Volumul final: '+dB1(r.L1)+' LUFS (înainte era '+dB1(r.L0)+' LUFS), cu vârful cel mai mare la '+dB1(r.pk)+' dB.'+(r.L1<-lt-1?' Înregistrarea era foarte încetă, așa că am ridicat-o doar cât s-a putut fără să crească prea mult zgomotul.':'')}else info=' Melodia e aproape liniște, așa că nu i-am schimbat volumul.'}
  if(fm==='mp3'){say('Fac fișierul MP3. La o melodie întreagă durează câteva secunde.');if(await lameLoad()){data=await mp3Bytes(b,320);name=base+'.mp3'}else info+=' Nu am putut face MP3-ul, așa că l-am salvat ca WAV.'}
  if(!data){data=new Uint8Array(await wav(b).arrayBuffer());name=base+'.wav'}
+ // În aplicația Android: fișierul se scrie în Descărcări, dosarul „Studio audio”, prin partea nativă (pe bucăți, ca să nu țin totul de două ori în memorie).
+ if(APP){const A=window.AndroidApp,mp=name.endsWith('.mp3');let r=A.salvareIncep(name,mp?'audio/mpeg':'audio/wav');
+  if(r==='voie')return say('Ca să salvez în Descărcări, telefonul îți cere voie. Alege Permite, apoi apasă din nou butonul de salvare.',true);if(r!=='ok')throw new Error(r);
+  const CH=3<<20;for(let o=0;o<data.length;o+=CH){r=A.salvareBucata(await b64(data.subarray(o,o+CH)));if(r!=='ok')throw new Error(r)}
+  r=A.salvareGata();if(!r.startsWith('ok:'))throw new Error(r);
+  return say('Gata, am salvat fișierul '+r.slice(3)+' în Descărcări, în dosarul Studio audio.'+info+' Ca să-l trimiți pe WhatsApp, pe e-mail sau în Drive, apasă „Trimite ultimul fișier salvat”, la secțiunea Salvarea fișierelor.')}
  const d=window.claude&&await window.claude.use('downloads');
  if(!d){if(window.claude)return say('Descărcarea nu este disponibilă aici. Deschide meniul playerului și alege Descarcă.');const mp=name.endsWith('.mp3'),a=document.createElement('a');
   const dir=mp||AIWEB;SHL={name,data,type:mp?'audio/mpeg':'audio/wav'};
   a.href=URL.createObjectURL(dir?new Blob([data],{type:SHL.type}):new Blob([await zipBytes(name,data)],{type:'application/zip'}));a.download=dir?name:base+'.zip';document.body.appendChild(a);a.click();a.remove();
   return say('Am pornit descărcarea fișierului '+(dir?name:base+'.zip')+'.'+info+(shOk?' Ca să-l trimiți pe WhatsApp, pe e-mail sau în Drive, apasă „Trimite ultimul fișier salvat”, la secțiunea Salvarea fișierelor.':''))}
  say('Pregătesc fișierul. Va apărea o fereastră de confirmare. Alege Salvează.');await d.save({filename:base+'.zip',data:await zipBytes(name,data)});say('Gata, fișierul este salvat: '+name+', într-o arhivă zip.'+info)}catch(e){console.error(e);say(e&&e.code==='declined'?'Ai refuzat salvarea.':'Nu am putut salva fișierul.')}}
-if(shOk){$('shrw').hidden=false;$('shr').onclick=async()=>{if(!SHL)return say('Încă nu ai salvat niciun fișier. Salvează întâi, apoi apasă aici.',true);
+if(shOk||APP){$('shrw').hidden=false;$('shr').onclick=async()=>{if(APP){const r=AndroidApp.trimite();return say(r==='nimic'?'Încă nu ai salvat niciun fișier. Salvează întâi, apoi apasă aici.':'Am deschis lista aplicațiilor prin care poți trimite fișierul '+r.slice(3)+'. Alege, de exemplu, WhatsApp, Gmail sau Drive.',true)}if(!SHL)return say('Încă nu ai salvat niciun fișier. Salvează întâi, apoi apasă aici.',true);
  try{await navigator.share({files:[new File([SHL.data],SHL.name,{type:SHL.type})],title:SHL.name});say('Am trimis fișierul '+SHL.name+'.',true)}catch(e){say(e&&e.name==='AbortError'?'Nu am trimis fișierul.':'Nu am putut trimite fișierul. Îl găsești în Descărcări.',true)}}}
 const tget=()=>takes[+$('tk').value];
 $('tw').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');voice=t.v;voiceRaw=t.raw;say('Lucrezi acum la '+t.n+'.');build(true,true)};
@@ -1445,7 +1486,7 @@ function helpFor(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(
  if(an&&cr)return b+'Pe Android cu Chrome: deschide Setări pe telefon, alege Aplicații, apoi Chrome, apoi Permisiuni, apoi Microfon, și alege Permite. Apoi în Chrome deschide meniul cu trei puncte și alege Reîncărcare.'+e;
  if(cr)return b+'În Chrome pe computer: apasă pictograma din stânga adresei, alege Microfon și Permite, apoi apasă F5 ca să reîncărci pagina.'+e;
  return b+'În browser, deschide setările site-ului din stânga adresei, alege Microfon, Permite, apoi reîncărca pagina.'+e}
-function steps2(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),an=/Android/.test(u),cr=/CriOS|Chrome\//.test(u)&&!/Edg\/|OPR\//.test(u),fin='Reîncărcă pagina și apasă din nou Înregistrează.';
+function steps2(){if(APP)return['Când apeși prima dată Înregistrează sau Cere acces la microfon, telefonul te întreabă dacă aplicația poate înregistra sunet. Alege Permite sau Când folosești aplicația.','Dacă ai ales Nu permite: deschide Setări, apoi Aplicații, Studio audio accesibil, Permisiuni, Microfon, și alege Permite.'];const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),an=/Android/.test(u),cr=/CriOS|Chrome\//.test(u)&&!/Edg\/|OPR\//.test(u),fin='Reîncărcă pagina și apasă din nou Înregistrează.';
  if(ios&&cr)return['Deschide aplicația Setări a telefonului.','Derulează în jos până la Chrome și deschide-l.','Pornește comutatorul Microfon. Dacă nu îl vezi, apasă mai întâi Cere acces la microfon, în secțiunea Permisiuni.','Întoarce-te în Chrome. '+fin];
  if(ios)return['Deschide linkul în Safari, nu în aplicația Claude.','Apasă butonul aA din bara cu adresa. Cu VoiceOver se numește Meniu pagină.','Alege Setări site web.','Alege Microfon, apoi Permite.',fin];
  if(an&&cr)return['Deschide Setări pe telefon.','Alege Aplicații, apoi Chrome.','Alege Permisiuni, apoi Microfon.','Alege Permite.','Întoarce-te în Chrome. '+fin];
@@ -1454,11 +1495,12 @@ function steps2(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(n
 const STEPS=steps2(),HELP='Microfonul este blocat. '+STEPS.map((s,i)=>'Pasul '+(i+1)+': '+s).join(' ');
 async function micPre(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('Acest browser nu poate folosi microfonul. Deschide linkul în Chrome, Edge, Firefox sau Safari.',true);return false}
  const s=await micState();
- if(s!=='granted')say('Acum apare o fereastră de la browser. Alege Permite, ca aplicația să folosească microfonul.',true);return true}
+ if(s!=='granted')say('Acum apare o fereastră de la '+(APP?'telefon':'browser')+'. Alege Permite, ca aplicația să folosească microfonul.',true);return true}
 function micErr(x){const n=x&&x.name;if(n==='NotFoundError')return'Nu găsesc niciun microfon. Verifică dacă este conectat.';if(n==='NotReadableError')return'Microfonul este folosit de altă aplicație. Închide-o și încearcă din nou.';return(mpDenied()?NOFRAME+' ':'')+'Accesul la microfon a fost refuzat sau blocat. Dacă nu a apărut nicio fereastră, deschide linkul direct în browser, nu într-o altă aplicație. '+HELP}
 $('pm4').onclick=()=>{let w=null;if(/^https?:/.test(location.href)){try{w=window.open(location.href,'_blank')}catch(e){}}
  if(!w){try{w=window.open(URL.createObjectURL(new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'})),'_blank')}catch(e){}}
  say(w?'Am deschis pagina într-o filă nouă. Treci la ea și apasă Cere acces la microfon.':'Browserul nu a lăsat deschiderea. Folosește fișierul index.html pe un site gratuit.',true)};
+if(APP){$('pm4').hidden=true;const ps=$('a13').parentNode.querySelectorAll('p');if(ps[0])ps[0].textContent='Aplicația cere doar ce are nevoie. Microfonul se cere când apeși Înregistrează sau aici: telefonul îți arată o fereastră, iar tu alegi Permite. Fișierele salvate merg în Descărcări, dosarul Studio audio. Fișierele din telefon le alegi tu.';if(ps[1])ps[1].hidden=true}
 $('pmh').innerHTML='<ol>'+STEPS.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
 $('pm1').onclick=async()=>{if(!(await micPre()))return;try{const s=await gum({audio:true});s.getTracks().forEach(t=>t.stop());say('Microfonul este permis. Poți să te înregistrezi.')}catch(x){say(micErr(x))}};
 $('pm2').onclick=async()=>{const m=await micState(),N={granted:'permis',denied:'blocat',prompt:'încă nu ai ales',unknown:'nu pot afla starea'};say('Microfon: '+N[m]+'. Salvarea fișierelor cere confirmare la fiecare descărcare.',true)};
@@ -2130,5 +2172,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)exit
 document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.code==='KeyR'){e.preventDefault();$('rec').click()}if(e.code==='KeyG'){e.preventDefault();$('go').click()}});
 </script>
 <section aria-labelledby="alic"><h2 id="alic">Despre sunete și licențe</h2>
-<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0. Scoaterea vocii direct în aplicație folosește modelul Demucs (Meta), licența MIT, rulat cu ONNX Runtime Web (Microsoft), licența MIT.</p>
+<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0. Scoaterea vocii direct în aplicație folosește modelul Demucs (Meta), licența MIT, rulat cu ONNX Runtime Web (Microsoft), licența MIT. În aplicația Android, modelul rulează cu ONNX Runtime pentru Android (Microsoft, licența MIT), iar partea nativă folosește bibliotecile AndroidX (Google, licența Apache 2.0).</p>
 </main></body></html>
