@@ -1,0 +1,13 @@
+Copiile locale ale fișierelor pe care aplicația le lua de pe internet, ca să meargă și fără internet.
+Fiecare fișier stă în resurse\<site>\<calea din adresa lui>. Lista completă a adreselor: lista-resurse.txt.
+Dacă dosarul se șterge, aplicația le ia din nou de pe internet; cu descarca-resurse.ps1 se pot descărca iar aici.
+Copiile se folosesc când aplicația e deschisă cu „Porneste Studio Audio.bat” (serverul local le servește).
+
+Surse și licențe:
+- smpldsnds.github.io/sonic-pi-samples: tobele electronice din Sonic Pi (sunete din freesound.org), licența CC0 (domeniul public).
+- smpldsnds.github.io/sgossner-vcsl: percuțiile acustice din VCSL (Versilian Community Sample Library), licența CC0.
+- gleitz.github.io/midi-js-soundfonts/MusyngKite: instrumentele reale (pian, vioară, coarde și altele), din soundfont-ul MusyngKite, licența CC BY-SA 3.0.
+- cdn.jsdelivr.net/gh/sfzinstruments/MTG.SoloSax: saxofonul tenor înregistrat de MTG (Music Technology Group, Universitat Pompeu Fabra), licența CC BY 4.0.
+- storage.googleapis.com/magentadata/js/checkpoints/ddsp/tenor_saxophone: modelul DDSP de saxofon tenor (Google Magenta), licența Apache 2.0.
+- cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0: TensorFlow.js, licența Apache 2.0.
+- cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1: lamejs, pentru salvarea în MP3, licența LGPL 3.0.
