@@ -437,9 +437,11 @@ async function brSession(){if(BRS)return BRS;if(BRP)return BRP;BRP=(async()=>{
  ort.env.wasm.wasmPaths=base;ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;ort.env.logLevel='error';
  const r=await fetch((location.protocol==='file:'?AIU+'/':'')+BRM);if(!r.ok)throw new Error('model '+r.status);
  const tot=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader?r.body.getReader():null;let buf;
- if(rd&&tot){buf=new Uint8Array(tot);let got=0,last=0,fromNet=false;const t0=Date.now();for(;;){const{done,value}=await rd.read();if(done)break;buf.set(value,got);got+=value.length;
+ // Mărimea anunțată poate fi a fișierului comprimat (GitHub Pages îl comprimă pe drum), deci adun bucățile și le lipesc la sfârșit; procentul îl socotesc după cele 86 MB reale.
+ if(rd){const parts=[];let got=0,last=0,fromNet=false;const t0=Date.now(),full=Math.max(tot,90726244);for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
    if(!fromNet&&Date.now()-t0>1500){fromNet=true;say('Descarc modelul de separare a vocii, 86 MB. Se face o singură dată; apoi merge și fără internet.',true)}
-   const q=Math.floor(got*4/tot);if(fromNet&&q>last&&q<4){last=q;say('Modelul s-a descărcat '+q*25+' la sută.',true)}}if(got<tot)buf=buf.subarray(0,got)}
+   const q=Math.floor(got*4/full);if(fromNet&&q>last&&q<4){last=q;say('Modelul s-a descărcat '+q*25+' la sută.',true)}}
+   buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}}
  else buf=new Uint8Array(await r.arrayBuffer());
  let err=null;for(const ep of (navigator.gpu?['webgpu','wasm']:['wasm'])){try{BRS=await ort.InferenceSession.create(buf,{executionProviders:[ep],graphOptimizationLevel:'all'});BREP=ep;break}catch(e){err=e}}
  if(!BRS)throw err||new Error('sesiune');BRORT=ort;return BRS})();try{return await BRP}catch(e){BRP=null;throw e}}
