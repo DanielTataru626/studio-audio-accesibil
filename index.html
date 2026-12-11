@@ -402,12 +402,76 @@ const RSL=u=>{try{const x=new URL(u);return(location.protocol==='file:'?AIU+'/':
 async function rfetch(u,o){const l=RSL(u);if(l){try{const r=await fetch(l,o);if(r.ok)return r}catch(e){if(o&&o.signal&&o.signal.aborted)throw e}}return fetch(u,o)}
 // adresa de folosit pentru un fișier care nu se cere cu fetch (scriptul TensorFlow.js, modelul DDSP): copia locală dacă există, altfel cea de pe internet
 async function rUrl(u){const l=RSL(u);if(l){try{const r=await fetch(l);if(r.ok)return l}catch(e){}}return u}
-function aiTxt(){const t=AINO?'Pe telefon, separarea cu inteligență artificială nu este încă disponibilă, așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
-async function aiPing(){if(AINO){AIok=false;aiTxt();return false}try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),1500),r=await fetch(AIU+'/api/ping',{cache:'no-store',signal:c.signal});clearTimeout(tm);AIok=r.ok&&!!(await r.json()).ai}catch(e){AIok=false}aiTxt();return AIok}
+function aiTxt(){const t=!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':AINO?'Pe acest telefon, separarea cu inteligență artificială nu merge, așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
+async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),1500),r=await fetch(AIU+'/api/ping',{cache:'no-store',signal:c.signal});clearTimeout(tm);AIok=r.ok&&!!(await r.json()).ai}catch(e){AIok=false}aiTxt();return AIok||brOk()}
 // Trimite melodia la server, așteaptă separarea și întoarce {acapela, negativ, faraTobe} ca AudioBuffer, la aceeași rată ca melodia. null dacă nu merge.
 // faraTobe (voce + bas + restul instrumentelor) vine doar de la serverul nou (versiunea 2); la unul vechi este null.
 // ce (opțional): ce spun la început, de exemplu „Scot tobele vechi” în loc de „Separ vocea”.
-async function aiSep(b,ce){const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
+// Separarea vocii direct în pagină, fără server (pe telefon și pe site): același model ca serverul, htdemucs (Meta, licența MIT), transformat în ONNX.
+// În model e doar rețeaua; STFT-ul și iSTFT-ul le fac aici, exact ca Demucs (n_fft 4096, pas 1024, fereastra Hann, normalizat). Rulează cu onnxruntime-web (Microsoft, MIT):
+// pe placa video (WebGPU) când browserul o are, altfel pe procesor (WebAssembly). Melodia se lucrează pe bucăți de 7,8 secunde care se suprapun un sfert, ca la server.
+// Modelul (86 MB, greutățile păstrate pe jumătate de mărime, calculul la precizie întreagă) se descarcă o singură dată și rămâne în telefon (lucrătorul din fundal îl ține minte).
+const BRM='model-voce/htdemucs-voce-f16.onnx',ORTD='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',BRSEG=343980,BRN=4096,BRH=1024,BRF=2048,BRT=336;
+let BRS=null,BRORT=null,BREP='',BRP=null;
+const brOk=()=>typeof WebAssembly==='object'&&typeof fetch==='function';
+// FFT complex, radix 2, pe loc (semnul minus = directă, plus = inversă fără împărțire)
+const BRW=(()=>{const w=new Float64Array(BRN);for(let n=0;n<BRN;n++)w[n]=0.5-0.5*Math.cos(2*Math.PI*n/BRN);return w})(),
+ BRFT=(()=>{const N=BRN,rev=new Uint16Array(N),c=new Float64Array(N/2),s=new Float64Array(N/2);let b=Math.log2(N);for(let i=0;i<N;i++){let r=0,x=i;for(let j=0;j<b;j++){r=(r<<1)|(x&1);x>>=1}rev[i]=r}for(let i=0;i<N/2;i++){c[i]=Math.cos(2*Math.PI*i/N);s[i]=Math.sin(2*Math.PI*i/N)}return{rev,c,s}})();
+function brFFT(re,im,inv){const N=BRN,{rev,c,s}=BRFT;for(let i=0;i<N;i++){const j=rev[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let size=2;size<=N;size<<=1){const h=size>>1,st=N/size;for(let i=0;i<N;i+=size)for(let j=0;j<h;j++){const k=j*st,wr=c[k],wi=inv?s[k]:-s[k],a=i+j,b=a+h,xr=re[b]*wr-im[b]*wi,xi=re[b]*wi+im[b]*wr;re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi}}}
+// Spectrul unei bucăți (ca HTDemucs._spec): umplere prin oglindire, apoi STFT centrat; păstrez 2048 de frecvențe și cadrele 2..337. Rezultat: [2 canale × (real, imaginar)] × 2048 × 336.
+function brSpec(chs,mag){const L=BRSEG,pad=BRH/2*3,Lp=BRT*BRH+2*pad,re=new Float64Array(BRN),im=new Float64Array(BRN),sc=1/Math.sqrt(BRN);
+ const x1=(x,k)=>{if(k<0)k=-k;if(k>=L)k=2*(L-1)-k;return x[k]||0};
+ for(let c=0;c<2;c++){const x=chs[c];for(let t=0;t<BRT;t++){const f=t+2,st=f*BRH-BRN/2;
+   for(let n=0;n<BRN;n++){let p=st+n;if(p<0)p=-p;if(p>=Lp)p=2*(Lp-1)-p;re[n]=x1(x,p-pad)*BRW[n];im[n]=0}
+   brFFT(re,im,false);const o0=(c*2)*BRF*BRT,o1=(c*2+1)*BRF*BRT;for(let k=0;k<BRF;k++){mag[o0+k*BRT+t]=re[k]*sc;mag[o1+k*BRT+t]=im[k]*sc}}}}
+// Înapoi în sunet (ca HTDemucs._ispec): iSTFT cu suprapunere și împărțire la anvelopa ferestrei, apoi tai umplutura.
+function brISpec(spec,c,out){const L=BRSEG,pad=BRH/2*3,le=BRH*Math.ceil(L/BRH)+2*pad,nf=BRT+4,M=(nf-1)*BRH+BRN,acc=new Float64Array(M),ws=new Float64Array(M),re=new Float64Array(BRN),im=new Float64Array(BRN),sc=Math.sqrt(BRN)/BRN;
+ for(let f=0;f<nf;f++){const o=f*BRH;for(let n=0;n<BRN;n++)ws[o+n]+=BRW[n]*BRW[n];if(f<2||f>=BRT+2)continue;const t=f-2,o0=(c*2)*BRF*BRT,o1=(c*2+1)*BRF*BRT;
+  for(let k=0;k<BRF;k++){re[k]=spec[o0+k*BRT+t];im[k]=spec[o1+k*BRT+t]}re[BRF]=0;im[BRF]=0;for(let k=BRF+1;k<BRN;k++){re[k]=re[BRN-k];im[k]=-im[BRN-k]}
+  brFFT(re,im,true);for(let n=0;n<BRN;n++)acc[o+n]+=re[n]*sc*BRW[n]}
+ for(let i=0;i<L;i++){const j=i+pad+BRN/2;out[i]=ws[j]>1e-11?acc[j]/ws[j]:0}}
+// Pornește onnxruntime-web și modelul (o singură dată). Descărcarea modelului spune cât a ajuns.
+async function brSession(){if(BRS)return BRS;if(BRP)return BRP;BRP=(async()=>{
+ const mj=await rUrl(ORTD+'ort.webgpu.min.mjs'),base=new URL(mj.replace(/ort\.webgpu\.min\.mjs$/,''),location.href).href,ort=await import(new URL(mj,location.href).href);
+ ort.env.wasm.wasmPaths=base;ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;ort.env.logLevel='error';
+ const r=await fetch((location.protocol==='file:'?AIU+'/':'')+BRM);if(!r.ok)throw new Error('model '+r.status);
+ const tot=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader?r.body.getReader():null;let buf;
+ if(rd&&tot){buf=new Uint8Array(tot);let got=0,last=0,fromNet=false;const t0=Date.now();for(;;){const{done,value}=await rd.read();if(done)break;buf.set(value,got);got+=value.length;
+   if(!fromNet&&Date.now()-t0>1500){fromNet=true;say('Descarc modelul de separare a vocii, 86 MB. Se face o singură dată; apoi merge și fără internet.',true)}
+   const q=Math.floor(got*4/tot);if(fromNet&&q>last&&q<4){last=q;say('Modelul s-a descărcat '+q*25+' la sută.',true)}}if(got<tot)buf=buf.subarray(0,got)}
+ else buf=new Uint8Array(await r.arrayBuffer());
+ let err=null;for(const ep of (navigator.gpu?['webgpu','wasm']:['wasm'])){try{BRS=await ort.InferenceSession.create(buf,{executionProviders:[ep],graphOptimizationLevel:'all'});BREP=ep;break}catch(e){err=e}}
+ if(!BRS)throw err||new Error('sesiune');BRORT=ort;return BRS})();try{return await BRP}catch(e){BRP=null;throw e}}
+// Separă vocea din b (AudioBuffer). Întoarce {acapela, negativ, faraTobe:null}, la rata și lungimea melodiei, sau null dacă nu merge.
+async function brSep(b,ce){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br')return aiMem.get(key).r;
+ try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în aplicație. Pregătesc modelul.',true);await tick();
+  const s=await brSession(),ort=BRORT,SR=44100;
+  let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
+  const n=x.length,L0=x.getChannelData(0),R0=x.getChannelData(x.numberOfChannels>1?1:0);
+  let mu=0;for(let i=0;i<n;i++)mu+=(L0[i]+R0[i])/2;mu/=n;let va=0;for(let i=0;i<n;i++){const d=(L0[i]+R0[i])/2-mu;va+=d*d}const sd=Math.sqrt(va/Math.max(1,n-1))+1e-8;
+  const stride=Math.floor(0.75*BRSEG),offs=[];for(let o=0;o<n;o+=stride)offs.push(o);
+  const W=new Float32Array(BRSEG),hS=BRSEG>>1;for(let i=0;i<BRSEG;i++)W[i]=i<hS?(i+1):(BRSEG-i);const wm=Math.max(...[W[hS-1],W[hS]]);for(let i=0;i<BRSEG;i++)W[i]/=wm;
+  const oL=new Float32Array(n),oR=new Float32Array(n),sw=new Float32Array(n),mag=new Float32Array(4*BRF*BRT),mix=new Float32Array(2*BRSEG),vL=new Float32Array(BRSEG),vR=new Float32Array(BRSEG);
+  const t0=Date.now();let last=0;
+  for(let k=0;k<offs.length;k++){const o=offs[k],vl=Math.min(BRSEG,n-o),a=mix.subarray(0,BRSEG),c=mix.subarray(BRSEG);a.fill(0);c.fill(0);
+   for(let i=0;i<vl;i++){a[i]=(L0[o+i]-mu)/sd;c[i]=(R0[o+i]-mu)/sd}
+   brSpec([a,c],mag);
+   const res=await s.run({mag:new ort.Tensor('float32',mag,[1,4,BRF,BRT]),mix:new ort.Tensor('float32',mix,[1,2,BRSEG])}),sp=res.spec.data,wv=res.wave.data;
+   brISpec(sp,0,vL);brISpec(sp,1,vR);
+   for(let i=0;i<vl;i++){const w=W[i];oL[o+i]+=w*(vL[i]+wv[i]);oR[o+i]+=w*(vR[i]+wv[BRSEG+i]);sw[o+i]+=w}
+   if(res.spec.dispose){res.spec.dispose();res.wave.dispose()}
+   const p=Math.floor((k+1)*100/offs.length),el=(Date.now()-t0)/1000,rem=el*(offs.length-k-1)/(k+1);
+   if(k===0&&offs.length>1)say('Prima bucată e gata. Toată melodia mai durează cam '+(rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde'))(Math.max(1,Math.round(rem/10)*10)):((m)=>m===1?'un minut':m+(m<20?' minute':' de minute'))(Math.round(rem/60)))+'.',true);
+   else if(Math.floor(p/25)>last&&p<100){last=Math.floor(p/25);say('Separarea a ajuns la '+p+' la sută.',true)}
+   await tick()}
+  for(let i=0;i<n;i++){const w=sw[i]||1;oL[i]=oL[i]/w*sd+mu;oR[i]=oR[i]/w*sd+mu}
+  let vb=AC.createBuffer(2,n,SR);vb.copyToChannel(oL,0);vb.copyToChannel(oR,1);
+  if(SR!==b.sampleRate){const oc=new OfflineAudioContext(2,b.length,b.sampleRate),sn=oc.createBufferSource();sn.buffer=vb;sn.connect(oc.destination);sn.start();vb=await oc.startRendering()}
+  const N=b.length,ng=AC.createBuffer(2,N,b.sampleRate);for(let ch=0;ch<2;ch++){const m=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),v=vb.getChannelData(ch),o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=m[i]-(v[i]||0);ng.copyToChannel(o,ch)}
+  const r={acapela:vb,negativ:ng,faraTobe:null,br:BREP,sec:(Date.now()-t0)/1000};aiMem.set(key,{q:'br',r});return r}
+ catch(e){console.warn('brSep',e);say('Separarea cu inteligență artificială în aplicație nu a mers pe acest dispozitiv. Folosesc metoda simplă.',true);return null}}
+async function aiSep(b,ce){if(!AIok)return brSep(b,ce);const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
  try{const est=Math.max(1,Math.round(b.duration*(q?4.5:1.5)/60));say((ce||'Separ vocea')+' cu inteligență artificială'+(q?', la calitate maximă':'')+'. Durează cam '+est+(est===1?' minut':' minute')+'. Îți spun cum avansez. Poți face altceva între timp, dar nu închide pagina.',true);
   const r0=await fetch(AIU+'/api/separa?calitate='+q,{method:'POST',body:wav(b),headers:{'Content-Type':'audio/wav'}});if(!r0.ok)throw new Error('server');const {id}=await r0.json();let last=-1;
   for(;;){const s=await (await fetch(AIU+'/api/stare?id='+id,{cache:'no-store'})).json();if(s.stare==='gata')break;if(s.stare==='eroare'||s.stare==='necunoscut')throw new Error(s.mesaj||'eroare');
@@ -2014,5 +2078,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)exit
 document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.code==='KeyR'){e.preventDefault();$('rec').click()}if(e.code==='KeyG'){e.preventDefault();$('go').click()}});
 </script>
 <section aria-labelledby="alic"><h2 id="alic">Despre sunete și licențe</h2>
-<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0.</p>
+<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0. Scoaterea vocii direct în aplicație folosește modelul Demucs (Meta), licența MIT, rulat cu ONNX Runtime Web (Microsoft), licența MIT.</p>
 </main></body></html>

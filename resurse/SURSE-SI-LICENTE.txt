@@ -12,3 +12,5 @@ Surse și licențe:
 - cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0: TensorFlow.js, licența Apache 2.0.
 - cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1: lamejs, pentru salvarea în MP3, licența LGPL 3.0.
 - smpldsnds.github.io/drum-machines: tobele aparatelor Roland TR-808 și LinnDrum LM-2, colecția publicată ca domeniu public (public domain); țin locul tobelor din „tobe-noi” pe telefon și pe site.
+- cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1: ONNX Runtime Web (Microsoft), licența MIT; rulează modelul de separare a vocii.
+- model-voce/htdemucs-voce-f16.onnx (lângă aplicație): rețeaua Hybrid Transformer Demucs (Meta, github.com/facebookresearch/demucs), licența MIT, exportată doar pentru voce.
