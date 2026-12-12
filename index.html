@@ -267,7 +267,8 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <div data-r="vv|Volum voce|0|150|5|100| la sută|Cât de tare se aude vocea în rezultat. 100 înseamnă volumul normal."></div>
 <div data-r="bv|Volum negativ|0|150|5|70| la sută|Cât de tare se aude negativul în rezultat. 100 înseamnă volumul normal."></div>
 <button id="go">Pornește rezultatul</button>
-<p>Rezultatul se aude în player-ul din josul ecranului. Ca să-l salvezi, apasă „Descarcă rezultatul final”, în secțiunea Înregistrările mele. Formatul, MP3 sau WAV, și volumul final le alegi în secțiunea Salvarea fișierelor.</p></section>
+<button id="tf2">Descarcă rezultatul final</button>
+<p>Rezultatul se aude în player-ul din josul ecranului. Ca să-l salvezi, apasă „Descarcă rezultatul final”, imediat mai sus. Același buton e și în secțiunea Înregistrările mele. Formatul, MP3 sau WAV, și volumul final le alegi în secțiunea Salvarea fișierelor.</p></section>
 
 <section aria-labelledby="a8"><h2 id="a8">Versuri</h2>
 <p>Scrie versurile aici. Butonul numără silabele aproximativ și arată cu ce se termină fiecare rând, ca să găsești rimele. Textul se păstrează în browser.</p>
@@ -1587,6 +1588,7 @@ $('tw').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');v
 $('tl').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');const p=$('pl');plNow=null;p.src=URL.createObjectURL(wav(t.v));p.play().catch(()=>{});say('Ascult '+t.n+'.')};
 $('td').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');dl('inregistrare-'+(+$('tk').value+1),t.v)};
 $('tf').onclick=()=>{if(!lastOut)return say('Nu ai încă un rezultat final. Înregistrează-te mai întâi.');dl('rezultat-final',lastOut)};
+$('tf2').onclick=()=>{if(!lastOut)return say('Nu ai încă un rezultat final. Înregistrează-te, apoi apasă Pornește rezultatul.',true);dl('rezultat-final',lastOut)};
 $('tx').onclick=()=>{const i=+$('tk').value;if(!takes[i])return say('Alege o înregistrare.');takes.splice(i,1);tkUp();say('Am șters înregistrarea.')};
 $('if').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Se importă fișierul. Poate dura câteva secunde.');try{const b=await dec(f),m=$('im').value;
  if(m==='v'){const mb=AC.createBuffer(1,b.length,b.sampleRate);mb.copyToChannel(mono(b),0);voice=mb;voiceRaw=mb;takes.push({n:'Importat '+(takes.length+1),raw:mb,v:mb});tkUp();say('Înregistrarea este importată, '+Math.round(mb.duration)+' secunde. O poți curăța și corecta.');build(true,true)}
