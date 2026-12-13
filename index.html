@@ -166,7 +166,9 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <p>„Altă variantă” păstrează genul, ritmul și tonalitatea, dar schimbă melodia, tobele, umpluturile și basul.</p>
 <p id="cmst" role="status"></p>
 <button id="cl2">Ascultă negativul compus</button>
-<audio id="pb" controls aria-label="Negativul compus"></audio></section>
+<audio id="pb" controls aria-label="Negativul compus"></audio>
+<button id="cmdl">Descarcă negativul compus</button>
+<p>Salvează negativul exact cum a ieșit, fără să mai treci prin alte secțiuni. Formatul, MP3 sau WAV, și volumul final le alegi în secțiunea Salvarea fișierelor.</p></section>
 
 <section aria-labelledby="a3"><h2 id="a3">Înregistrează-te</h2>
 <p>Când apeși, negativul pornește și te înregistrezi în același timp. Merge cu căști sau fără.</p>
@@ -1307,11 +1309,14 @@ function roUI(setBpm){const G=RG[+$('rg').value||0];$('rgd').textContent=G.desc+
 roUI(true);
 $('rg').onchange=()=>{roUI(true);say('Gen ales: '+RG[+$('rg').value].nm+'. Ritm '+$('tp').value+'.')};
 $('cm').onclick=async()=>{say('Se compune negativul. Poate dura.',true);await tick();try{const r=await roCompose(),b=r.buf;
-  backing=b;fromC=true;clubOut=null;jOrig=b;jSt=0;jSpd=1;jTO=null;roLast={root:r.root};if($('pb').src.startsWith('blob:'))URL.revokeObjectURL($('pb').src);$('pb').src=URL.createObjectURL(wav(b));
-  const m='Negativul în stilul '+r.G.nm+' are '+Math.round(b.duration)+' secunde, la '+r.bpm+' de bătăi pe minut, cu tonica '+NM[r.root]+', în gama '+RSCN[r.G.sc]+'. Varianta '+roVar+'. '+(r.only.includes('h')?'Conține tobe, bas și acorduri, fără melodie.':'Conține doar tobe și bas.')+' Structura: '+r.plan.join(', ')+'.'
+  backing=b;fromC=true;clubOut=null;jOrig=b;jSt=0;jSpd=1;jTO=null;roLast={root:r.root};cmOut={b,nume:'negativ-'+r.G.nm.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+r.bpm+'bpm'};if($('pb').src.startsWith('blob:'))URL.revokeObjectURL($('pb').src);$('pb').src=URL.createObjectURL(wav(b));
+  const m='Negativul în stilul '+r.G.nm+' are '+nde(Math.round(b.duration),'secunde')+', la '+nde(r.bpm,'bătăi pe minut')+', cu tonica '+NM[r.root]+', în gama '+RSCN[r.G.sc]+'. Varianta '+roVar+'. '+(r.only.includes('h')?'Conține tobe, bas și acorduri, fără melodie.':'Conține doar tobe și bas.')+' Structura: '+r.plan.join(', ')+'.'
    +(r.real.length?' Instrumente reale: '+lstRo(r.real)+'.':'')+(r.lost.length?' Nu am putut încărca '+lstRo(r.lost)+', așa că le-am făcut prin sinteză.':'')
    +(r.dreal?' Tobele sunt mostre reale'+(r.dsyn.length?', în afară de '+lstRo(r.dsyn.map(i=>DNM[i]||i))+', făcute prin sinteză':'')+'.':' Tobele sunt făcute prin sinteză.')+' Apasă Ascultă negativul compus.';
   $('cmst').textContent=m;say(m,true)}catch(x){console.error(x);say('Eroare la compunere: '+(x&&x.message?x.message:'necunoscută'),true)}};
+// Negativul compus cel mai nou, ca să se poată descărca direct din Compune un negativ (cu numele genului și tempo-ul).
+let cmOut=null;
+$('cmdl').onclick=()=>{if(!cmOut)return say('Încă nu ai compus niciun negativ. Apasă întâi Generează negativul.',true);dl(cmOut.nume,cmOut.b)};
 $('rgn').onclick=async()=>{roSeed=1+Math.floor(Math.random()*999999);roVar++;await $('cm').onclick()};
 function gate(d,sr,thr,full){let env=0,g=1;const fl=full?0:0.05,a=Math.exp(-1/(0.005*sr)),r=Math.exp(-1/((full?0.05:0.15)*sr));for(let i=0;i<d.length;i++){const x=Math.abs(d[i]);env=x>env?a*env+(1-a)*x:r*env+(1-r)*x;const t=env>thr?1:fl;g+=(t-g)*(t>g?0.01:0.002);d[i]*=g}}
 function track(d,sr,k,amt){const D=4,n=Math.floor(d.length/D),x=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=0;j<D;j++)s+=d[i*D+j];x[i]=s/D}
@@ -2291,6 +2296,10 @@ document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.c
 </script>
 <section aria-labelledby="anou"><h2 id="anou">Ce e nou</h2>
 <p>Aici afli pe scurt ce s-a adăugat în aplicație, cele mai noi lucruri primele.</p>
+<h3>13 decembrie 2026</h3>
+<ul>
+<li>La Compune un negativ e acum butonul Descarcă negativul compus: îl salvezi direct, exact cum a ieșit, fără să mai treci prin Mixează și ascultă.</li>
+</ul>
 <h3>12 decembrie 2026</h3>
 <ul>
 <li>La Mixează și ascultă e acum și butonul Descarcă rezultatul final, imediat după Pornește rezultatul, ca să salvezi fără să schimbi secțiunea.</li>
