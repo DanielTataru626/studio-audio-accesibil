@@ -433,7 +433,7 @@ async function rUrl(u){const l=RSL(u);if(l){try{const r=await fetch(l);if(r.ok)r
 // Ce spun când separarea cu inteligență artificială nu a mers: pe laptop, cu pagina locală, e vorba de server; pe site și pe telefon, de modelul din aplicație.
 const AIWEB=/^https?:$/.test(location.protocol)&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 const AIL=dupa=>APP?'Separarea cu inteligență artificială nu a mers acum pe acest telefon.':AIWEB?'Separarea cu inteligență artificială din aplicație nu a mers acum: pe telefon are nevoie de acces la placa video și, prima dată, de descărcarea modelului de 86 MB.':'Serverul local nu este pornit acum: de obicei pornește singur, odată cu Windows; dacă l-ai închis, deschide fișierul „Porneste Studio Audio” și apasă din nou'+dupa+'.';
-function aiTxt(){const t=APP?'Separarea cu inteligență artificială se face direct în telefon, cu modelul inclus în aplicație: nu se descarcă nimic și merge și fără internet. Lucrează pe procesorul telefonului: la o melodie de 3 minute, de la vreo 5 minute pe un telefon nou până la un sfert de oră sau mai mult pe unul mai vechi. Eu îți spun ce fac și, după prima bucată, cât mai durează. Cât lucrează, poți bloca ecranul: procentul îl vezi și în notificări.':!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':AINO?'Pe acest telefon, browserul nu lasă aplicația să folosească placa video, iar pe procesor separarea cu inteligență artificială ar dura peste o jumătate de oră. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta. Cu Chrome actualizat, pe un telefon mai nou, poate merge.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
+function aiTxt(){const t=!APP&&aiNu()&&!AIok?'Pe acest dispozitiv, pagina s-a reîncărcat odată în timpul separării cu inteligență artificială, din lipsă de memorie. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta.':APP?'Separarea cu inteligență artificială se face direct în telefon, cu modelul inclus în aplicație: nu se descarcă nimic și merge și fără internet. Lucrează pe procesorul telefonului: la o melodie de 3 minute, de la vreo 5 minute pe un telefon nou până la un sfert de oră sau mai mult pe unul mai vechi. Eu îți spun ce fac și, după prima bucată, cât mai durează. Cât lucrează, poți bloca ecranul: procentul îl vezi și în notificări.':!AIok&&brOk()?'Separarea cu inteligență artificială se face direct în aplicație, pe acest '+(AINO?'telefon':'dispozitiv')+'. Prima dată se descarcă modelul de separare, 86 MB, o singură dată; apoi merge și fără internet. Durează mai mult decât cu serverul de pe laptop, iar eu îți spun cum avansez.':(AINO||MOBD)?'Pe acest telefon, browserul nu lasă aplicația să folosească placa video, iar pe procesor separarea cu inteligență artificială ar dura peste o jumătate de oră. Așa că folosesc metoda simplă: scot ce se aude la mijloc, între stânga și dreapta. Cu Chrome actualizat, pe un telefon mai nou, poate merge.':AIok?'Separarea cu inteligență artificială este pornită. Butoanele care scot vocea sau lasă doar vocea o folosesc singure. Durează câteva minute pentru o melodie, dar sună mult mai curat.':'Separarea cu inteligență artificială nu este pornită, așa că folosesc metoda simplă. Serverul local pornește de obicei singur, odată cu Windows. Dacă nu merge acum, deschide fișierul „Porneste Studio Audio”, din același folder, apoi apasă din nou butonul: pagina nu trebuie închisă.';['aist1','aist2'].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
 async function aiPing(){if(AINO){AIok=false;aiTxt();return brOk()}try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),1500),r=await fetch(AIU+'/api/ping',{cache:'no-store',signal:c.signal});clearTimeout(tm);AIok=r.ok&&!!(await r.json()).ai}catch(e){AIok=false}aiTxt();return AIok||brOk()}
 // Trimite melodia la server, așteaptă separarea și întoarce {acapela, negativ, faraTobe} ca AudioBuffer, la aceeași rată ca melodia. null dacă nu merge.
 // faraTobe (voce + bas + restul instrumentelor) vine doar de la serverul nou (versiunea 2); la unul vechi este null.
@@ -448,7 +448,12 @@ const BRM='model-voce/htdemucs-voce-tobe.onnx',ORTD='https://cdn.jsdelivr.net/np
 let BRS=null,BRORT=null,BREP='',BRP=null;
 // Cât mai durează, spus corect în română: „10 secunde”, „20 de secunde”, „un minut”, „25 de minute”.
 const brCat=rem=>rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde'))(Math.max(1,Math.round(rem/10)*10)):((m)=>m===1?'un minut':m+(m%100<20?' minute':' de minute'))(Math.round(rem/60));
-const brOk=()=>APP||(typeof WebAssembly==='object'&&typeof fetch==='function'&&!(AINO&&!navigator.gpu));
+// MOBD: telefon sau tabletă, oricum ar fi deschisă pagina (site, fișier HTML primit, aplicație). Pe iPad, Safari se dă drept Mac, dar are ecran tactil.
+// Pe ele, separarea din pagină merge doar cu placa video (WebGPU): pe procesor cere peste 1 GB de memorie, iar Safari pe iPhone închide și reîncarcă pagina.
+// saAInu: pe acest dispozitiv pagina s-a reîncărcat singură în timpul separării, deci de atunci folosesc metoda simplă.
+const MOBD=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const aiNu=()=>{try{return localStorage.getItem('saAInu')==='1'}catch(e){return false}};
+const brOk=()=>APP||(typeof WebAssembly==='object'&&typeof fetch==='function'&&!(MOBD&&!navigator.gpu)&&!aiNu());
 // FFT complex, radix 2, pe loc (semnul minus = directă, plus = inversă fără împărțire)
 const BRW=(()=>{const w=new Float64Array(BRN);for(let n=0;n<BRN;n++)w[n]=0.5-0.5*Math.cos(2*Math.PI*n/BRN);return w})(),
  BRFT=(()=>{const N=BRN,rev=new Uint16Array(N),c=new Float64Array(N/2),s=new Float64Array(N/2);let b=Math.log2(N);for(let i=0;i<N;i++){let r=0,x=i;for(let j=0;j<b;j++){r=(r<<1)|(x&1);x>>=1}rev[i]=r}for(let i=0;i<N/2;i++){c[i]=Math.cos(2*Math.PI*i/N);s[i]=Math.sin(2*Math.PI*i/N)}return{rev,c,s}})();
@@ -588,8 +593,8 @@ async function aiSep(b,ce,tobe){const md=AIok?($('aiq')&&$('aiq').checked?1:0):'
  if(m&&m.r&&(m.q===md||(m.q!==1&&md!==1))&&(!tobe||m.r.faraTobe))return m.r;
  const fp=sepAmp(b);let r=null;try{r=await SEPS.get(fp,b,md,tobe)}catch(e){}
  if(r){aiMem.set(b,{q:md,r});say((ce||'Separ vocea')+': am găsit separarea făcută deja pentru această melodie, păstrată din data trecută, așa că e gata pe loc.',true);await tick(400);return r}
- SEPX=false;const x=$('sepx');x.hidden=false;
- try{r=await aiSep0(b,ce,tobe)}finally{x.hidden=true}
+ SEPX=false;const x=$('sepx');x.hidden=false;const greu=!AIok&&!APP;if(greu)try{localStorage.setItem('saLucru',String(Date.now()))}catch(e){}
+ try{r=await aiSep0(b,ce,tobe)}finally{x.hidden=true;if(greu)try{localStorage.removeItem('saLucru')}catch(e){}}
  if(r){try{await SEPS.put(fp,r,md)}catch(e){}}
  return r}
 $('sepx').onclick=()=>{SEPX=true;say('Opresc separarea. Durează puțin, până se termină bucata la care lucrez.',true)};
@@ -1444,7 +1449,7 @@ function showSec(id){SECS.forEach(x=>{x.hidden=id!=='all'&&x.querySelector('h2')
 // ===== Aplicația Android: melodia primită cu „Deschide cu” sau „Trimite către” Studio audio se încarcă la „Joacă-te cu o melodie”.
 window.__primit=async()=>{if(!APP)return;let j=null;try{j=JSON.parse(AndroidApp.primit()||'null')}catch(e){}if(!j)return;
  say('Am primit melodia '+j.nume+'. O încarc.',true);
- try{const bl=await (await fetch(j.u)).blob(),f=new File([bl],j.nume,{type:bl.type||'audio/mpeg'});lastFile=f;backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;
+ try{const bl=await (await fetch(j.u)).blob(),f=new File([bl],j.nume,{type:bl.type||'audio/mpeg'});MEL.pune(f);lastFile=f;backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;
   showSec('a14');$('nv').value='a14';const h=$('a14');h.scrollIntoView();h.focus();playBuf(backing);
   say('Am încărcat melodia '+j.nume+' la secțiunea Joacă-te cu o melodie și pornește în player. Alege acum ce vrei să faci cu ea, de la Pasul 2.',true)}
  catch(e){console.warn('primit',e);say('Nu am putut citi melodia '+j.nume+'. Încearcă un fișier mp3, m4a sau wav.',true)}};
@@ -1640,7 +1645,19 @@ function cur(){if(!backing){say('Alege mai întâi melodia, la Pasul 1.',true);r
 // Pauză scurtă, ca cititorul de ecran să apuce să anunțe. Când pagina e în fundal (alt program deschis, ecran blocat), browserul poate întârzia temporizatoarele repetate până la un minut;
 // atunci trec printr-un MessageChannel, pe care browserul nu-l încetinește, ca lucrul lung (separarea, compunerea) să meargă la fel de repede.
 const tick=(ms=50)=>new Promise(r=>{if(document.hidden&&typeof MessageChannel==='function'){const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)}else setTimeout(r,ms)});
-$('jf').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Se încarcă melodia.',true);try{backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;playBuf(backing);say('Melodia este încărcată și pornește în player-ul din josul ecranului. Alege acum ce vrei să faci cu ea.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
+// Melodia aleasă la Joacă-te cu o melodie se păstrează (baza de date „studio-audio-melodie”), ca să o pot pune înapoi dacă telefonul reîncarcă pagina.
+const MEL={async db(){return this.d||(this.d=await new Promise((ok,no)=>{const q=indexedDB.open('studio-audio-melodie',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}))},
+ async run(mode,f){const db=await this.db();return new Promise((ok,no)=>{const t=db.transaction('m',mode),q=f(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
+ pune(f){return this.run('readwrite',st=>st.put({nume:f.name||'melodie',tip:f.type||'',blob:f},'ultima')).catch(()=>{})},ia(){return this.run('readonly',st=>st.get('ultima')).catch(()=>null)}};
+async function jIncarca(f,dupa){say('Se încarcă melodia.',true);try{backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;lastFile=f;playBuf(backing);MEL.pune(f);say(dupa||'Melodia este încărcată și pornește în player-ul din josul ecranului. Alege acum ce vrei să faci cu ea.',true);return true}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true);return false}}
+$('jf').onchange=e=>{const f=e.target.files[0];if(f)jIncarca(f)};
+// La pornire: dacă pagina s-a reîncărcat singură în timpul separării (în ultimele 15 minute), pun melodia înapoi, explic și, de acum, folosesc metoda simplă pe acest dispozitiv.
+setTimeout(async()=>{let t=0;try{t=+localStorage.getItem('saLucru')||0;localStorage.removeItem('saLucru')}catch(e){}if(!t||Date.now()-t>15*60000)return;
+ try{localStorage.setItem('saAInu','1')}catch(e){}aiTxt();const m=await MEL.ia();
+ const exp='Pagina s-a reîncărcat singură în timp ce separam melodia cu inteligență artificială: telefonul nu a avut destulă memorie. De acum, pe acest dispozitiv, folosesc metoda simplă, care merge sigur.';
+ if(!m||!m.blob)return say(exp+' Alege din nou melodia, la Joacă-te cu o melodie.',true);
+ showSec('a14');$('nv').value='a14';const h=$('a14');h.scrollIntoView();h.focus();
+ await jIncarca(new File([m.blob],m.nume,{type:m.tip}),exp+' Am pus înapoi melodia '+m.nume+', la Joacă-te cu o melodie. Apasă din nou butonul pe care l-ai ales.')},1200);
 $('j1').onclick=()=>{if(!cur())return;backing=jOrig&&!vrOut?backing:backing;$('vr').click()};
 $('j2').onclick=async()=>{const b=cur();if(!b)return;
  if(await aiPing()){const r=await aiSep(b);if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const a=r.acapela,o=mkBuf(a.getChannelData(0),a.getChannelData(1),b.sampleRate,b.length);NODR.add(o);backing=o;playBuf(o);return say('Am lăsat doar vocea, cu inteligență artificială. Ascultă-o în player-ul din josul ecranului.',true)}
@@ -2298,6 +2315,7 @@ document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.c
 <p>Aici afli pe scurt ce s-a adăugat în aplicație, cele mai noi lucruri primele.</p>
 <h3>13 decembrie 2026</h3>
 <ul>
+<li>Pe iPhone și pe alte telefoane, scoaterea vocii și ritmul de club nu mai fac pagina să se reîncarce și să piardă melodia. Dacă telefonul nu poate face separarea cu inteligență artificială, folosesc direct metoda simplă. Melodia aleasă se păstrează și se pune înapoi singură dacă pagina se reîncarcă totuși.</li>
 <li>La Compune un negativ e acum butonul Descarcă negativul compus: îl salvezi direct, exact cum a ieșit, fără să mai treci prin Mixează și ascultă.</li>
 </ul>
 <h3>12 decembrie 2026</h3>
