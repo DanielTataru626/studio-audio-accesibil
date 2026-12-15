@@ -27,7 +27,7 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <nav aria-label="Navigare"><label for="nv">Sari la o secțiune</label><select id="nv"></select>
 <button id="nvb">Mergi la secțiunea aleasă</button></nav>
 <div id="st" role="status" aria-live="polite" aria-atomic="true">Bun venit. Alege o secțiune din meniul „Sari la o secțiune”.</div>
-<div id="bar"><div id="st2" aria-hidden="true" style="font-size:.8em;max-height:3.2em;overflow:auto"></div><button id="sepx" hidden>Oprește separarea</button><button id="rec">Începe înregistrarea</button><label for="pl" style="margin:0">Player: aici auzi ce ai făcut</label><audio id="pl" controls aria-label="Player: aici auzi ce ai făcut"></audio><label style="font-weight:400;margin:0"><input type="checkbox" id="lv" checked> Sunetul se actualizează singur când schimb ceva</label></div>
+<div id="bar"><div id="st2" aria-hidden="true" style="font-size:.8em;max-height:3.2em;overflow:auto"></div><button id="dstop" hidden>Oprește sunetul</button><button id="sepx" hidden>Oprește separarea</button><button id="rec">Începe înregistrarea</button><label for="pl" style="margin:0">Player: aici auzi ce ai făcut</label><audio id="pl" controls aria-label="Player: aici auzi ce ai făcut"></audio><label style="font-weight:400;margin:0"><input type="checkbox" id="lv" checked> Sunetul se actualizează singur când schimb ceva</label></div>
 <label style="font-weight:400"><input type="checkbox" id="sp"> Citește mesajele cu voce proprie (nu bifa dacă folosești un cititor de ecran)</label>
 
 <section aria-labelledby="a13"><h2 id="a13">Permisiuni</h2>
@@ -322,6 +322,7 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <li>Secțiune nouă: Scoate vocea de tot (puternic), cu trei puteri.</li>
 <li>Secțiune nouă: Video: sunet, muzică și efecte.</li>
 <li>Secțiune nouă: Pregătește pentru fără internet, care salvează instrumentele reale în telefon.</li>
+<li>Dacă player-ul arată eroare pe telefonul tău, sunetul pornește direct, iar lângă player apare butonul Oprește sunetul.</li>
 <li>Fiecare secțiune are explicații pas cu pas și un mic dicționar. Sunt închise la început, ca să nu te încurce.</li>
 </ul>
 <h3>13 decembrie 2026</h3>
@@ -678,9 +679,9 @@ aiPing();
 let vrSrc=null,vrOut=null;
 // playBuf: pornește în player-ul de jos o melodie; at = de la ce secundă. plNow: ce se aude acum în player (pentru comparația A/B); plW0: dacă e o probă, de la ce secundă a melodiei începe.
 // Ultimele 3 fișiere făcute pentru player se păstrează (PLC), ca A/B să comute repede; cele mai vechi se eliberează din memorie.
-let plNow=null,plW0=0;const PLC=[];
+let plNow=null,plW0=0,plFb=null;/* plFb: ce redau direct dacă player-ul dă eroare */const PLC=[];
 function playBuf(b,at,w0){const p=$('pl');p.onloadedmetadata=null;let e=PLC.find(x=>x.b===b);if(!e){e={b,u:URL.createObjectURL(wav(b))};PLC.push(e);while(PLC.length>3)URL.revokeObjectURL(PLC.shift().u)}else{PLC.splice(PLC.indexOf(e),1);PLC.push(e)}
- plNow=b;plW0=w0||0;p.src=e.u;p.load();if(at>0)p.onloadedmetadata=()=>{p.onloadedmetadata=null;try{p.currentTime=Math.min(at,Math.max(0,b.duration-0.2))}catch(x){}};p.play().catch(()=>say('Apasă Play pe player-ul din josul ecranului.',true))}
+ plNow=plFb=b;plW0=w0||0;p.src=e.u;p.load();if(at>0)p.onloadedmetadata=()=>{p.onloadedmetadata=null;try{p.currentTime=Math.min(at,Math.max(0,b.duration-0.2))}catch(x){}};p.play().catch(e=>(e&&/^(NotSupportedError|AbortError)$/.test(e.name))||say('Apasă Play pe player-ul din josul ecranului.',true))}
 
 $('vr').onclick=async()=>{if(!backing&&lastFile){say('Încarc fișierul ales. Poate dura câteva secunde.',true);try{backing=await dec(lastFile);fromC=false}catch(e){return say('Nu am putut citi fișierul ales. Încearcă mp3, m4a sau wav.',true)}}
  if(!backing)return say('Nu ai ales încă melodia. Apasă Alege melodia cu voce, în această secțiune.',true);
@@ -1492,7 +1493,7 @@ async function build(play,quiet){
  if(backing){const bs=oc.createBufferSource();bs.buffer=backing;const bg=oc.createGain();bg.gain.value=$('bv').value/100;bs.connect(bg);bg.connect(oc.destination);bs.start(b0)}
  const out=await oc.startRendering();
  if($('nm').checked){let pk=0;for(let q=0;q<2;q++){const a=out.getChannelData(q);for(let i=0;i<a.length;i++)pk=Math.max(pk,Math.abs(a[i]))}if(pk>0){const g=0.95/pk;for(let q=0;q<2;q++){const a=out.getChannelData(q);for(let i=0;i<a.length;i++)a[i]*=g}}}
- lastOut=out;plNow=null;const pl=$('pl'),t=pl.currentTime||0,was=!pl.paused;pl.src=URL.createObjectURL(wav(out));
+ lastOut=out;plNow=null;const pl=$('pl'),t=pl.currentTime||0,was=!pl.paused||!!dsrc;plFb=(was||play)&&!(rec&&rec.state==='recording')?out:null;pl.src=URL.createObjectURL(wav(out));
  pl.onloadedmetadata=()=>{if(t&&t<pl.duration)pl.currentTime=t};
  if((was||play)&&!(rec&&rec.state==='recording'))pl.play().catch(()=>{});
  if(!quiet)say('Gata.'+msg+' Auzi vocea și negativul în player-ul din josul ecranului.');
@@ -1669,7 +1670,7 @@ if(shOk||APP){$('shrw').hidden=false;$('shr').onclick=async()=>{if(APP){const r=
  try{await navigator.share({files:[new File([SHL.data],SHL.name,{type:SHL.type})],title:SHL.name});say('Am trimis fișierul '+SHL.name+'.',true)}catch(e){say(e&&e.name==='AbortError'?'Nu am trimis fișierul.':'Nu am putut trimite fișierul. Îl găsești în Descărcări.',true)}}}
 const tget=()=>takes[+$('tk').value];
 $('tw').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');voice=t.v;voiceRaw=t.raw;say('Lucrezi acum la '+t.n+'.');build(true,true)};
-$('tl').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');const p=$('pl');plNow=null;p.src=URL.createObjectURL(wav(t.v));p.play().catch(()=>{});say('Ascult '+t.n+'.')};
+$('tl').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');const p=$('pl');plNow=null;plFb=t.v;p.src=URL.createObjectURL(wav(t.v));p.play().catch(()=>{});say('Ascult '+t.n+'.')};
 $('td').onclick=()=>{const t=tget();if(!t)return say('Alege o înregistrare.');dl('inregistrare-'+(+$('tk').value+1),t.v)};
 $('tf').onclick=()=>{if(!lastOut)return say('Nu ai încă un rezultat final. Înregistrează-te mai întâi.');dl('rezultat-final',lastOut)};
 $('tf2').onclick=()=>{if(!lastOut)return say('Nu ai încă un rezultat final. Înregistrează-te, apoi apasă Pornește rezultatul.',true);dl('rezultat-final',lastOut)};
@@ -1713,7 +1714,7 @@ function closeD(){const d=$('dlg');d.close?d.close():d.removeAttribute('open')}
 function ask(title,help,opts,multi,sel){return new Promise(res=>{$('dt').textContent=title;$('dd2').textContent=help;const nm='o'+Date.now();$('db').onclick=null;$('db').onchange=null;$('db').innerHTML=opts.map(([v,l,h])=>v===null?`<h3>${l}</h3>`:`<div><label style="font-weight:400"><input type="${multi?'checkbox':'radio'}" name="${nm}" value="${v}" ${sel.includes(v)?'checked':''}> <b>${l}</b>${h?'<br>'+h:''}</label></div>`).join('');
  openD(ok=>{const v=ok?[...$('db').querySelectorAll('input:checked')].map(x=>x.value):null;closeD();res(v)})})}
 function norm(b){let pk=0;for(let c=0;c<b.numberOfChannels;c++){const a=b.getChannelData(c);for(let i=0;i<a.length;i++){const x=a[i];if(x!==x)a[i]=0;else if(Math.abs(x)>pk)pk=Math.abs(x)}}if(pk>0){const g=0.9/pk;for(let c=0;c<b.numberOfChannels;c++){const a=b.getChannelData(c);for(let i=0;i<a.length;i++)a[i]*=g}}return pk}
-$('cl2').onclick=()=>{const p=$('pb');if(!p.src)return say('Mai întâi apasă Generează negativul.',true);p.play().catch(()=>say('Apasă Play pe player-ul Negativul compus, de mai sus.',true));say('Ascult negativul compus.',true)};
+$('cl2').onclick=()=>{const p=$('pb');if(!p.src)return say('Mai întâi apasă Generează negativul.',true);if(p.error&&cmOut){$('pl').pause();direct(cmOut.b);return say(DIRT,true)}pbVreau=true;p.addEventListener('playing',()=>{pbVreau=false},{once:true});p.play().catch(e=>(e&&/^(NotSupportedError|AbortError)$/.test(e.name))||say('Apasă Play pe player-ul Negativul compus, de mai sus.',true));say('Ascult negativul compus.',true)};
 let jOrig=null,clubSrc=null,clubOut=null,jSt=0,jSpd=1,jTO=null,jTS=null,jTSs=1;const NODR=new WeakSet(); // jSpd: de câte ori merge melodia de acum mai repede decât jOrig; jTO, jTS, jTSs: ultimul rezultat de la „Schimb viteza”, sursa lui și viteza sursei // NODR: melodii fără tobe (vocea lăsată singură), la care nu mai are rost să scot tobele // jSt: cu câte semitonuri s-a mutat melodia față de cea originală (pentru gama acompaniamentului)
 function cur(){if(!backing){say('Alege mai întâi melodia, la Pasul 1.',true);return null}return backing}
 // Pauză scurtă, ca cititorul de ecran să apuce să anunțe. Când pagina e în fundal (alt program deschis, ecran blocat), browserul poate întârzia temporizatoarele repetate până la un minut;
@@ -2645,11 +2646,16 @@ Object.keys(H).forEach(id=>{const h=$(id);if(h)pune(h,H[id])});
 </script>
 <script>
 // redare directă, fără player: merge și unde player-ul arată „Eroare”
-let dsrc=null;
+let dsrc=null,pbVreau=false; // pbVreau: s-a cerut ascultarea negativului compus, dar player-ul lui încă nu a pornit
 function media(b){direct();if(b)playBuf(b);else $('pl').pause()}
-function direct(b){try{dsrc&&dsrc.stop()}catch(e){}dsrc=null;if(!b)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC.resume();dsrc=AC.createBufferSource();dsrc.buffer=b;dsrc.connect(AC.destination);dsrc.start()}
+// Unele telefoane (mai ales iPhone, cu pagina deschisă ca fișier) arată „Eroare” în player. Atunci sunetul pornește direct, cu buton de oprire lângă player.
+function direct(b){const v=dsrc;dsrc=null;if(v){v.onended=null;try{v.stop()}catch(e){}}$('dstop').hidden=!b;if(!b)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC.resume();const n=dsrc=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.onended=()=>{if(dsrc===n)direct()};n.start()}
+const DIRT='Player-ul nu poate reda pe acest dispozitiv, așa că redau direct. Nu trebuie să apeși Play. Ca să oprești, apasă „Oprește sunetul”, jos, lângă player.';
+$('dstop').onclick=()=>{direct();say('Am oprit sunetul.',true);$('rec').focus()};
 $('pl').addEventListener('play',()=>direct());
-$('pl').addEventListener('error',()=>{if(plNow){direct(plNow);say('Player-ul nu poate reda aici, așa că redau direct.',true)}});
+$('pl').addEventListener('error',()=>{if(plFb){direct(plFb);say(DIRT,true)}});
+$('pb').addEventListener('play',()=>direct());
+$('pb').addEventListener('error',()=>{if(cmOut&&pbVreau){pbVreau=false;direct(cmOut.b);say(DIRT,true)}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex'))media()});
 addEventListener('keydown',e=>{if(e.key==='Escape')direct()});
 // Lista de secțiuni NU deschide singură secțiunea: pe calculator, „change” vine la fiecare săgeată și ar muta cursorul din listă. Se deschide doar cu butonul „Mergi la secțiunea aleasă”.
