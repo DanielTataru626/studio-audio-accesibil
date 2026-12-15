@@ -18,16 +18,16 @@ input[type=checkbox]{width:28px;height:28px;vertical-align:middle;flex:0 0 auto;
 label:has(>input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:48px}
 label{display:block;font-weight:700;margin-top:12px}
 :focus-visible{outline:4px solid var(--fg);outline-offset:2px}
-[hidden]{display:none!important}button.pv{width:auto;padding:6px 14px;margin:2px 0 10px;font-size:.85em}dialog{max-width:92vw;max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border:3px solid var(--ac);border-radius:14px;padding:16px}dialog::backdrop{background:#000a}h4{margin:14px 0 4px}#st{min-height:4.6em;font-weight:700;padding:12px;border:2px dashed var(--ac);border-radius:12px}
+[hidden]{display:none!important}button.pv{width:auto;padding:6px 14px;margin:2px 0 10px;font-size:.85em}dialog{max-width:92vw;max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border:3px solid var(--ac);border-radius:14px;padding:16px}dialog::backdrop{background:#000a}h4{margin:14px 0 4px}summary{min-height:48px;padding:10px 0;box-sizing:border-box;font-weight:700}fieldset{min-width:0;margin:12px 0;border:2px solid var(--ac);border-radius:12px}legend h3{margin:0;font-size:1.1em}#st{min-height:4.6em;font-weight:700;padding:12px;border:2px dashed var(--ac);border-radius:12px}
 audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--ac);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}main{padding-bottom:250px}#bar button{padding:10px;margin:2px 0}button.ex{background:var(--bg);color:var(--fg);border-color:var(--fg)}
-</style></head><body><main>
+</style><meta name="apple-mobile-web-app-capable" content="yes"></head><body><main>
 <h1>Studio audio simplu</h1>
-<p>Versiunea aplicației: 20 noiembrie, v10.</p>
+<p>Versiunea aplicației: 15 decembrie 2026, v11.</p>
 <p>Alege o secțiune din meniul „Sari la o secțiune” și apasă „Mergi la secțiunea aleasă”. Vezi doar secțiunea aleasă și rămâi pe ea până apeși „Ieșire din această funcție”. Pe tastatură: Alt+Shift+R pornește sau oprește înregistrarea, Alt+Shift+G pornește rezultatul final, iar Escape te scoate din funcția curentă. Folosește căști când te înregistrezi. Aplicația merge în Chrome, Edge, Firefox și Safari.</p>
 <nav aria-label="Navigare"><label for="nv">Sari la o secțiune</label><select id="nv"></select>
 <button id="nvb">Mergi la secțiunea aleasă</button></nav>
 <div id="st" role="status" aria-live="polite" aria-atomic="true">Bun venit. Alege o secțiune din meniul „Sari la o secțiune”.</div>
-<div id="bar"><div id="st2" aria-hidden="true" style="font-size:.8em;max-height:3.2em;overflow:auto"></div><button id="sepx" hidden>Oprește separarea</button><button id="rec">Începe înregistrarea</button><label for="pl" style="margin:0">Player: aici auzi ce ai făcut</label><audio id="pl" controls></audio><label style="font-weight:400;margin:0"><input type="checkbox" id="lv" checked> Sunetul se actualizează singur când schimb ceva</label></div>
+<div id="bar"><div id="st2" aria-hidden="true" style="font-size:.8em;max-height:3.2em;overflow:auto"></div><button id="sepx" hidden>Oprește separarea</button><button id="rec">Începe înregistrarea</button><label for="pl" style="margin:0">Player: aici auzi ce ai făcut</label><audio id="pl" controls aria-label="Player: aici auzi ce ai făcut"></audio><label style="font-weight:400;margin:0"><input type="checkbox" id="lv" checked> Sunetul se actualizează singur când schimb ceva</label></div>
 <label style="font-weight:400"><input type="checkbox" id="sp"> Citește mesajele cu voce proprie (nu bifa dacă folosești un cititor de ecran)</label>
 
 <section aria-labelledby="a13"><h2 id="a13">Permisiuni</h2>
@@ -168,7 +168,10 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <button id="cl2">Ascultă negativul compus</button>
 <audio id="pb" controls aria-label="Negativul compus"></audio>
 <button id="cmdl">Descarcă negativul compus</button>
-<p>Salvează negativul exact cum a ieșit, fără să mai treci prin alte secțiuni. Formatul, MP3 sau WAV, și volumul final le alegi în secțiunea Salvarea fișierelor.</p></section>
+<p>Salvează negativul exact cum a ieșit, fără să mai treci prin alte secțiuni. Formatul, MP3 sau WAV, și volumul final le alegi în secțiunea Salvarea fișierelor.</p>
+<h3 id="n1">Negativ cu instrumente alese de tine</h3>
+<p>Pasul 1: apasă butonul. Pasul 2: în fereastră alegi ordinea părților (strofă, refren, returnelă) și instrumentele din fiecare. Pasul 3: apasă Creează. Returnela este partea în care cântă doar instrumentele, ca solistul să respire.</p>
+<button id="nOpen">Alege instrumentele și creează negativul</button><button id="nPlay">Ascultă negativul creat</button><button id="nHalt">Oprește</button><p id="nInfo">Încă nu ai creat un negativ.</p><button id="nSave">Salvează negativul creat</button><h4>Efecte de studio pe negativ</h4><p>Creează negativul, apasă „Ascultă cu efecte”, mișcă glisoarele, apoi „Păstrează efectele”.</p><button id="fxPlay">Ascultă cu efecte</button><button id="fxStop">Oprește efectele</button><button id="fxKeep">Păstrează efectele</button><div id="fxC"></div><details><summary>Pune instrumente reale de la un studio</summary><p>Pasul 1: alege instrumentul din listă. Pasul 2: alege fișierul cu o singură notă, ideal Do central (C4), sau o singură lovitură de tobă. Poți alege mai multe note dacă numele se termină cu nota, de exemplu vioara_G4.wav. Pasul 3: creează din nou negativul.</p><label for="myK">Instrumentul</label><select id="myK"></select><label for="myF">Fișierele de sunet</label><input type="file" id="myF" multiple accept="audio/*,.wav,.mp3,.m4a"><button id="myDel">Șterge sunetele mele pentru acest instrument</button></details></section>
 
 <section aria-labelledby="a3"><h2 id="a3">Înregistrează-te</h2>
 <p>Când apeși, negativul pornește și te înregistrezi în același timp. Merge cu căști sau fără.</p>
@@ -282,7 +285,75 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <label for="lt">Versurile tale</label><textarea id="lt" rows="8"></textarea>
 <button id="an">Analizează versurile</button><div id="ar" role="status"></div></section>
 
+<section aria-labelledby="n2"><h2 id="n2">Negativ după melodia mea</h2>
+<p>Pasul 1: alege o melodie cu voce. Pasul 2: aplicația îi estimează ritmul, tonalitatea și un gen. Pasul 3: verifici în fereastră și apeși Creează. Iese un negativ NOU în stil asemănător, nu copia melodiei. Pentru muzica originală fără voce, folosește butonul de scoatere a vocii.</p>
+<label for="nFile">Alege melodia</label><input type="file" id="nFile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav"></section>
+<section aria-labelledby="n3"><h2 id="n3">Studio live: cânt cu efecte</h2>
+<p>Pasul 1: pune căștile (cu fir este cel mai bine; fără căști nu te auzi, ca să nu țiuie). Pasul 2: alege un negativ sau un pozitiv, ori lasă gol și cântă fără. Pasul 3: alege un efect gata făcut. Pasul 4: apasă Înregistrează. Pasul 5: apasă Oprește, apoi Ascultă sau Salvează.</p>
+<label for="sFile">Negativ sau pozitiv (dacă nu alegi, se folosește melodia deja încărcată)</label><input type="file" id="sFile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav">
+<p><label><input type="checkbox" id="sHp" checked> Am căști</label> <label><input type="checkbox" id="sUse" checked> Cânt cu melodie</label></p>
+<label for="sPre">Efect gata făcut</label><select id="sPre"></select>
+<p>Corectarea notelor: ridică glisorul Autotune. Merge și fără negativ. După înregistrare, apasă „Ascultă și modifică”, mișcă glisoarele, apoi „Aplică modificările”.</p><label for="sKey">Nota de bază</label><select id="sKey"><option value="auto">Automat</option></select><label for="sSc">Gama</label><select id="sSc"><option value="auto">Automat</option><option value="0">Majoră</option><option value="1">Minoră</option><option value="2">Orientală (manele)</option></select><div id="sCtl"></div>
+<button id="sSolo">Înregistrează doar vocea mea, fără negativ</button><button id="sRec">Înregistrează</button><button id="sEdit">Ascultă și modifică înregistrarea</button><button id="sApply">Aplică modificările</button><button id="sPlay">Ascultă</button><button id="sDl">Salvează</button></section>
+<dialog id="nDlg" aria-labelledby="nT"><h2 id="nT">Instrumente și părți</h2><div id="nB"></div><p id="nMsg" role="status" aria-live="polite"></p><button id="nOk">Creează</button><button id="nNo">Închide</button></dialog>
+<section aria-labelledby="n4"><h2 id="n4">Scoate vocea de tot (puternic)</h2>
+<p>Pasul 1: alege melodia. Pasul 2: alege cât de tare să scoată. Pasul 3: apasă Scoate vocea și așteaptă. Pasul 4: ascultă și salvează. „Maxim” scoate mai multă voce, dar poate lua și din instrumente.</p>
+<label for="xF">Melodia (dacă nu alegi, se folosește cea încărcată)</label><input type="file" id="xF" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav">
+<label for="xP">Putere</label><select id="xP"><option value="1">Normal</option><option value="2" selected>Puternic</option><option value="4">Maxim</option></select>
+<button id="xGo">Scoate vocea</button><button id="xSv">Salvează negativul</button></section>
+<section aria-labelledby="n5"><h2 id="n5">Video: sunet, muzică și efecte</h2>
+<p>Pasul 1: alege videoclipul. Pasul 2: dacă vrei, alege o muzică. Pasul 3: potrivește volumele și efectele (0 la sunetul original îl scoate de tot). Pasul 4: apasă Pregătește și ascultă. Pasul 5: apasă Salvează videoclipul și ține ecranul aprins până termină; durează cât videoclipul.</p>
+<label for="vF">Videoclipul</label><input type="file" id="vF" accept="video/*">
+<label for="vM">Muzica de fundal (opțional)</label><input type="file" id="vM" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav">
+<div id="vC"></div>
+<button id="vPre">Pregătește și ascultă</button><button id="vStop">Oprește</button><button id="vSave">Salvează videoclipul</button><button id="vAud">Salvează doar sunetul</button>
+<video id="vV" playsinline muted style="width:100%" aria-label="Videoclipul tău"></video></section>
+<section aria-labelledby="n6"><h2 id="n6">Pregătește pentru fără internet</h2>
+<p>Pasul 1: conectează-te la internet, o singură dată. Pasul 2: apasă butonul și așteaptă mesajul de final. După aceea, instrumentele reale salvate merg și fără internet.</p>
+<button id="offGo">Descarcă instrumentele reale</button></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="dt" role="heading" aria-level="2" style="font-size:1.3em;font-weight:700"></div><p id="dd2"></p><div id="db"></div><button id="dok">Gata</button><button id="dno" class="ex">Renunț</button></dialog>
+<section aria-labelledby="anou"><h2 id="anou">Ce e nou</h2>
+<p>Aici afli pe scurt ce s-a adăugat în aplicație, cele mai noi lucruri primele.</p>
+<h3>15 decembrie 2026</h3>
+<ul>
+<li>La Compune un negativ poți alege singur instrumentele și ordinea părților, și poți pune efecte pe negativ: caută „Negativ cu instrumente alese de tine”.</li>
+<li>Secțiune nouă: Negativ după melodia mea. Aplicația ascultă o melodie și face un negativ nou, în stil asemănător.</li>
+<li>Secțiune nouă: Studio live: cânt cu efecte. Îți auzi vocea în căști cu efectele puse, iar după înregistrare le poți schimba.</li>
+<li>Secțiune nouă: Scoate vocea de tot (puternic), cu trei puteri.</li>
+<li>Secțiune nouă: Video: sunet, muzică și efecte.</li>
+<li>Secțiune nouă: Pregătește pentru fără internet, care salvează instrumentele reale în telefon.</li>
+<li>Fiecare secțiune are explicații pas cu pas și un mic dicționar. Sunt închise la început, ca să nu te încurce.</li>
+</ul>
+<h3>13 decembrie 2026</h3>
+<ul>
+<li>Pe iPhone și pe alte telefoane, scoaterea vocii și ritmul de club nu mai fac pagina să se reîncarce și să piardă melodia. Dacă telefonul nu poate face separarea cu inteligență artificială, folosesc direct metoda simplă. Melodia aleasă se păstrează și se pune înapoi singură dacă pagina se reîncarcă totuși.</li>
+<li>La Compune un negativ e acum butonul Descarcă negativul compus: îl salvezi direct, exact cum a ieșit, fără să mai treci prin Mixează și ascultă.</li>
+</ul>
+<h3>12 decembrie 2026</h3>
+<ul>
+<li>La Mixează și ascultă e acum și butonul Descarcă rezultatul final, imediat după Pornește rezultatul, ca să salvezi fără să schimbi secțiunea.</li>
+<li>Secțiunea Ce e nou, chiar aceasta.</li>
+</ul>
+<h3>11 decembrie 2026</h3>
+<ul>
+<li>Aplicația pentru telefoane Android, de instalat din fișierul APK. Merge fără internet, de la Android 7 în sus, pe orice marcă de telefon.</li>
+<li>În aplicația Android, o melodie din Fișiere, Descărcări sau WhatsApp se deschide direct aici, cu Deschide cu sau Trimite. Ajunge la Joacă-te cu o melodie.</li>
+<li>În aplicația Android, cu ecranul blocat, playerul cântă mai departe. Pe ecranul blocat și în notificări ai butoanele Înapoi 10 secunde, Pauză și Înainte 10 secunde.</li>
+<li>Scoaterea vocii cu inteligență artificială merge și direct pe telefon și pe site, fără serverul de pe laptop. În aplicația Android poți încerca și modul rapid; la sfârșit îți spun cât a durat.</li>
+<li>Cât lucrează separarea, jos, lângă player, apare butonul Oprește separarea.</li>
+<li>Separările făcute se păstrează pentru ultimele 5 melodii. A doua oară, aceeași melodie e gata pe loc. Le vezi și le ștergi la Salvarea fișierelor.</li>
+<li>Secțiunea nouă Metronom: tempo, câți timpi are măsura, sunet sau doar vibrație. Tempo-ul îl poți bate cu degetul sau îl poți lua din melodia aleasă.</li>
+<li>La Înregistrează-te, butonul Măsoară întârzierea: o măsori o dată, iar apoi vocea se pune singură exact peste negativ, cu căști sau fără.</li>
+<li>Pe telefon și pe site îți poți adăuga mostrele tale de tobe, la Compune un negativ.</li>
+<li>Pe telefon, butonul Trimite ultimul fișier salvat, la Salvarea fișierelor, deschide WhatsApp, e-mail sau Drive.</li>
+<li>Tobe libere, care pot fi folosite de oricine, în locul celor care nu aveau voie să fie publicate.</li>
+<li>Glisoarele și bifele sunt mai mari, ca să fie mai ușor de atins cu degetul.</li>
+<li>Aplicația se poate instala de pe site, pe ecranul de pornire, și merge și fără internet.</li>
+</ul>
+</section>
+
+<section aria-labelledby="alic"><h2 id="alic">Despre sunete și licențe</h2>
+<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0. Scoaterea vocii direct în aplicație folosește modelul Demucs (Meta), licența MIT, rulat cu ONNX Runtime Web (Microsoft), licența MIT. În aplicația Android, modelul rulează cu ONNX Runtime pentru Android (Microsoft, licența MIT), iar partea nativă folosește bibliotecile AndroidX (Google, licența Apache 2.0).</p></section>
 <script>
 // APP: pagina rulează în aplicația Android (coaja nativă din dosarul android), care îi dă window.AndroidApp: salvare, trimitere, voce și separarea nativă.
 const APP=!!window.AndroidApp;
@@ -292,7 +363,7 @@ const AC=new (window.AudioContext||window.webkitAudioContext)();
 {const acUnlock=()=>{if(AC.state!=='running')AC.resume().catch(()=>{})};['pointerdown','keydown','touchstart'].forEach(e=>document.addEventListener(e,acUnlock,{passive:true,capture:true}))}
 const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10],NM=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
 let backing=null,voice=null,rec=null,chunks=[],stream=null,bsrc=null,kc={},fromC=false,voiceRaw=null,vk={},guideBuf=null,gsrc=null,takes=[],mon=null,lastOut=null;
-function say(t,force){if(rec&&rec.state==='recording'&&!force)return;{const m=$('st2');if(m)m.textContent=t}{const s=$('st');s.textContent='';setTimeout(()=>{s.textContent=t},60)}if($('sp').checked){if(APP){try{AndroidApp.vorbeste(t)}catch(e){}}else try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';speechSynthesis.speak(u)}catch(e){}}}
+function say(t,force){if(rec&&rec.state==='recording'&&!force)return;{const m=$('st2');if(m)m.textContent=t}{const nd=$('nDlg'),s=nd&&nd.open?$('nMsg'):$('st');s.textContent='';setTimeout(()=>{s.textContent=t},60)}if($('sp').checked){if(APP){try{AndroidApp.vorbeste(t)}catch(e){}}else try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';speechSynthesis.speak(u)}catch(e){}}}
 document.querySelectorAll('[data-r]').forEach(e=>{const[id,l,mn,mx,st,v,u,h]=e.dataset.r.split('|');e.innerHTML=`<label for="${id}">${l}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}" data-u="${u}">${h?'<p>'+h+'</p>':''}`;const r=e.querySelector('input'),f=()=>r.setAttribute('aria-valuetext',r.value+u);r.oninput=f;f()});
 $('ky').innerHTML='<option value="auto">Automat, din negativ</option><option value="voice">Gama în care cânt, detectată din voce</option>'+[0,1].flatMap(m=>NM.map((n,i)=>`<option value="${i},${m}">${n} ${m?'minor':'major'}</option>`)).join('');
 const PM=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],Pm=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
@@ -453,7 +524,8 @@ const brCat=rem=>rem<90?((s)=>s===1?'o secundă':s+(s<20?' secunde':' de secunde
 // saAInu: pe acest dispozitiv pagina s-a reîncărcat singură în timpul separării, deci de atunci folosesc metoda simplă.
 const MOBD=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const aiNu=()=>{try{return localStorage.getItem('saAInu')==='1'}catch(e){return false}};
-const brOk=()=>APP||(typeof WebAssembly==='object'&&typeof fetch==='function'&&!(MOBD&&!navigator.gpu)&&!aiNu());
+// Din fișierul deschis direct (file:) modelul de separare nu se poate citi, deci acolo rămân serverul de pe laptop sau metoda simplă.
+const brOk=()=>APP||(location.protocol!=='file:'&&typeof WebAssembly==='object'&&typeof fetch==='function'&&!(MOBD&&!navigator.gpu)&&!aiNu());
 // FFT complex, radix 2, pe loc (semnul minus = directă, plus = inversă fără împărțire)
 const BRW=(()=>{const w=new Float64Array(BRN);for(let n=0;n<BRN;n++)w[n]=0.5-0.5*Math.cos(2*Math.PI*n/BRN);return w})(),
  BRFT=(()=>{const N=BRN,rev=new Uint16Array(N),c=new Float64Array(N/2),s=new Float64Array(N/2);let b=Math.log2(N);for(let i=0;i<N;i++){let r=0,x=i;for(let j=0;j<b;j++){r=(r<<1)|(x&1);x>>=1}rev[i]=r}for(let i=0;i<N/2;i++){c[i]=Math.cos(2*Math.PI*i/N);s[i]=Math.sin(2*Math.PI*i/N)}return{rev,c,s}})();
@@ -614,11 +686,11 @@ $('vr').onclick=async()=>{if(!backing&&lastFile){say('Încarc fișierul ales. Po
  if(!backing)return say('Nu ai ales încă melodia. Apasă Alege melodia cu voce, în această secțiune.',true);
  const src=(vrOut&&backing===vrOut&&vrSrc)?vrSrc:backing;
  if(+$('vq').value===0)return say('Slider-ul este pe 0, deci nu scot nimic. Mută-l pe 10.',true);
- if(await aiPing()){const r=await aiSep(src);if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const st=+$('vq').value/10,n=src.length,s0=src.getChannelData(0),s1=src.numberOfChannels>1?src.getChannelData(1):s0,a0=r.acapela.getChannelData(0),a1=r.acapela.getChannelData(1),x=new Float32Array(n),y=new Float32Array(n);
+ if(await aiPing()){let r=null;try{r=await aiSep(src)}catch(e){}if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const st=+$('vq').value/10,n=src.length,s0=src.getChannelData(0),s1=src.numberOfChannels>1?src.getChannelData(1):s0,a0=r.acapela.getChannelData(0),a1=r.acapela.getChannelData(1),x=new Float32Array(n),y=new Float32Array(n);
    for(let i=0;i<n;i++){x[i]=s0[i]-st*(a0[i]||0);y[i]=s1[i]-st*(a1[i]||0)}const o=mkBuf(x,y,src.sampleRate,n);vrSrc=src;vrOut=o;backing=o;fromC=false;playBuf(backing);
    return say('Am scos vocea cu inteligență artificială și a rămas negativul. Ascultă-l în player-ul din josul ecranului.'+(st<1?' Am lăsat o parte din voce, cum ai ales pe slider.':''),true)}
   say('Separarea cu inteligență artificială nu a mers. Folosesc metoda simplă.',true);await tick()}
- if(src.numberOfChannels<2)return say('Fișierul este mono, vocea nu se poate scoate așa.',true);
+ if(src.numberOfChannels<2){const c=new OfflineAudioContext(1,src.length,src.sampleRate),n=c.createBufferSource();n.buffer=src;let a=n;for(const f of[500,1000,1800,3000]){const q=c.createBiquadFilter();q.type='peaking';q.frequency.value=f;q.Q.value=1;q.gain.value=-1.4*+$('vq').value;a.connect(q);a=q}a.connect(c.destination);n.start();const o=await c.startRendering();norm(o);vrSrc=src;vrOut=o;backing=o;fromC=false;playBuf(o);return say('Melodia are un singur canal, așa că am putut doar să micșorez vocea, nu s-o scot de tot.',true)}
  const L=src.getChannelData(0),R=src.getChannelData(1),st=+$('vq').value;
  say('Scot vocea și păstrez instrumentalul. Poate dura jumătate de minut.',true);await new Promise(r=>setTimeout(r,50));
  const[oL,oR]=await centerOut(L,R,st/10,+$('vlo').value,+$('vhi').value,false,src.sampleRate),o=AC.createBuffer(2,L.length,src.sampleRate);let pk=0;for(let i=0;i<L.length;i++)pk=Math.max(pk,Math.abs(oL[i]),Math.abs(oR[i]));const g=pk>0?0.9/pk:1;
@@ -1443,7 +1515,7 @@ $('ad').onclick=async()=>{const k=vkey();if(!k)return say('Află mai întâi gam
  $('ky').value='auto';if(m!=='1'&&+$('ta').value===0){$('ta').value=100;$('ta').oninput()}
  say('Gata. Negativul și vocea sunt acum în aceeași gamă.'+(m!=='1'?' Notele false sunt corectate.':'')+(big?' Atenție: negativul a fost mutat cu '+big+' semitonuri, o schimbare mare, deci poate suna mai puțin natural.':''));if(voice)build(true,true)};
 document.querySelectorAll('h2').forEach(h=>{h.tabIndex=-1});
-$('nv').innerHTML='<option value="">Alege o secțiune</option>'+[...document.querySelectorAll('h2')].map(h=>`<option value="${h.id}">${h.textContent}</option>`).join('')+'<option value="all">Toate secțiunile, una sub alta</option>';
+$('nv').innerHTML='<option value="">Alege o secțiune</option>'+[...document.querySelectorAll('main section h2')].map(h=>`<option value="${h.id}">${h.textContent}</option>`).join('')+'<option value="all">Toate secțiunile, una sub alta</option>';
 const SECS=[...document.querySelectorAll('main section')];
 function showSec(id){SECS.forEach(x=>{x.hidden=id!=='all'&&x.querySelector('h2').id!==id});try{sessionStorage.setItem('sec',id)}catch(e){}if($('hp2')){$('hp2').value=$('hp').value;hpTxt()}}
 // ===== Aplicația Android: melodia primită cu „Deschide cu” sau „Trimite către” Studio audio se încarcă la „Joacă-te cu o melodie”.
@@ -1463,6 +1535,8 @@ if(APP){setTimeout(()=>window.__primit(),900);$('sepmodw').hidden=false;try{$('s
  if(!APP&&'mediaSession' in navigator){const m=navigator.mediaSession;[['play',()=>__media('play')],['pause',()=>__media('pause')],['seekbackward',()=>__media('inapoi')],['seekforward',()=>__media('inainte')],['seekto',d=>__media('poz:'+Math.round(d.seekTime*1000))]].forEach(([a,f])=>{try{m.setActionHandler(a,f)}catch(e){}})}})();
 // ===== Metronomul. Sunetul e o măsură întreagă pusă în buclă (merge la fel și cu ecranul blocat); vibrația urmează ceasul sunetului.
 // nde: „10 milisecunde”, dar „20 de milisecunde”, „100 de bătăi”, „105 bătăi”.
+const puneNeg=b=>{backing=b;jOrig=b;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null};
+const minSec=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60,S=r===1?'o secundă':nde(r,'secunde');return m?(m===1?'un minut':nde(m,'minute'))+(r?' și '+S:''):S};
 const nde=(n,w)=>n+((Math.abs(n)%100>=20||(Math.abs(n)%100===0&&n!==0))?' de ':' ')+w;
 const MET={src:null,g:null,tm:null,t0:0,taps:[],
  vib(ms){if(!$('mvb').checked)return;try{if(APP)AndroidApp.vibreaza(ms);else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}},
@@ -1660,7 +1734,7 @@ setTimeout(async()=>{let t=0;try{t=+localStorage.getItem('saLucru')||0;localStor
  await jIncarca(new File([m.blob],m.nume,{type:m.tip}),exp+' Am pus înapoi melodia '+m.nume+', la Joacă-te cu o melodie. Apasă din nou butonul pe care l-ai ales.')},1200);
 $('j1').onclick=()=>{if(!cur())return;backing=jOrig&&!vrOut?backing:backing;$('vr').click()};
 $('j2').onclick=async()=>{const b=cur();if(!b)return;
- if(await aiPing()){const r=await aiSep(b);if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const a=r.acapela,o=mkBuf(a.getChannelData(0),a.getChannelData(1),b.sampleRate,b.length);NODR.add(o);backing=o;playBuf(o);return say('Am lăsat doar vocea, cu inteligență artificială. Ascultă-o în player-ul din josul ecranului.',true)}
+ if(await aiPing()){let r=null;try{r=await aiSep(b)}catch(e){}if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const a=r.acapela,o=mkBuf(a.getChannelData(0),a.getChannelData(1),b.sampleRate,b.length);NODR.add(o);backing=o;playBuf(o);return say('Am lăsat doar vocea, cu inteligență artificială. Ascultă-o în player-ul din josul ecranului.',true)}
   say('Separarea cu inteligență artificială nu a mers. Folosesc metoda simplă.',true)}
  say('Las doar vocea. Poate dura jumătate de minut.',true);await tick();const L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,[oL,oR]=await centerOut(L,R,1,+$('vlo').value,+$('vhi').value,true,b.sampleRate),o=AC.createBuffer(2,L.length,b.sampleRate);let pk=0;for(let i=0;i<L.length;i++)pk=Math.max(pk,Math.abs(oL[i]),Math.abs(oR[i]));const g=pk>0?0.9/pk:1,x=Float32Array.from(oL),y=Float32Array.from(oR);for(let i=0;i<x.length;i++){x[i]*=g;y[i]*=g}o.copyToChannel(x,0);o.copyToChannel(y,1);NODR.add(o);backing=o;playBuf(o);say('Am lăsat doar vocea și am scos și tobele din mijloc. Dacă se mai aud încet alte sunete, sunt instrumente mixate tot la mijloc, ca vocea, și nu pot fi separate complet cu această metodă.',true)};
 $('j3').onclick=async()=>{const b=cur();if(!b)return;const st=+$('tr').value;if(!st)return say('Mută sliderul pe alt număr decât 0.',true);say('Schimb gama. Poate dura câteva secunde.',true);await tick();const o=AC.createBuffer(b.numberOfChannels,b.length,b.sampleRate),sh=await pvShiftCh([...Array(b.numberOfChannels)].map((_,c)=>b.getChannelData(c)),st);sh.forEach((a,c)=>o.copyToChannel(a,c));if(NODR.has(b))NODR.add(o);backing=o;jSt+=st;playBuf(o);say('Gata, melodia este mutată cu '+st+' semitonuri.'+(Math.abs(st)>=5?' Atenție: este o schimbare mare. Sunetul poate fi mai puțin natural. Pentru un rezultat curat, mută cu cel mult 4 semitonuri în sus sau în jos.':' La schimbări mari, sunetul poate fi mai puțin curat.'),true)};
@@ -2311,36 +2385,290 @@ document.querySelectorAll('main section').forEach(s=>{const t=s.querySelector('h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)exitAll('funcția curentă')});
 document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.code==='KeyR'){e.preventDefault();$('rec').click()}if(e.code==='KeyG'){e.preventDefault();$('go').click()}});
 </script>
-<section aria-labelledby="anou"><h2 id="anou">Ce e nou</h2>
-<p>Aici afli pe scurt ce s-a adăugat în aplicație, cele mai noi lucruri primele.</p>
-<h3>13 decembrie 2026</h3>
-<ul>
-<li>Pe iPhone și pe alte telefoane, scoaterea vocii și ritmul de club nu mai fac pagina să se reîncarce și să piardă melodia. Dacă telefonul nu poate face separarea cu inteligență artificială, folosesc direct metoda simplă. Melodia aleasă se păstrează și se pune înapoi singură dacă pagina se reîncarcă totuși.</li>
-<li>La Compune un negativ e acum butonul Descarcă negativul compus: îl salvezi direct, exact cum a ieșit, fără să mai treci prin Mixează și ascultă.</li>
-</ul>
-<h3>12 decembrie 2026</h3>
-<ul>
-<li>La Mixează și ascultă e acum și butonul Descarcă rezultatul final, imediat după Pornește rezultatul, ca să salvezi fără să schimbi secțiunea.</li>
-<li>Secțiunea Ce e nou, chiar aceasta.</li>
-</ul>
-<h3>11 decembrie 2026</h3>
-<ul>
-<li>Aplicația pentru telefoane Android, de instalat din fișierul APK. Merge fără internet, de la Android 7 în sus, pe orice marcă de telefon.</li>
-<li>În aplicația Android, o melodie din Fișiere, Descărcări sau WhatsApp se deschide direct aici, cu Deschide cu sau Trimite. Ajunge la Joacă-te cu o melodie.</li>
-<li>În aplicația Android, cu ecranul blocat, playerul cântă mai departe. Pe ecranul blocat și în notificări ai butoanele Înapoi 10 secunde, Pauză și Înainte 10 secunde.</li>
-<li>Scoaterea vocii cu inteligență artificială merge și direct pe telefon și pe site, fără serverul de pe laptop. În aplicația Android poți încerca și modul rapid; la sfârșit îți spun cât a durat.</li>
-<li>Cât lucrează separarea, jos, lângă player, apare butonul Oprește separarea.</li>
-<li>Separările făcute se păstrează pentru ultimele 5 melodii. A doua oară, aceeași melodie e gata pe loc. Le vezi și le ștergi la Salvarea fișierelor.</li>
-<li>Secțiunea nouă Metronom: tempo, câți timpi are măsura, sunet sau doar vibrație. Tempo-ul îl poți bate cu degetul sau îl poți lua din melodia aleasă.</li>
-<li>La Înregistrează-te, butonul Măsoară întârzierea: o măsori o dată, iar apoi vocea se pune singură exact peste negativ, cu căști sau fără.</li>
-<li>Pe telefon și pe site îți poți adăuga mostrele tale de tobe, la Compune un negativ.</li>
-<li>Pe telefon, butonul Trimite ultimul fișier salvat, la Salvarea fișierelor, deschide WhatsApp, e-mail sau Drive.</li>
-<li>Tobe libere, care pot fi folosite de oricine, în locul celor care nu aveau voie să fie publicate.</li>
-<li>Glisoarele și bifele sunt mai mari, ca să fie mai ușor de atins cu degetul.</li>
-<li>Aplicația se poate instala de pe site, pe ecranul de pornire, și merge și fără internet.</li>
-</ul>
-</section>
+<script>
+(()=>{
+const I={drum:['Tobe'],dbk:['Darbuka'],bass:['Bas','electric_bass_finger'],acc:['Acordeon','accordion'],vio:['Vioară','violin'],cla:['Clarinet','clarinet'],tam:['Țambal','dulcimer'],pia:['Pian','acoustic_grand_piano'],gtr:['Chitară','acoustic_guitar_nylon'],egt:['Chitară electrică','electric_guitar_clean'],sax:['Saxofon','alto_sax'],trp:['Trompetă','trumpet'],nai:['Nai','pan_flute'],str:['Viori în grup','string_ensemble_1'],org:['Orgă','drawbar_organ'],epi:['Pian electric','electric_piano_1'],lea:['Sintetizator solo','lead_2_sawtooth'],pad:['Fundal de sintetizator','pad_2_warm'],sbs:['Bas sintetic','synth_bass_1'],hmn:['Muzicuță','harmonica'],cel:['Violoncel','cello'],flu:['Flaut','flute'],obo:['Oboi','oboe'],ten:['Saxofon tenor','tenor_sax'],tbn:['Trombon','trombone'],tub:['Tubă','tuba'],hrn:['Corn','french_horn'],brs:['Alămuri în grup','brass_section'],agt:['Chitară cu corzi de oțel','acoustic_guitar_steel'],dgt:['Chitară distorsionată','distortion_guitar'],cbs:['Contrabas','acoustic_bass'],ban:['Banjo','banjo'],xyl:['Xilofon','xylophone'],mar:['Marimba','marimba'],vib:['Vibrafon','vibraphone'],kal:['Kalimba','kalimba'],cim:['Cimpoi','bagpipe'],cor:['Cor de voci','choir_aahs']};
+const G={man:['Manele',100,[0,1,4,5,7,8,10],[0,1,0,10]],pop:['Pop',105,[0,2,4,5,7,9,11],[0,7,9,5]],club:['Club / dance',126,[0,2,3,5,7,8,10],[0,8,3,10]],pet:['Petrecere / populară',132,[0,2,3,5,7,8,11],[0,5,7,0]],trap:['Trap / rap',140,[0,2,3,5,7,8,10],[0,0,8,7]],lat:['Latino',96,[0,2,3,5,7,8,10],[0,5,10,3]],bal:['Baladă',72,[0,2,3,5,7,8,10],[0,8,3,7]]};
+const P={'':'(nimic)',intro:'Intro',str:'Strofă',ref:'Refren',ret:'Returnelă',fin:'Final'};
+const DEF={intro:['pia','str'],str:['drum','bass','pia'],ref:['drum','dbk','bass','acc','str'],ret:['drum','dbk','bass','vio','cla'],fin:['pia','str']};
+const ORD=['intro','str','ref','ret','str','ref','ret','fin','',''];
+let made=null,ctx={key:9,bpm:0,g:'auto'};
+const dlg=$('nDlg'),opt=(o,s)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===s?' selected':''}>${Array.isArray(v)?v[0]:v}</option>`).join('');
+$('nB').innerHTML=`<p>1. Genul. „Automat” îl ghicește din instrumente.</p><label for="nG">Genul</label><select id="nG"><option value="auto">Automat, după instrumente</option>${opt(G)}</select><label for="nK">Nota de bază</label><select id="nK">${NM.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><label for="nS">Ritm (bătăi pe minut; la început este după gen)</label><input id="nS" type="range" min="0" max="180" value="0"><span id="nSt">după gen</span><label for="nM">Câte măsuri are negativul</label><input id="nM" type="range" min="4" max="128" value="32"><span id="nMt">32 măsuri</span><p>Când bifezi un instrument, auzi o mostră. Poți asculta și de aici:</p><label for="pvK">Instrumentul pentru mostră</label><select id="pvK"></select><button id="pvB" type="button">Ascultă mostra</button><p>2. Ordinea părților. Alege „nimic” ca să sari un loc.</p>`+ORD.map((v,i)=>`<label for="o${i}">Locul ${i+1}</label><select id="o${i}">${opt(P,v)}</select>`).join('')+'<p>3. Instrumentele. Dacă debifezi tot la o parte, acolo e pauză.</p>'+Object.keys(DEF).map(p=>`<fieldset><legend><h3>${P[p]}</h3></legend>${Object.keys(I).map(k=>`<label><input type="checkbox" name="i_${p}" value="${k}"${DEF[p].includes(k)?' checked':''}> ${I[k][0]}</label> `).join('')}</fieldset>`).join('');
+const open=()=>{$('nMsg').textContent='';$('nK').value=ctx.key;$('nS').value=ctx.bpm;setTimeout(()=>$('nS').dispatchEvent(new Event('input',{bubbles:true})));$('nG').value=ctx.g;dlg.showModal()};
+dlg.addEventListener('keydown',e=>e.stopPropagation());
+$('nNo').onclick=()=>dlg.close();
+$('nOpen').onclick=()=>{ctx={key:9,bpm:0,g:'auto'};open()};
+const bank={},my={};let dry0;
+const DR={kick:'Tobă mare',snare:'Tobă mică',hat:'Cinel (hi-hat)',dum:'Darbuka, lovitură groasă',tek:'Darbuka, lovitură subțire'};
+$('myK').innerHTML=Object.entries(DR).concat(Object.entries(I).filter(x=>x[1][1]).map(([k,v])=>[k,v[0]])).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const mdb=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open('instrumentele-mele',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=no;q.onsuccess=()=>{const t=q.result.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=no}});
+const midi=n=>{const m=n.match(/([A-G])(#|s)?(\d)\.[^.]+$/i);return m?12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1].toLowerCase()]+(m[2]?1:0):60};
+async function use(k,list){my[k]=[];for(const f of list)my[k].push({m:midi(f.name),buf:await dec(f.blob)})}
+mdb('readonly',s=>s.getAllKeys()).then(async ks=>{for(const k of ks)await use(k,await mdb('readonly',s=>s.get(k)))}).catch(()=>{});
+$('myF').onchange=async e=>{const k=$('myK').value,l=[...e.target.files].map(f=>({name:f.name,blob:f}));if(!l.length)return;try{await use(k,l);try{await mdb('readwrite',s=>s.put(l,k))}catch(x){}say('Am pus sunetele tale. Creează din nou negativul.',true)}catch(x){delete my[k];say('Nu am putut citi sunetul. Încearcă wav sau mp3.',true)}};
+$('myDel').onclick=async()=>{delete my[$('myK').value];try{await mdb('readwrite',s=>s.delete($('myK').value))}catch(e){}say('Șterse.',true)};
+async function load(ids){for(const k of ids){if(!I[k][1]||bank[k])continue;say('Încarc instrumentul '+I[k][0],true);try{bank[k]=await Promise.race([sfLoad(I[k][1]),new Promise((_,n)=>setTimeout(n,30000))])}catch(e){if(!navigator.onLine)break}}}
+function note(c,out,k,m,t,d,v){const g=c.createGain();g.connect(out);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d);
+ let s;const B=my[k]||bank[k];if(B){const z=B.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);s=c.createBufferSource();s.buffer=z.buf;s.playbackRate.value=2**((m-z.m)/12)}else{s=c.createOscillator();s.type=k==='bass'?'triangle':'sawtooth';s.frequency.value=440*2**((m-69)/12);g.gain.value*=.4}s.connect(g);s.start(t);s.stop(t+d)}
+function hit(c,out,nz,t,f,d,v,tone){const mk=tone?(f<80?'kick':'dum'):f>6000?'hat':f>2500?'tek':'snare';if(my[mk]){const q=c.createBufferSource(),a=c.createGain();q.buffer=my[mk][0].buf;a.gain.value=Math.min(1,v*1.4);q.connect(a);a.connect(out);q.start(t);return}t+=Math.random()*.006;v*=.82+Math.random()*.3;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(out);let s;if(tone){s=c.createOscillator();s.frequency.setValueAtTime(f*2.5,t);s.frequency.exponentialRampToValueAtTime(f,t+.07);s.connect(g)}else{s=c.createBufferSource();s.buffer=nz;const h=c.createBiquadFilter();h.type='bandpass';h.frequency.value=f;s.connect(h);h.connect(g)}s.start(t);s.stop(t+d)}
+async function compose(){
+ const parts=ORD.map((_,i)=>$('o'+i).value).filter(x=>x);if(!parts.length)return say('Alege cel puțin o parte.',true);
+ const sel={};for(const p in DEF)sel[p]=[...document.querySelectorAll(`input[name=i_${p}]:checked`)].map(x=>x.value);
+ const all=[...new Set(parts.flatMap(p=>sel[p]))];if(!all.length)return say('Ai debifat toate instrumentele. Bifează măcar unul.',true);
+ let gk=$('nG').value;if(gk==='auto')gk=all.includes('dbk')||all.includes('tam')?'man':all.includes('nai')||all.includes('cla')?'pet':all.includes('egt')?'pop':all.includes('gtr')?'lat':all.includes('drum')?'pop':'bal';
+ const [name,tempo,sc,prog]=G[gk],bpm=+$('nS').value>40?+$('nS').value:tempo,key=+$('nK').value,b=60/bpm,M=Math.max(parts.length,+$('nM').value),len=M*4*b+2;
+ dlg.close();say('Creez negativul '+name+'. Așteaptă puțin.',true);await load(all);
+ const c=new OfflineAudioContext(2,Math.ceil(len*44100),44100),out=c.createDynamicsCompressor();out.connect(c.destination);const cv=c.createConvolver(),ir=c.createBuffer(2,30000,44100),wet=c.createGain();for(let q=0;q<2;q++)ir.getChannelData(q).forEach((_,i,a)=>a[i]=(Math.random()*2-1)*(1-i/a.length)**4);cv.buffer=ir;wet.gain.value=.12;out.connect(cv);cv.connect(wet);wet.connect(c.destination);
+ const nz=c.createBuffer(1,44100,44100);nz.getChannelData(0).forEach((_,i,a)=>a[i]=Math.random()*2-1);
+ Array.from({length:M},(_,m)=>m).forEach(m=>{const n=Math.floor(m*parts.length/M),p=parts[n],has=k=>sel[p].includes(k);for(let bar=m%4,one=1;one;one=0){const t=m*4*b,root=prog[bar],deg=Math.max(0,sc.indexOf(root)),tri=[0,2,4].map(x=>sc[(deg+x)%7]+(deg+x>6?12:0)),base=48+key;
+  for(let q=0;q<8;q++){const u=t+q*b/2;
+   if(has('drum')){if(gk==='man'||gk==='lat'){if([0,3,4,6].includes(q))hit(c,out,nz,u,55,.25,.8,1)}else if(q%2===0)hit(c,out,nz,u,50,.25,.8,1);if(q===2||q===6)hit(c,out,nz,u,1800,.15,.6);hit(c,out,nz,u,8000,.05,.25)}
+   if(has('dbk')){if([0,4,5].includes(q))hit(c,out,nz,u,110,.18,.5,1);if([1,3,6,7].includes(q))hit(c,out,nz,u,3200,.07,.6)}
+   if(has('bass')&&[0,3,4,6].includes(q))note(c,out,'bass',36+key+root,u,b*.45,.8)}
+  let mel=0;sel[p].filter(k=>I[k][1]&&k!=='bass').forEach(k=>{
+   const lead=['vio','cla','sax','trp','nai','lea','hmn','flu','obo','ten','xyl','kal','cim','mar'].includes(k)||(k==='acc'&&p==='ret');
+   if(lead){if(mel++!==(bar%2)%Math.max(1,sel[p].filter(x=>['vio','cla','sax','trp','nai','lea','hmn','flu','obo','ten','xyl','kal','cim','mar'].includes(x)).length)&&p!=='ret')return;
+    const pat=[[0,1,2,1,0,2],[2,3,4,2,1,0],[4,3,2,4,5,4],[2,1,0,6,0,0]][(bar+n%2)%4];pat.forEach((s,i)=>{const x=deg+s;note(c,out,k,60+key+sc[x%7]+12*Math.floor(x/7),t+[0,.5,1,2,2.5,3][i]*b,b*(i===2||i===5?.95:.5),p==='ret'?.55:.3)})}
+   else if(k==='str'||k==='pia'&&gk==='bal')tri.forEach(m=>note(c,out,k,base+m,t,b*4,.25));
+   else [1,3,5,7].forEach(q=>tri.forEach(m=>note(c,out,k,base+12+m,t+q*b/2,b*.4,.18)))})}});
+ made=await c.startRendering();norm(made);puneNeg(made);$('nInfo').textContent='Negativ creat. Gen: '+name+'. Măsuri: '+M+'. Ritm: '+bpm+'. Nota de bază: '+NM[key]+'. Instrumente: '+all.map(k=>I[k][0]).join(', ')+'. Părți: '+parts.map(p=>P[p]).join(', ')+'.'+(all.some(k=>I[k][1]&&!bank[k]&&!my[k])?' Atenție: nu s-au încărcat sunetele reale pentru '+all.filter(k=>I[k][1]&&!bank[k]&&!my[k]).map(k=>I[k][0]).join(', ')+', de aceea sună ca într-un joc. Conectează-te la internet.':'');dry0(made);showSec('a2');$('nPlay').focus();say($('nInfo').textContent+' Apasă Ascultă negativul creat.',true)}
+// mostre la alegerea instrumentelor
+let pg=null;
+async function preview(k){AC.resume();await load([k]);if(pg)pg.disconnect();const g=pg=AC.createGain();g.connect(AC.destination);const t=AC.currentTime+.05;
+ if(k==='drum'||k==='dbk'){const nz=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);nz.getChannelData(0).forEach((_,i,a)=>a[i]=Math.random()*2-1);
+  for(let q=0;q<8;q++){const u=t+q*.3;if(k==='drum'){if(q%2===0)hit(AC,g,nz,u,50,.25,.8,1);if(q%4===2)hit(AC,g,nz,u,1800,.15,.6);hit(AC,g,nz,u,8000,.05,.25)}else{if([0,4,5].includes(q))hit(AC,g,nz,u,110,.18,.6,1);else hit(AC,g,nz,u,3200,.07,.5)}}}
+ else[0,4,7,12,7,4,0].forEach((s,i)=>note(AC,g,k,(k==='bass'||k==='cbs'||k==='sbs'||k==='tub'?36:60)+s,t+i*.32,.4,.6))}
+dlg.addEventListener('change',e=>{if(e.target.checked&&/^i_/.test(e.target.name)){say(I[e.target.value][0]);preview(e.target.value).catch(()=>{})}});
+$('pvK').innerHTML=opt(I);$('pvB').onclick=()=>preview($('pvK').value).catch(()=>say('Nu am putut reda mostra.',true));
+const sv=()=>{const v=+$('nS').value,t=v>40?nde(v,'bătăi pe minut'):'după gen';$('nSt').textContent=t;$('nS').setAttribute('aria-valuetext',t);$('nMt').textContent=nde(+$('nM').value,'măsuri')};
+$('nS').oninput=$('nM').oninput=sv;
+// efecte de studio pe negativ, în timp real
+const F={vol:['Volum',0,200,100],spd:['Viteză',50,150,100],lo:['Sunete joase',-15,15,0],mi:['Sunete medii',-15,15,0],hi:['Sunete înalte',-15,15,0],air:['Strălucire',0,15,0],cmp:['Compresor',0,100,0],warm:['Căldură (saturație)',0,100,0],lofi:['Sunet vechi (lo-fi)',0,100,0],rev:['Reverb (sală)',0,100,0],ech:['Ecou',0,100,0],etm:['Timpul ecoului',80,800,320],cho:['Chorus',0,100,0],fla:['Flanger',0,100,0],pha:['Phaser',0,100,0],vib:['Vibrato',0,100,0],tre:['Tremolo',0,100,0],pan:['Rotire stânga-dreapta',0,100,0],tel:['Telefon',0,100,0]};
+$('fxC').innerHTML=Object.entries(F).map(([k,[l,a,z,v]])=>`<label for="f_${k}">${l}</label><input type="range" id="f_${k}" min="${a}" max="${z}" value="${v}">`).join('');
+const W=k=>+$('f_'+k).value;
+function chain(c,src){const G=v=>{const n=c.createGain();n.gain.value=v;return n},Q=(t,f)=>{const n=c.createBiquadFilter();n.type=t;n.frequency.value=f;return n},D=t=>{const n=c.createDelay(1);n.delayTime.value=t;return n},L=(hz,a,to)=>{const o=c.createOscillator(),g=G(a);o.frequency.value=hz;o.connect(g);g.connect(to);o.start();return g};
+ const lo=Q('lowshelf',200),mi=Q('peaking',1200),hi=Q('highshelf',4000),air=Q('highshelf',10000),hp=Q('highpass',10),lp=Q('lowpass',20000),ws=c.createWaveShaper(),cr=c.createWaveShaper(),vd=D(.01),ap=Q('allpass',900),pm=G(0),tr=G(1),cp=c.createDynamicsCompressor(),mix=G(1),pn=c.createStereoPanner(),out=G(1),lim=c.createDynamicsCompressor();lim.threshold.value=-2;lim.ratio.value=20;
+ [src,lo,mi,hi,air,hp,lp,ws,cr,vd,tr,cp,mix,pn,out,lim].reduce((a,b)=>(a.connect(b),b));lim.connect(c.destination);
+ cp.connect(ap);ap.connect(pm);pm.connect(mix);L(.4,700,ap.frequency);const vl=L(5,0,vd.delayTime),tl=L(5,0,tr.gain),pl=L(.2,0,pn.pan);
+ const send=(node)=>{const g=G(0);cp.connect(node);node.connect(g);g.connect(mix);return g};
+ const cv=c.createConvolver(),ir=c.createBuffer(2,c.sampleRate*2,c.sampleRate);for(let q=0;q<2;q++)ir.getChannelData(q).forEach((_,i,a)=>a[i]=(Math.random()*2-1)*(1-i/a.length)**3);cv.buffer=ir;const rv=send(cv);
+ const de=D(.32),fb=G(.35);de.connect(fb);fb.connect(de);const ec=send(de),cd=D(.022),fd=D(.004),ff=G(.6);fd.connect(ff);ff.connect(fd);const ch=send(cd),fl=send(fd);L(.8,.006,cd.delayTime);L(.25,.003,fd.delayTime);let w0,l0;
+ return()=>{out.gain.value=W('vol')/100;if(src.playbackRate)src.playbackRate.value=W('spd')/100;lo.gain.value=W('lo');mi.gain.value=W('mi');hi.gain.value=W('hi');air.gain.value=W('air');hp.frequency.value=10+4*W('tel');lp.frequency.value=20000-168*W('tel');cp.threshold.value=-W('cmp')*.4;cp.ratio.value=1+W('cmp')/10;
+  const w=W('warm')/25,f=W('lofi');if(w!==w0){w0=w;ws.curve=w?Float32Array.from({length:1025},(_,i)=>Math.tanh((1+w)*(i/512-1))/Math.tanh(1+w)):null}
+  if(f!==l0){l0=f;const s=2**(9-f/14);cr.curve=f?Float32Array.from({length:4097},(_,i)=>Math.round((i/2048-1)*s)/s):null}
+  rv.gain.value=W('rev')/110;ec.gain.value=W('ech')/150;de.delayTime.value=W('etm')/1000;ch.gain.value=W('cho')/120;fl.gain.value=W('fla')/120;pm.gain.value=W('pha')/110;vl.gain.value=W('vib')/40000;tr.gain.value=1-W('tre')/250;tl.gain.value=W('tre')/250;pl.gain.value=W('pan')/100}}
+let dry=null,fs=null,up=null;
+const halt=()=>{try{fs&&fs.stop()}catch(e){}fs=null;up=null};
+$('fxPlay').onclick=()=>{if(!made)return say('Mai întâi creează un negativ.',true);media();halt();AC.resume();fs=AC.createBufferSource();fs.buffer=dry;fs.loop=true;up=chain(AC,fs);up();fs.start();say('Ascultă și mișcă glisoarele.',true)};
+$('fxStop').onclick=halt;$('fxC').oninput=()=>up&&up();
+$('fxKeep').onclick=async()=>{if(!made)return say('Mai întâi creează un negativ.',true);halt();say('Aplic efectele. Așteaptă.',true);const c=new OfflineAudioContext(2,Math.ceil((dry.duration*100/W('spd')+2)*dry.sampleRate),dry.sampleRate),s=c.createBufferSource();s.buffer=dry;chain(c,s)();s.start();made=await c.startRendering();norm(made);puneNeg(made);say('Gata. Efectele sunt pe negativ. Poți să-l asculți și să-l salvezi.',true)};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex,#nHalt,#nPlay'))halt()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')halt()},true);
+dry0=b=>{halt();dry=b};
+$('nOk').onclick=()=>compose().catch(e=>say('Nu am reușit să creez negativul. Alege mai puține instrumente și încearcă iar. Motivul: '+((e&&e.message)||e),true));
+$('nPlay').onclick=()=>{if(!made)return say('Mai întâi creează un negativ.',true);media(made);say('Ascult negativul creat, în player-ul din josul ecranului.',true)};$('nHalt').onclick=()=>media();
+$('nSave').onclick=()=>made?dl('negativ-instrumente',made):say('Mai întâi creează un negativ.',true);
+$('nFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{say('Ascult melodia ca să-i aflu ritmul.',true);const b=await dec(f),t=tempoOf(b),k=keyOf(b);let bpm=Math.round(t.bpmF||t.bpm||100);if(bpm>170)bpm/=2;const root=typeof k==='number'?k:(k&&(k.root??k.r??k.k))||0;
+ ctx={key:root,bpm:Math.round(bpm),g:bpm<85?'bal':bpm<102?'man':bpm<118?'pop':bpm<130?'club':'pet'};open();say('Melodia are '+minSec(b.duration)+'. Ritm aproximativ '+ctx.bpm+'. Gen propus: '+G[ctx.g][0]+'. Schimbă-l dacă nu se potrivește.',true)}catch(x){say('Nu am putut citi melodia. Încearcă mp3, m4a sau wav.',true)}};
 
-<section aria-labelledby="alic"><h2 id="alic">Despre sunete și licențe</h2>
-<p>Aplicația folosește doar sunete și programe gratuite, cu licențe care permit folosirea și împărțirea lor. Tobele electronice din Sonic Pi și percuțiile din VCSL (de exemplu darbuka) sunt în domeniul public (CC0), la fel ca tobele aparatelor Roland TR-808 și LinnDrum LM-2, din colecția drum-machines. Instrumentele reale (pian, acordeon, chitări, coarde și altele) sunt din soundfont-ul MusyngKite, făcut de Benjamin Gleitzman, licența CC BY-SA 3.0. Mostrele de saxofon sunt de la MTG, Universitat Pompeu Fabra, licența CC BY 4.0. Modelul de saxofon DDSP (Google Magenta) și TensorFlow.js au licența Apache 2.0. Salvarea în MP3 se face cu lamejs, licența LGPL 3.0. Scoaterea vocii direct în aplicație folosește modelul Demucs (Meta), licența MIT, rulat cu ONNX Runtime Web (Microsoft), licența MIT. În aplicația Android, modelul rulează cu ONNX Runtime pentru Android (Microsoft, licența MIT), iar partea nativă folosește bibliotecile AndroidX (Google, licența Apache 2.0).</p>
+// Studio live
+const C={tune:['Autotune (corectare note), la sută',0,100,0],gate:['Curățare zgomot în pauze',0,100,20],low:['Egalizator: sunete joase',-12,12,0],mid:['Egalizator: sunete medii',-12,12,0],high:['Egalizator: sunete înalte',-12,12,2],comp:['Compresor (egalează volumul)',0,100,40],rev:['Reverb (sală)',0,100,20],echo:['Ecou',0,100,0],dbl:['Dublare voce (cor)',0,100,0],vg:['Volumul vocii',0,200,100],mg:['Volumul melodiei',0,200,70],pit:['Voce mai subțire (plus) sau mai groasă (minus)',-12,12,0],rob:['Robot',0,100,0],ds:['Reducerea sâsâitului (de-esser)',0,12,0],warm:['Căldură (saturație)',0,100,0],air:['Strălucire (aer)',0,12,0],cho:['Chorus',0,100,0],fla:['Flanger',0,100,0],tre:['Tremolo',0,100,0],tel:['Efect de telefon',0,100,0],spd:['Viteza corectării notelor (mare înseamnă robotic)',0,100,60],etm:['Timpul ecoului, milisecunde',80,800,320],lat:['Potrivire: mută vocea mai devreme, milisecunde',0,400,80]};
+const PR={'Voce curată':{},'Manele':{tune:80,rev:35,echo:30,high:4},'Autotune puternic':{tune:100,comp:60},'Studio pop':{tune:40,comp:60,dbl:25,low:-3},'Sală mare':{rev:70,echo:20},'Veveriță':{pit:7},'Uriaș':{pit:-6},'Robot':{rob:100},'Voce de radio':{comp:70,low:4,ds:5,warm:25,rev:0},'Cântăreț în studio':{comp:55,ds:4,air:4,rev:25,warm:15},'Telefon':{tel:100,rev:0},'Concert':{rev:60,echo:30,etm:450,cho:30},'Fără efecte':{gate:0,high:0,comp:0,rev:0}};
+$('sCtl').innerHTML=Object.entries(C).map(([k,[l,a,z,v]])=>`<label for="s_${k}">${l}</label><input type="range" id="s_${k}" min="${a}" max="${z}" value="${v}">`).join('');
+$('sPre').innerHTML=Object.keys(PR).map(k=>`<option>${k}</option>`).join('');
+const V=k=>+$('s_'+k).value;
+const WK=`class T extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:'tune',defaultValue:0},{name:'gate',defaultValue:0},{name:'key',defaultValue:-1},{name:'minor',defaultValue:0},{name:'pit',defaultValue:0},{name:'rob',defaultValue:0},{name:'spd',defaultValue:60}]}
+constructor(){super();this.b=new Float32Array(8192);this.w=0;this.ph=0;this.r=1;this.tg=1;this.env=0;this.g=1;this.n=0}
+detect(){const D=4,N=512,x=new Float32Array(N);for(let i=0;i<N;i++)x[i]=this.b[(this.w-(N-i)*D+8192)%8192];const sr=sampleRate/D;let best=0,bl=0;const c=[];for(let l=Math.floor(sr/800);l<=Math.ceil(sr/75)&&l<N/2;l++){let s=0,a=0,z=0;for(let i=0;i<N-l;i++){s+=x[i]*x[i+l];a+=x[i]*x[i];z+=x[i+l]*x[i+l]}const v=s/Math.sqrt(a*z+1e-9);c[l]=v;if(v>best){best=v;bl=l}}
+if(best<.75){this.tg=1;return}for(let l=1;l<bl;l++)if(c[l]>best*.92&&c[l]>=c[l+1]&&c[l]>=(c[l-1]||0)){bl=l;break}const m=69+12*Math.log2(sr/bl/440),k=this.k,S=k<0?[0,1,2,3,4,5,6,7,8,9,10,11]:this.mi==2?[0,1,4,5,7,8,10]:this.mi?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];let t=m,d=99;for(let q=Math.floor(m)-3;q<=m+3;q++)if(S.includes((q-Math.max(0,k)+120)%12)&&Math.abs(q-m)<d){d=Math.abs(q-m);t=q}this.tg=2**((t-m)/12)}
+process(i,o,p){const x=i[0][0],y=o[0][0];if(!x)return true;this.k=p.key[0];this.mi=p.minor[0];const am=p.tune[0],sh=2**(p.pit[0]/12),rb=p.rob[0]/100,th=p.gate[0]*.0004,W=1600;
+for(let j=0;j<x.length;j++){this.b[this.w]=x[j];this.env=Math.max(Math.abs(x[j]),this.env*.999);this.g+=((this.env<th?.08:1)-this.g)*.002;if(++this.n>=1024){this.n=0;if(am>0)this.detect()}this.r+=((1+(this.tg-1)*am)*sh-this.r)*(.0001+(p.spd[0]/100)**2*.006);
+let s=x[j];if(am>0||sh!==1){this.ph=(this.ph+(1-this.r)/W+1)%1;s=0;for(let h=0;h<2;h++){const f=(this.ph+h*.5)%1,d=this.w-f*W-2+8192,a=Math.floor(d),fr=d-a;s+=(this.b[a%8192]*(1-fr)+this.b[(a+1)%8192]*fr)*Math.sin(Math.PI*f)**2}}this.o=((this.o||0)+2*Math.PI*55/sampleRate)%(2*Math.PI);y[j]=s*this.g*(1-rb+rb*1.6*Math.sin(this.o));this.w=(this.w+1)%8192}return true}}
+registerProcessor('tn',T);
+registerProcessor('cap',class extends AudioWorkletProcessor{process(i){const x=i[0][0];if(x)this.port.postMessage(x.slice(0));return true}});`;
+let st=null,wk=false,N={},chunks=[],src=null,mix=null,mel=null,busy=false;
+const gain=v=>{const g=AC.createGain();g.gain.value=v;return g},flt=(t,f)=>{const n=AC.createBiquadFilter();n.type=t;n.frequency.value=f;return n};
+function upd(){if(!st)return;const p=N.tn.parameters;p.get('tune').value=V('tune')/100;p.get('gate').value=V('gate');p.get('pit').value=V('pit');p.get('rob').value=V('rob');N.ds.gain.value=-V('ds');N.air.gain.value=V('air');N.th.frequency.value=10+4*V('tel');N.tl.frequency.value=20000-168*V('tel');p.get('spd').value=V('spd');const kk=$('sKey').value,sc=$('sSc').value;p.get('key').value=kk==='auto'?(sc==='auto'||N.dk>=0?N.dk:0):+kk;p.get('minor').value=sc==='auto'?N.dm:+sc;N.ch.gain.value=V('cho')/120;N.fl.gain.value=V('fla')/120;N.trd.gain.value=V('tre')/250;N.de.delayTime.value=V('etm')/1000;
+ const w=V('warm')/25;if(w!==N.w){N.w=w;N.ws.curve=w?Float32Array.from({length:1025},(_,i)=>{const x=i/512-1;return Math.tanh((1+w)*x)/Math.tanh(1+w)}):null}N.lo.gain.value=V('low');N.mi.gain.value=V('mid');N.hi.gain.value=V('high');N.cp.ratio.value=1+V('comp')/15;N.cp.threshold.value=-V('comp')*.4;N.rv.gain.value=V('rev')/120;N.ec.gain.value=V('echo')/150;N.db.gain.value=V('dbl')/120;N.mon.gain.value=$('sHp').checked||N.mode!=='live'?V('vg')/100:0;if(N.mel)N.mel.gain.value=V('mg')/100}
+$('sCtl').oninput=upd;$('sKey').insertAdjacentHTML('beforeend',NM.map((n,i)=>`<option value="${i}">${n}</option>`).join(''));$('sKey').onchange=$('sSc').onchange=upd;let raw=null,rawC=[],used0=null;$('sHp').onchange=upd;
+$('sPre').onchange=()=>{const p=PR[$('sPre').value];for(const k in C)if(!['vg','mg','lat'].includes(k))$('s_'+k).value=p[k]??C[k][3];upd();say('Efect: '+$('sPre').value,true)};
+$('sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mel=await dec(f);say('Melodia este pregătită.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
+function stop(){if(!st)return;try{src&&src.stop()}catch(e){}src=null;st.getTracks().forEach(t=>t.stop());st=null;N.s.disconnect();N.cap.port.onmessage=null;N.cap.disconnect();N.mon.disconnect();$('sRec').textContent='Înregistrează';if(N.rc){N.rc.port.onmessage=null;N.rc.disconnect();const n=rawC.reduce((a,c)=>a+c.length,0);if(n){raw=AC.createBuffer(1,n,AC.sampleRate);let o=0;for(const c of rawC){raw.getChannelData(0).set(c,o);o+=c.length}used0=N.used}}else try{N.s.stop()}catch(e){}if(N.mode!=='loop')render();else say('Am oprit ascultarea.',true)}
+async function render(){const n=chunks.reduce((a,c)=>a+c.length,0);if(!n)return;const sr=AC.sampleRate,v=AC.createBuffer(1,n,sr),d=v.getChannelData(0);let o=0;for(const c of chunks){d.set(c,o);o+=c.length}
+ const m=N.used,off=V('lat')/1000,c=new OfflineAudioContext(2,n,sr),lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.connect(c.destination);
+ const add=(b,g,at)=>{const s=c.createBufferSource(),a=c.createGain();s.buffer=b;a.gain.value=g;s.connect(a);a.connect(lim);s.start(0,at)};add(v,V('vg')/100,Math.min(off,n/sr/2));if(m)add(m,V('mg')/100,0);mix=await c.startRendering();norm(mix);say('Înregistrarea este gata. Apasă Ascultă sau Salvează.',true)}
+async function start(mode='live'){
+ const use=mode!=='live'?used0:$('sUse').checked?(mel||backing):null;await AC.resume();if(!AC.audioWorklet)return say('Acest browser e prea vechi pentru Studio live. Actualizează-l.',true);
+ let s=null;if(mode==='live'){if(!(await micPre()))return;try{s=await gum({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(x){return say(micErr(x),true)}}
+ if(!wk){try{await AC.audioWorklet.addModule(URL.createObjectURL(new Blob([WK],{type:'text/javascript'})))}catch(e){await AC.audioWorklet.addModule('data:text/javascript,'+encodeURIComponent(WK))}wk=true}
+ const tn=new AudioWorkletNode(AC,'tn',{channelCount:1,channelCountMode:'explicit',outputChannelCount:[1]}),cap=new AudioWorkletNode(AC,'cap',{channelCount:1,channelCountMode:'explicit'});
+ const k=use?keyOf(use):null,root=typeof k==='number'?k:k&&(k.root??k.r??k.k);
+ N={mode,dk:root??-1,dm:k&&k.minor?1:0,s:s?AC.createMediaStreamSource(s):AC.createBufferSource(),tn,cap,lo:flt('lowshelf',200),mi:flt('peaking',1500),hi:flt('highshelf',5000),cp:AC.createDynamicsCompressor(),bus:gain(1),rv:gain(0),ec:gain(0),db:gain(0),mon:gain(1),used:use};
+ const hp=flt('highpass',80),cv=AC.createConvolver(),ir=AC.createBuffer(2,AC.sampleRate*2,AC.sampleRate);for(let c=0;c<2;c++)ir.getChannelData(c).forEach((_,i,a)=>a[i]=(Math.random()*2-1)*(1-i/a.length)**3);cv.buffer=ir;
+ const de=AC.createDelay(1),fb=gain(.35),dd=AC.createDelay(.1);de.delayTime.value=.32;dd.delayTime.value=.028;
+ [N.s,tn,hp,N.lo,N.mi,N.hi,N.cp,N.bus].reduce((a,b)=>(a.connect(b),b));N.cp.connect(cv);cv.connect(N.rv);N.rv.connect(N.bus);N.cp.connect(de);de.connect(fb);fb.connect(de);de.connect(N.ec);N.ec.connect(N.bus);N.cp.connect(dd);dd.connect(N.db);N.db.connect(N.bus);
+ const bq=(t,f)=>{const n=flt(t,f);return n},lfo=(hz,amt,to)=>{const o=AC.createOscillator(),a=gain(amt);o.frequency.value=hz;o.connect(a);a.connect(to);o.start()};
+ N.ds=bq('peaking',6500);N.ds.Q.value=2;N.air=bq('highshelf',10000);N.th=bq('highpass',10);N.tl=bq('lowpass',20000);N.ws=AC.createWaveShaper();N.tr=gain(1);N.trd=gain(0);const o1=AC.createOscillator();o1.frequency.value=5;o1.connect(N.trd);N.trd.connect(N.tr.gain);o1.start();
+ const mix=gain(1),lim=AC.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.002;
+ [N.bus,N.ds,N.air,N.th,N.tl,N.ws,N.tr,mix,lim].reduce((a,b)=>(a.connect(b),b));
+ const ch=AC.createDelay(.1),fl=AC.createDelay(.1),ff=gain(.6);ch.delayTime.value=.022;fl.delayTime.value=.004;lfo(.8,.006,ch.delayTime);lfo(.25,.003,fl.delayTime);N.ch=gain(0);N.fl=gain(0);
+ N.tr.connect(ch);ch.connect(N.ch);N.ch.connect(mix);N.tr.connect(fl);fl.connect(ff);ff.connect(fl);fl.connect(N.fl);N.fl.connect(mix);N.de=de;
+ lim.connect(cap);cap.connect(AC.destination);lim.connect(N.mon);N.mon.connect(AC.destination);
+ chunks=[];cap.port.onmessage=e=>chunks.push(e.data);st=s||{getTracks:()=>[]};const me=N;
+ if(mode==='live'){rawC=[];const rc=new AudioWorkletNode(AC,'cap',{channelCount:1,channelCountMode:'explicit'});N.s.connect(rc);rc.connect(AC.destination);rc.port.onmessage=e=>rawC.push(e.data);N.rc=rc}else{N.s.buffer=raw;N.s.loop=mode==='loop';N.s.onended=()=>{if(N===me&&st&&mode==='apply')stop()};N.s.start()}
+ if(use){src=AC.createBufferSource();src.buffer=use;N.mel=gain(1);src.connect(N.mel);N.mel.connect(AC.destination);src.loop=mode==='loop';src.onended=()=>{if(N===me&&st&&mode==='live')stop()};src.start()}
+ upd();$('sRec').textContent='Oprește';say(mode==='live'?'Înregistrez.':mode==='loop'?'Ascultă și mișcă glisoarele. Apasă Oprește când ești mulțumit.':'Aplic modificările. Așteaptă până la final.',true)}
+$('sRec').onclick=async()=>{if(st)return stop();if(busy)return;busy=true;try{await start()}catch(e){say('Studio live nu a pornit. Închide alte aplicații care folosesc microfonul și încearcă iar.',true)}busy=false};
+$('sSolo').onclick=()=>{if(st)return stop();$('sUse').checked=false;$('sRec').click()};
+const again=async m=>{if(st)stop();if(!raw&&voice){raw=voice;used0=backing;$('s_lat').value=0}if(!raw)return say('Mai întâi înregistrează-te.',true);try{await start(m)}catch(e){say('Nu am putut porni. Încearcă din nou.',true)}};
+$('sEdit').onclick=()=>again('loop');$('sApply').onclick=()=>again('apply');
+$('sPlay').onclick=()=>mix?playBuf(mix):say('Mai întâi înregistrează-te.',true);
+$('sDl').onclick=()=>mix?dl('inregistrare-studio',mix):say('Mai întâi înregistrează-te.',true);
+
+// meniu și ieșire
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex'))stop()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')stop()},true);
+// plasă de siguranță: nicio eroare nu rămâne fără explicație
+const oops=()=>say('Ceva nu a mers. Încearcă încă o dată. Dacă se repetă, închide și deschide aplicația.',true);
+addEventListener('unhandledrejection',e=>{if(!/^(AbortError|NotAllowedError)$/.test((e.reason&&e.reason.name)||''))oops()});addEventListener('error',e=>{if(e.error)oops()});
+})();
+</script>
+<script>
+(()=>{
+// analiză pe felii: fn primește spectrele (stânga, dreapta) ale fiecărei felii și le modifică
+async function spec(L,R,fn,txt){let pct=0;const N=2048,H=512,n=L.length,a=new Float32Array(n),b=new Float32Array(n),w=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));
+ for(let p=-N+H,f=0;p<n;p+=H,f++){const lr=new Float64Array(N),li=new Float64Array(N),rr=new Float64Array(N),ri=new Float64Array(N);
+  for(let i=0;i<N;i++){const j=p+i;if(j>=0&&j<n){lr[i]=L[j]*w[i];rr[i]=R[j]*w[i]}}fft(lr,li);fft(rr,ri);fn(lr,li,rr,ri,p);
+  for(let k=1;k<N/2;k++){lr[N-k]=lr[k];li[N-k]=-li[k];rr[N-k]=rr[k];ri[N-k]=-ri[k]}fft(lr,li,true);fft(rr,ri,true);
+  for(let i=0;i<N;i++){const j=p+i;if(j>=0&&j<n){a[j]+=lr[i]*w[i]/1.5;b[j]+=rr[i]*w[i]/1.5}}if(f%200===0){const q=Math.floor(4*Math.max(0,p)/n);if(txt&&q>pct&&q<4){pct=q;say(txt+': '+nde(q*25,'la sută').replace(' de ',' ')+'.',true)}await tick(0)}}
+ return[a,b]}
+const buf=(a,b)=>{const o=AC.createBuffer(2,a.length,AC.sampleRate);o.copyToChannel(a,0);o.copyToChannel(b,1);return o};
+const two=x=>[x.getChannelData(0),x.getChannelData(x.numberOfChannels>1?1:0)];
+let xSrc=null,xOut=null,work=false;
+$('xF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{xSrc=await dec(f);say('Melodia este încărcată și are '+minSec(xSrc.duration)+'.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
+$('xGo').onclick=async()=>{const s=xSrc||backing;if(!s)return say('Mai întâi alege o melodie.',true);if(work)return;work=true;
+ try{const P=+$('xP').value,[L,R]=two(s);say('Scot vocea. Poate dura câteva minute. Nu închide pagina.',true);
+  let ai=null,op=false;try{if(await aiPing()){ai=await aiSep(s);op=!ai&&SEPX}}catch(e){}if(op)return say('Am oprit separarea. Melodia a rămas cum era.',true);
+  if(ai)say('Vocea e separată. Acum șterg resturile ei din muzică.',true);else say('Scot sunetele aflate la mijloc, între stânga și dreapta, unde stă de obicei vocea.',true);
+  let o;if(ai){ // scad vocea găsită și șterg și resturile ei
+   const [vl,vr]=two(ai.acapela),N=2048,w=i=>.5-.5*Math.cos(2*Math.PI*i/N);
+   o=await spec(L,R,(lr,li,rr,ri,p)=>{for(const [v,xr,xi] of [[vl,lr,li],[vr,rr,ri]]){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=(v[p+i]||0)*w(i);fft(re,im);
+     for(let k=0;k<=N/2;k++){const nr=xr[k]-re[k],ni=xi[k]-im[k],m=Math.hypot(nr,ni),g=Math.max(0,1-(P-1)*.6*Math.hypot(re[k],im[k])/(m+1e-9));xr[k]=nr*g;xi[k]=ni*g}}},'Șterg resturile vocii')}
+  else{if(s.numberOfChannels<2)return say('Melodia are un singur canal, deci vocea nu se poate deosebi de muzică. La „Joacă-te cu o melodie” o poți doar micșora.',true);
+   const hz=s.sampleRate/2048;o=await spec(L,R,(lr,li,rr,ri)=>{for(let k=Math.ceil(130/hz);k<Math.min(1025,11000/hz);k++){
+    const pl=lr[k]*lr[k]+li[k]*li[k],pr=rr[k]*rr[k]+ri[k]*ri[k],sim=Math.max(0,2*(lr[k]*rr[k]+li[k]*ri[k])/(pl+pr+1e-12)),m=Math.min(1,sim**(6/P)),cr=(lr[k]+rr[k])/2*m,ci=(li[k]+ri[k])/2*m;lr[k]-=cr;li[k]-=ci;rr[k]-=cr;ri[k]-=ci}},'Scot vocea')}
+  xOut=buf(o[0],o[1]);norm(xOut);puneNeg(xOut);playBuf(xOut);say(ai?'Gata. Am folosit inteligența artificială. Ascultă rezultatul.':'Gata, cu metoda din telefon. Poate rămâne puțin ecou din voce. Ascultă rezultatul.',true)
+ }catch(e){say('Melodia nu a putut fi prelucrată. Încearcă una mai scurtă.',true)}finally{work=false}};
+$('xSv').onclick=()=>xOut?dl('negativ-fara-voce',xOut):say('Mai întâi apasă Scoate vocea.',true);
+
+const C={o:['Volumul sunetului original',0,200,100],m:['Volumul muzicii',0,200,50],ec:['Scoate ecoul, la sută',0,100,0],nz:['Scoate zgomotul, la sută',0,100,0],vc:['Voce mai clară',0,12,0],bs:['Sunete joase',-12,12,0],rv:['Adaugă reverb (sală)',0,100,0]};
+$('vC').innerHTML=Object.entries(C).map(([k,[l,a,z,v]])=>`<label for="v_${k}">${l}</label><input type="range" id="v_${k}" min="${a}" max="${z}" value="${v}">`).join('');
+const V=k=>+$('v_'+k).value,vid=$('vV');
+let orig=null,mus=null,url=null,src=null,rec=null,busy=false;
+$('vF').onchange=async e=>{const f=e.target.files[0];if(!f)return;stop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);vid.src=url;orig=null;say('Citesc sunetul videoclipului.',true);try{orig=await dec(f);say('Videoclipul este pregătit.',true)}catch(x){say('Videoclipul este încărcat, dar nu am găsit sunet pe care să-l citesc. Poți adăuga muzică.',true)}};
+$('vM').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mus=await dec(f);say('Muzica este pregătită.',true)}catch(x){say('Nu am putut citi muzica.',true)}};
+async function clean(b){const ec=V('ec')/100,nz=V('nz')/100;if(!ec&&!nz)return b;const [L,R]=two(b),H=[],fl=[new Float64Array(1025).fill(1e9),new Float64Array(1025).fill(1e9)],sm=[[],[]];
+ const o=await spec(L,R,(lr,li,rr,ri)=>{const now=[];[[lr,li],[rr,ri]].forEach(([r,i],c)=>{const P=new Float64Array(1025);for(let k=0;k<=1024;k++){const p=r[k]*r[k]+i[k]*i[k];P[k]=p;const s=sm[c][k]=.8*(sm[c][k]||p)+.2*p;fl[c][k]=Math.min(fl[c][k]*1.01,s+1e-12);
+     const late=H.length>5?H[0][c][k]*.5:0,g=Math.max(.1,1-ec*1.5*late/(p+1e-12))*Math.max(.08,1-nz*4*fl[c][k]/(p+1e-12));r[k]*=g;i[k]*=g}now.push(P)});H.push(now);if(H.length>6)H.shift()});
+ return buf(o[0],o[1])}
+async function salvV(b,type){const name='video-nou.'+(type.includes('mp4')?'mp4':'webm');
+ try{if(APP){const A=window.AndroidApp;let r=A.salvareIncep(name,type);if(r==='voie')return say('Ca să salvez în Descărcări, telefonul îți cere voie. Alege Permite, apoi apasă din nou Salvează videoclipul.',true);if(r!=='ok')throw new Error(r);
+  const CH=3<<20;for(let o=0;o<b.size;o+=CH){r=A.salvareBucata(await b64(b.slice(o,o+CH)));if(r!=='ok')throw new Error(r)}
+  r=A.salvareGata();if(!r.startsWith('ok:'))throw new Error(r);return say('Gata, am salvat videoclipul '+r.slice(3)+' în Descărcări, în dosarul Studio audio.',true)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();say('Videoclipul este gata. Caută-l la Descărcări.',true)}catch(e){console.error(e);say('Nu am putut salva videoclipul.',true)}}
+async function mixAll(){const dur=vid.duration,sr=AC.sampleRate,c=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.connect(c.destination);
+ const g=v=>{const n=c.createGain();n.gain.value=v;return n},f=(t,hz,db)=>{const n=c.createBiquadFilter();n.type=t;n.frequency.value=hz;n.gain.value=db;return n};
+ if(orig&&V('o')){const s=c.createBufferSource();s.buffer=await clean(orig);const a=f('lowshelf',200,V('bs')),b=f('peaking',2800,V('vc')),o=g(V('o')/100),cv=c.createConvolver(),ir=c.createBuffer(2,sr*2,sr),w=g(V('rv')/150);
+  for(let q=0;q<2;q++)ir.getChannelData(q).forEach((_,i,x)=>x[i]=(Math.random()*2-1)*(1-i/x.length)**3);cv.buffer=ir;s.connect(a);a.connect(b);b.connect(o);o.connect(lim);o.connect(cv);cv.connect(w);w.connect(lim);s.start()}
+ if(mus&&V('m')){const s=c.createBufferSource();s.buffer=mus;s.loop=true;const m=g(V('m')/100);m.gain.setValueAtTime(V('m')/100,Math.max(0,dur-2));m.gain.linearRampToValueAtTime(0,dur);s.connect(m);m.connect(lim);s.start()}
+ return c.startRendering()}
+function stop(){try{src&&src.stop()}catch(e){}src=null;vid.pause();if(rec&&rec.state==='recording'){rec.cancel=true;rec.stop()}}
+async function run(save){if(!url||!isFinite(vid.duration))return say('Mai întâi alege un videoclip.',true);if(busy||(rec&&rec.state==='recording'))return say('Așteaptă să termin, sau apasă Oprește.',true);busy=true;
+ try{stop();await AC.resume();say('Pregătesc sunetul. Așteaptă.',true);const m=await mixAll();if(save==='a'){await dl('sunet-video',m);return}
+  vid.currentTime=0;src=AC.createBufferSource();src.buffer=m;
+  if(save){const cv=document.createElement('canvas');cv.width=vid.videoWidth||640;cv.height=vid.videoHeight||360;if(!cv.captureStream||!window.MediaRecorder)return say('Acest telefon nu poate salva videoclipul aici. Salvează doar sunetul.',true);
+   const x=cv.getContext('2d'),d=AC.createMediaStreamDestination(),st=cv.captureStream(30);src.connect(d);d.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+   const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),ch=[],r=rec=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:6e6,audioBitsPerSecond:192000});
+   const draw=()=>{x.drawImage(vid,0,0,cv.width,cv.height);if(r.state!=='inactive')requestAnimationFrame(draw)};
+   r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{if(r.cancel)return say('Am oprit. Nu am salvat.',true);salvV(new Blob(ch,{type}),type)};
+   vid.onended=()=>{if(r.state==='recording')r.stop()};await vid.play();r.start(1000);draw();say('Salvez videoclipul. Nu închide și nu stinge ecranul.',true)}
+  else{src.connect(AC.destination);vid.onended=null;await vid.play()}
+  src.start()}
+ catch(e){stop();say('Nu am reușit. Încearcă un videoclip mai scurt.',true)}finally{busy=false}}
+$('vPre').onclick=()=>run(false);$('vSave').onclick=()=>run(true);$('vAud').onclick=()=>run('a');$('vStop').onclick=()=>{stop();say('Oprit.',true)};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex'))stop()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')stop()},true);
+})();
+</script>
+<script>
+(()=>{
+const db=()=>new Promise((ok,no)=>{const q=indexedDB.open('sunete-offline',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=no});
+const io=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=no})};
+const net=rfetch;
+// instrumentele descărcate rămân salvate în telefon
+rfetch=async(u,o)=>{const sf=/midi-js-soundfonts/.test(u)&&!(navigator.serviceWorker&&navigator.serviceWorker.controller);if(sf){try{const t=await io('readonly',s=>s.get(u));if(t)return new Response(t)}catch(e){}}const r=await net(u,o);if(sf&&r.ok&&/gleitz/.test(new URL(r.url).host)){try{const t=await r.clone().text();await io('readwrite',s=>s.put(t,u))}catch(e){}}return r};
+const ALL=['acoustic_grand_piano','accordion','violin','clarinet','dulcimer','electric_bass_finger','acoustic_guitar_nylon','electric_guitar_clean','alto_sax','trumpet','pan_flute','string_ensemble_1','drawbar_organ','electric_piano_1','lead_2_sawtooth','pad_2_warm','synth_bass_1','harmonica','cello','flute','oboe','tenor_sax','trombone','tuba','french_horn','brass_section','acoustic_guitar_steel','distortion_guitar','acoustic_bass','banjo','xylophone','marimba','vibraphone','kalimba','bagpipe','choir_aahs'];
+$('offGo').onclick=async()=>{let ok=0;for(let i=0;i<ALL.length;i++){say('Descarc instrumentul '+(i+1)+' din '+ALL.length,true);try{const r=await rfetch('https://gleitz.github.io/midi-js-soundfonts/MusyngKite/'+ALL[i]+'-mp3.js');if(r.ok&&(await r.arrayBuffer()).byteLength)ok++}catch(e){}}
+ say(ok===ALL.length?'Gata. Toate instrumentele sunt salvate.':'Am salvat '+ok+' din '+ALL.length+'. Verifică internetul și apasă din nou.',true)};
+})();
+</script>
+<script>
+(()=>{
+// explicații pas cu pas în fiecare secțiune: prima propoziție spune la ce folosește, restul sunt pașii
+const H={
+a13:'Permite aplicației să folosească microfonul.|Apasă „Cere acces la microfon”.|Când telefonul întreabă, alege Permite.|Cu „Arată starea permisiunilor” verifici dacă a mers.|Dacă nu, apasă „Cum permiți microfonul pe dispozitivul tău”.',
+a16:'Alege cum se salvează fișierele.|Alege formatul: WAV (cel mai bun) sau MP3 (mai mic).|Alege volumul final dacă pui melodia pe internet.|„Trimite ultimul fișier salvat” îl trimite mai departe.|Separările păstrate pot fi numărate sau șterse.',
+a15:'Drumul cel mai scurt pentru a cânta, chiar dacă nu știi muzică.|Alege un negativ, adică muzica fără voce.|Spune cu ce asculți, apoi cântă.|Alege stilul vocii.|Ascultă înainte și după.|Apasă „Descarcă versiunea frumoasă”.',
+a14:'Iei o melodie și o schimbi cum vrei.|Apasă butonul de ales melodia și alege o piesă.|Vezi în secțiune câte minute durează.|Alege un singur lucru de făcut, de exemplu „scoate vocea”.|Apasă proba de 8 secunde ca să auzi cum iese.|Dacă îți place, aplică pe toată melodia și descarcă.|Dacă nu, alege altceva. Melodia ta originală rămâne neschimbată.',
+a12:'Aduce un fișier audio din telefon.|Spune ce este fișierul: melodie, negativ sau voce.|Apasă „Alege fișierul din telefon” și alege-l.|Așteaptă mesajul că s-a încărcat.',
+a2:'Creează muzică nouă, fără voce.|Alege genul.|Lasă ritmul și tonalitatea cum sunt, dacă nu știi.|Alege energia și durata.|Apasă „Generează negativul” și așteaptă mesajul.|Apasă „Ascultă negativul compus”.|Dacă îți place, apasă „Descarcă negativul compus”.|Ca să alegi tu instrumentele, mergi mai jos, la „Negativ cu instrumente alese de tine”.',
+a3:'Te înregistrezi peste negativ.|Alege dacă ai căști.|Apasă butonul de înregistrare din josul ecranului.|Cântă, apoi apasă din nou ca să oprești.|Dacă vocea vine târziu, apasă o dată „Măsoară întârzierea”.',
+a17:'Bate ritmul ca să nu te grăbești.|Alege viteza (tempo) sau bate-o cu degetul pe „Bate tempo-ul aici”.|Alege sunetul și volumul.|Apasă „Pornește metronomul” și apasă din nou ca să-l oprești.',
+a11:'Aici sunt înregistrările făcute.|Alege o înregistrare din listă.|Poți să o asculți, să lucrezi la ea, să o descarci sau să o ștergi.|Descarcă ce vrei să păstrezi.',
+a10:'O voce-ghid îți arată în căști melodia pe care să o cânți. Nu apare în rezultat.|Alege de unde ia melodia.|Apasă „Pregătește vocea-ghid”.|Ascultă ghidul.|Bifează folosirea la înregistrare și pune căștile.',
+a9:'Află pe ce note cânți.|Înregistrează-te sau încarcă vocea.|Apasă „Află în ce gamă cânt”.|Alege ce să facă aplicația.|Apasă „Aplică alegerea”.',
+a4:'Scurtează sau lipește înregistrări.|Alege pista.|Scrie de la ce secundă până la ce secundă.|Alege „Păstrează doar intervalul” sau „Șterge intervalul”.|Pentru lipire, alege un fișier care se adaugă la sfârșit.',
+a5:'Curăță și corectează vocea înregistrată.|Alege cât de tare curăți zgomotul și ecoul.|Apasă „Zgomot și ecou”.|Alege cât corectezi notele și apasă „Corectare automată pe note”.|„Ton manual” mută vocea mai sus sau mai jos.',
+a6:'Face vocea să sune ca în studio.|Bifează compresorul (egalează volumul).|Potrivește sunetele grave, medii și înalte.|Adaugă reverb, adică sunet de sală.|Ascultă rezultatul la „Mixează și ascultă”.',
+a7:'Unește vocea cu negativul.|Potrivește volumul vocii și al negativului.|Dacă vocea nu e la timp, mută „Decalaj voce”.|Apasă „Pornește rezultatul”.|Apasă „Descarcă rezultatul final”.',
+a8:'Te ajută cu versurile.|Scrie povestea ta.|Apasă „Pregătește cererea pentru Claude” și copiază cererea într-o conversație.|Lipește versurile primite în căsuța de versuri.|Apasă „Analizează versurile”.',
+n1:'Faci muzică fără voce, cu instrumentele pe care le vrei tu. Nu trebuie să știi muzică.|Apasă „Alege instrumentele și creează negativul”.|Lasă Genul pe Automat dacă nu știi ce să alegi.|La locurile 1, 2, 3 alege ordinea părților, sau lasă cum este.|Bifează instrumentele. Când bifezi unul, îl auzi.|Mută glisorul de măsuri: aplicația îți spune câte minute va avea piesa.|Apasă „Creează” și așteaptă mesajul.|Apasă „Ascultă negativul creat”.|Dacă vrei efecte, apasă „Ascultă cu efecte”, mișcă glisoarele, apoi „Păstrează efectele”.|La final apasă „Salvează negativul creat”.',
+n2:'Faci un negativ nou care seamănă ca stil cu o melodie de-a ta.|Apasă „Alege melodia” și alege o piesă din telefon.|Așteaptă. Aplicația ghicește cât de repede merge și ce fel de muzică e.|Se deschide o fereastră. Poți lăsa totul așa cum e.|Apasă „Creează”.|Negativul se ascultă în secțiunea „Compune un negativ”.',
+n3:'Cânți sau vorbești cu efecte în timp real.|Pune căștile și lasă bifat „Am căști”.|Alege melodia, sau apasă „Înregistrează doar vocea mea”.|Alege un efect gata făcut sau mișcă glisoarele. Pentru note corecte, ridică Autotune.|Înregistrează, apoi apasă „Oprește”.|Ca să schimbi după: „Ascultă și modifică”, „Oprește”, „Aplică modificările”.|Apasă „Ascultă” și „Salvează”.',
+n4:'Scoate vocea dintr-o melodie și rămâne muzica.|Alege melodia.|Alege puterea: Normal, Puternic sau Maxim.|Apasă „Scoate vocea” și așteaptă.|Ascultă și apasă „Salvează negativul”. Poate rămâne puțină voce.',
+n5:'Schimbă sunetul unui videoclip.|Alege videoclipul.|Alege muzica, dacă vrei.|Potrivește volumele. 0 la sunetul original îl scoate.|Reglează ecoul, zgomotul și efectele.|Apasă „Pregătește și ascultă”.|Apasă „Salvează videoclipul” și ține ecranul aprins.',
+n6:'Salvează instrumentele reale în telefon.|Conectează-te la internet.|Apasă „Descarcă instrumentele reale”.|Așteaptă mesajul „Gata”.'};
+const pune=(h,t)=>{const [w,...p]=t.split('|'),d=document.createElement('details');d.innerHTML=`<summary>Explicații pas cu pas: ${h.textContent}</summary><p>${w}</p><ol>${p.map(x=>`<li>${x}</li>`).join('')}</ol>`;h.after(d)};
+Object.keys(H).forEach(id=>{const h=$(id);if(h)pune(h,H[id])});
+})();
+</script>
+<script>
+// redare directă, fără player: merge și unde player-ul arată „Eroare”
+let dsrc=null;
+function media(b){direct();if(b)playBuf(b);else $('pl').pause()}
+function direct(b){try{dsrc&&dsrc.stop()}catch(e){}dsrc=null;if(!b)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AC.resume();dsrc=AC.createBufferSource();dsrc.buffer=b;dsrc.connect(AC.destination);dsrc.start()}
+$('pl').addEventListener('play',()=>direct());
+$('pl').addEventListener('error',()=>{if(plNow){direct(plNow);say('Player-ul nu poate reda aici, așa că redau direct.',true)}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex'))media()});
+addEventListener('keydown',e=>{if(e.key==='Escape')direct()});
+// Lista de secțiuni NU deschide singură secțiunea: pe calculator, „change” vine la fiecare săgeată și ar muta cursorul din listă. Se deschide doar cu butonul „Mergi la secțiunea aleasă”.
+</script><script>
+(()=>{
+const min=minSec;
+// durata negativului, calculată în timp ce muți glisoarele
+const T={man:100,pop:105,club:126,pet:132,trap:140,lat:96,bal:72};
+function gen(){const g=$('nG').value;if(g!=='auto')return g;const h=k=>!!document.querySelector(`input[name^=i_][value=${k}]:checked`);return h('dbk')||h('tam')?'man':h('nai')||h('cla')?'pet':h('egt')?'pop':h('gtr')?'lat':h('drum')?'pop':'bal'}
+const p=document.createElement('p');p.id='nDur';$('nMt').after(p);
+function dur(){const v=+$('nS').value,bpm=v>40?v:T[gen()];let n=0;for(let i=0;$('o'+i);i++)if($('o'+i).value)n++;const M=Math.max(n,+$('nM').value);
+ p.textContent='Negativul va dura aproximativ '+min(M*240/bpm+2)+' ('+nde(M,'măsuri')+', '+nde(bpm,'bătăi pe minut')+').';$('nM').setAttribute('aria-valuetext',nde(M,'măsuri')+', '+min(M*240/bpm+2))}
+['input','change'].forEach(e=>$('nDlg').addEventListener(e,dur));$('nOpen').addEventListener('click',dur);dur();
+// cât durează negativul sau melodia, în secțiunile legate de ele
+const info=['a2','a14','n2','n4'].map(id=>{const s=$(id).closest('section'),q=document.createElement('p');q.textContent='Durata: încă nu există un negativ sau o melodie.';s.querySelector('h2').after(q);return q});
+let last=null;setInterval(()=>{if(backing&&backing!==last){last=backing;info.forEach(q=>q.textContent='Negativul sau melodia din aplicație durează '+min(backing.duration)+'.')}},1500);
+// dicționar pe înțelesul tuturor
+const D=[['Negativ',/negativ/i,'muzica fără voce, peste care cânți tu.'],['Pozitiv',/pozitiv/i,'melodia întreagă, cu voce și muzică.'],['Măsură',/măsur/i,'o bucățică de muzică în care numeri 1, 2, 3, 4. O strofă are de obicei 8 măsuri. Cu cât sunt mai multe, cu atât piesa e mai lungă.'],['Ritm sau tempo',/ritm|tempo/i,'cât de repede merge melodia, adică câte bătăi sunt într-un minut. 70 e lent, 130 e rapid.'],['Gen',/\bgen/i,'felul muzicii, de exemplu manele, pop sau baladă.'],['Notă de bază și gamă',/notă de bază|tonalit|gam[aă]/i,'nota în jurul căreia e făcută melodia și grupul de note folosite. Dacă nu știi, lasă Automat.'],['Strofă',/strof/i,'partea care spune povestea.'],['Refren',/refren/i,'partea care se repetă și se ține minte.'],['Returnelă',/returnel/i,'bucata în care cântă numai instrumentele.'],['Intro și final',/intro/i,'începutul și sfârșitul piesei.'],['Autotune',/autotune/i,'împinge vocea spre nota corectă.'],['Egalizator',/egaliz|sunete joase/i,'mărește sau micșorează sunetele groase, mijlocii și subțiri.'],['Compresor',/compresor/i,'apropie ca volum șoaptele de strigăte.'],['Reverb',/reverb/i,'sunetul unei săli mari.'],['Ecou',/ecou/i,'sunetul care se repetă.'],['Chorus, flanger, phaser',/chorus|flanger/i,'efecte care fac sunetul să pară mai multe voci sau să se legene.'],['Vibrato și tremolo',/tremolo|vibrato/i,'tremur al înălțimii, respectiv al volumului.'],['Lo-fi',/lo-fi/i,'sunet ca de aparat vechi.'],['De-esser',/sâsâit/i,'îndulcește sunetele s și ș.']];
+document.querySelectorAll('main section').forEach(s=>{if(/^(anou|alic)$/.test(s.querySelector('h2').id))return;const t=s.textContent,l=D.filter(x=>x[1].test(t));if(!l.length)return;const d=document.createElement('details');d.innerHTML='<summary>Ce înseamnă cuvintele din această secțiune</summary><ul>'+l.map(x=>`<li>${x[0]}: ${x[2]}</li>`).join('')+'</ul>';(s.querySelector('h2+details')||s.querySelector('h2')).after(d)});
+})();
+</script>
 </main></body></html>
