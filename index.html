@@ -323,7 +323,7 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <li>Secțiune nouă: Scoate vocea de tot (puternic), cu trei puteri.</li>
 <li>Secțiune nouă: Video: sunet, muzică și efecte.</li>
 <li>Secțiune nouă: Pregătește pentru fără internet, care salvează instrumentele reale în telefon.</li>
-<li>Pe telefon și pe tabletă, în varianta HTML, secțiunea se deschide singură când o alegi din listă. Pe calculator și în aplicația Android, o alegi și apeși „Mergi la secțiunea aleasă”. Dacă fișierul e deschis într-un loc unde aplicația nu poate porni, pagina îți spune asta și îți dă adresa bună.</li>
+<li>Pe telefon și pe tabletă, în varianta HTML, secțiunea se deschide singură când o alegi din listă, fără buton. Pe calculator și în aplicația Android, o alegi și apeși „Mergi la secțiunea aleasă”. Dacă fișierul e deschis într-un loc unde aplicația nu poate porni, pagina îți spune asta și îți dă adresa bună.</li>
 <li>Dacă player-ul arată eroare pe telefonul tău, sunetul pornește direct, iar lângă player apare butonul Oprește sunetul.</li>
 <li>Fiecare secțiune are explicații pas cu pas și un mic dicționar. Sunt închise la început, ca să nu te încurce.</li>
 </ul>
@@ -1592,7 +1592,7 @@ function laTitlu(h){h.scrollIntoView();if(!IOS)return h.focus();setTimeout(()=>{
 $('nvb').onclick=()=>{const v=$('nv').value;if(!v)return say('Alege mai întâi o secțiune din listă.',true);showSec(v);const h=$(v==='all'?SECS[0].querySelector('h2').id:v);laTitlu(h);say(v==='all'?'Vezi toate secțiunile.':'Ești în secțiunea '+h.textContent+'. Rămâi aici până apeși Ieșire din această funcție.',true)};
 try{const v=sessionStorage.getItem('sec');showSec(v==null?'':v);if(v)$('nv').value=v}catch(e){showSec('')}
 // Pe telefon și tabletă, secțiunea se deschide singură când o alegi: lista lor anunță alegerea o singură dată. Pe calculator NU, pentru că acolo fiecare săgeată schimbă alegerea și cursorul ar fugi din listă; rămâne butonul. Nici în aplicația Android (APK): acolo tot cu butonul.
-if(MOBD&&!APP){$('nvt').textContent='Alege o secțiune din meniul „Sari la o secțiune” și se deschide singură.';$('nv').addEventListener('change',()=>{if($('nv').value)$('nvb').click()})}
+if(MOBD&&!APP){$('nvb').hidden=true;$('nvt').textContent='Alege o secțiune din meniul „Sari la o secțiune” și se deschide singură.';$('nv').addEventListener('change',()=>{if($('nv').value)$('nvb').click()})}
 $('nuporn').remove(); // a ajuns până aici: lista și butonul merg
 $('gl').onclick=()=>{if(!guideBuf)return say('Pregătește mai întâi vocea-ghid.');playBuf(guideBuf);say('Ascult ghidul, în player-ul din josul ecranului.')};
 $('gp').onclick=async()=>{let ev=[];
