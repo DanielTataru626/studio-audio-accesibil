@@ -22,7 +22,8 @@ label{display:block;font-weight:700;margin-top:12px}
 audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--ac);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}main{padding-bottom:250px}#bar button{padding:10px;margin:2px 0}button.ex{background:var(--bg);color:var(--fg);border-color:var(--fg)}
 </style><meta name="apple-mobile-web-app-capable" content="yes"></head><body><main>
 <h1>Studio audio simplu</h1>
-<p>Versiunea aplicației: 15 decembrie 2026, v12.</p>
+<div id="nuporn" style="border:3px solid;border-radius:12px;padding:12px;font-weight:700"><p>Aplicația nu a pornit aici, deci butoanele nu merg.</p><p>Probabil fișierul e deschis doar ca previzualizare, de exemplu în WhatsApp, în E-mail sau în Fișiere. Deschide în Safari sau în Chrome adresa: <a href="https://danieltataru626.github.io/studio-audio-accesibil/">danieltataru626.github.io/studio-audio-accesibil</a></p></div>
+<p>Versiunea aplicației: 15 decembrie 2026, v13.</p>
 <p>Alege o secțiune din meniul „Sari la o secțiune” și apasă „Mergi la secțiunea aleasă”. Vezi doar secțiunea aleasă și rămâi pe ea până apeși „Ieșire din această funcție”. Pe tastatură: Alt+Shift+R pornește sau oprește înregistrarea, Alt+Shift+G pornește rezultatul final, iar Escape te scoate din funcția curentă. Folosește căști când te înregistrezi. Aplicația merge în Chrome, Edge, Firefox și Safari.</p>
 <nav aria-label="Navigare"><label for="nv">Sari la o secțiune</label><select id="nv"></select>
 <button id="nvb">Mergi la secțiunea aleasă</button></nav>
@@ -322,6 +323,7 @@ audio{width:100%}#ar{white-space:pre-wrap}#bar{position:fixed;left:0;right:0;bot
 <li>Secțiune nouă: Scoate vocea de tot (puternic), cu trei puteri.</li>
 <li>Secțiune nouă: Video: sunet, muzică și efecte.</li>
 <li>Secțiune nouă: Pregătește pentru fără internet, care salvează instrumentele reale în telefon.</li>
+<li>Pe iPhone, după „Mergi la secțiunea aleasă”, VoiceOver ar trebui să ajungă pe titlul secțiunii. Iar dacă fișierul e deschis într-un loc unde aplicația nu poate porni, pagina îți spune asta și îți dă adresa bună.</li>
 <li>Dacă player-ul arată eroare pe telefonul tău, sunetul pornește direct, iar lângă player apare butonul Oprește sunetul.</li>
 <li>Fiecare secțiune are explicații pas cu pas și un mic dicționar. Sunt închise la început, ca să nu te încurce.</li>
 </ul>
@@ -1584,8 +1586,12 @@ $('latm').onclick=async()=>{if(!(await micPre()))return;const cu=$('hp').value==
  try{localStorage.setItem(latKey(),String(L))}catch(e){}$('of').value=-Math.max(-300,Math.min(600,L));$('of').oninput();
  say('Gata. '+(cu?'Cu căști':'Fără căști')+', vocea ajunge cu '+nde(Math.abs(L),'milisecunde')+' '+(L>=0?'mai târziu':'mai devreme')+' decât negativul. De acum, la fiecare înregistrare '+(cu?'cu căști':'fără căști')+', o mut singur exact peste negativ.',true)};
 $('latd').onclick=()=>{try{localStorage.removeItem('saLat0');localStorage.removeItem('saLat1')}catch(e){}say('Am șters întârzierile măsurate. Folosesc din nou estimarea telefonului.',true)};
-$('nvb').onclick=()=>{const v=$('nv').value;if(!v)return say('Alege mai întâi o secțiune din listă.',true);showSec(v);const h=$(v==='all'?SECS[0].querySelector('h2').id:v);h.scrollIntoView();h.focus();say(v==='all'?'Vezi toate secțiunile.':'Ești în secțiunea '+h.textContent+'. Rămâi aici până apeși Ieșire din această funcție.',true)};
+// Pe iPhone și iPad, VoiceOver nu urmează focusul pus pe un titlu abia afișat: rămâne pe buton și pare că nu s-a deschis nimic. Acolo aștept puțin înainte să mut focusul.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function laTitlu(h){h.scrollIntoView();if(!IOS)return h.focus();setTimeout(()=>{h.scrollIntoView();h.focus()},350)}
+$('nvb').onclick=()=>{const v=$('nv').value;if(!v)return say('Alege mai întâi o secțiune din listă.',true);showSec(v);const h=$(v==='all'?SECS[0].querySelector('h2').id:v);laTitlu(h);say(v==='all'?'Vezi toate secțiunile.':'Ești în secțiunea '+h.textContent+'. Rămâi aici până apeși Ieșire din această funcție.',true)};
 try{const v=sessionStorage.getItem('sec');showSec(v==null?'':v);if(v)$('nv').value=v}catch(e){showSec('')}
+$('nuporn').remove(); // a ajuns până aici: lista și butonul merg
 $('gl').onclick=()=>{if(!guideBuf)return say('Pregătește mai întâi vocea-ghid.');playBuf(guideBuf);say('Ascult ghidul, în player-ul din josul ecranului.')};
 $('gp').onclick=async()=>{let ev=[];
  if($('gs').value==='take'){const base=voiceRaw||voice;if(!base)return say('Mai întâi înregistrează o încercare, ca ghidul să știe melodia.');
