@@ -2,8 +2,11 @@
 // - Pagina: întâi de pe internet (ca să vină versiunea nouă), iar fără internet, copia ținută minte.
 // - Sunetele și programele (dosarul „resurse” și site-urile de unde vin): se țin minte la prima folosire, apoi se iau din telefon.
 // - Modelul de separare a vocii (model-voce, 86 MB) se ține minte la prima folosire, ca să nu se descarce din nou.
+// - Lista instrumentelor (resurse/instrumente/index.json): întâi de pe internet, ca instrumentele noi să apară singure; fără internet, copia ținută minte.
+// - UITA: sunete înlocuite pe site în același loc; la versiunea nouă a lucrătorului se șterg o dată din telefon și se iau din nou.
 // - Nu ține minte: serverul laptopului (/api/), tobele „tobe-noi” și mostrele tale din „samples”.
-const V = 'sa-3';
+const V = 'sa-4';
+const UITA = ['/resurse/instrumente/saxofon-tenor/'];
 const PAGINA = 'sa-pagina-' + V, SUNETE = 'sa-sunete-1';
 const SITURI = /^(gleitz\.github\.io|smpldsnds\.github\.io|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|storage\.googleapis\.com)$/;
 
@@ -15,7 +18,8 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('sa-pagina-') && n !== PAGINA).map(n => caches.delete(n))))
-    .then(() => self.clients.claim()));
+    .then(() => caches.open(SUNETE)).then(c => c.keys().then(ks => Promise.all(ks.filter(r => UITA.some(u => new URL(r.url).pathname.includes(u))).map(r => c.delete(r)))))
+    .catch(() => {}).then(() => self.clients.claim()));
 });
 
 // Pagina primește antetele COOP și COEP: așa browserul dă voie la mai multe nuclee ale procesorului deodată (separarea vocii merge de câteva ori mai repede).
@@ -42,6 +46,20 @@ async function pagina(req) {
   }
 }
 
+// Lista instrumentelor: întâi de pe internet (6 secunde cel mult), apoi copia din telefon.
+async function lista(req) {
+  const c = await caches.open(SUNETE);
+  try {
+    const ct = new AbortController(), tm = setTimeout(() => ct.abort(), 6000);
+    const r = await fetch(req, { signal: ct.signal, cache: 'no-cache' });
+    clearTimeout(tm);
+    if (r.ok && r.status === 200) c.put(req, r.clone()).catch(() => {});
+    return r;
+  } catch (e) {
+    return (await c.match(req, { ignoreSearch: true })) || Response.error();
+  }
+}
+
 async function sunet(req) {
   const c = await caches.open(SUNETE);
   const m = await c.match(req);
@@ -58,6 +76,7 @@ self.addEventListener('fetch', e => {
   if (u.origin === self.location.origin) {
     const p = u.pathname;
     if (p.includes('/api/') || p.includes('/tobe-noi/') || p.includes('/samples/')) return;
+    if (p.endsWith('/resurse/instrumente/index.json')) return e.respondWith(lista(req));
     if (req.mode === 'navigate' || /\.(html|webmanifest)$/.test(p) || p.endsWith('/')) return e.respondWith(pagina(req));
     // Ajutoarele (workers) care rulează pe celelalte nuclee au nevoie și ele de aceleași antete, altfel nu pornesc.
     if (req.destination === 'worker' || req.destination === 'sharedworker') return e.respondWith(sunet(req).then(izolat));
