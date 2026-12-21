@@ -1,0 +1,2 @@
+Mostre WAV originale (Versilian Community Sample Library, Versilian Studios LLC). CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ . Sursa: https://github.com/sgossner/VCSL . Numele fisierelor originale sunt pastrate. Sus = nota sustinuta, Stac = nota scurta, rr = variatie de interpretare, v = intensitate; pentru notele lipsa folositi interpolare prin transpunere. Verificati frecventa pentru conventia de octava.
+Recorder = fluier drept de tip blockflote (sopran, alto, tenor si bas), nu fluier romanesc autentic. Include ocarine.

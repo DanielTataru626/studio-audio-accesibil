@@ -17,3 +17,31 @@ Textele originale ale licențelor și ale autorilor sunt în dosarul „licente�
   licența Creative Commons Attribution 4.0 International (http://creativecommons.org/licenses/by/4.0/).
   Modificări: câte o lovitură tare și una încetă din toba mare, toba mică, hi-hat închis și deschis, ride, clopotul ride-ului, cinelurile crash și china și cele 4 tom-uri,
   aduse la mono, cu liniștea de la început tăiată și volumul adus la același vârf.
+
+A DOUA PARTE (21 decembrie 2026, seara): arhivele noi din D:\instrumente
+Aceleași reguli: note MP3 mono, liniștea de la început tăiată, cel mult 2,5 secunde (clopotele, timpanele și percuțiile până la 6 s).
+Unde numele fișierelor foloseau convenția „C3 = do central” (VCSL, VSCO, fluiere, ocarine, muzicuțe, kalimba, mbira), nota a fost mutată cu o octavă, după înălțimea măsurată.
+Textele originale sunt în dosarul „licente” (fișierele noi, după numele arhivei).
+
+- bas-sintetic, bas-sintetic-2, sintetizator-patrat, pad-cor, sintetizator-cvinte, sintetizator-bas-solo: FreePats (SynthBass1, SynthBass2, SynthSquare, SynthPadChoir, SynthFifths, SynthBassLead), CC0 1.0.
+- tobe-808 și percutii/dm/TR-808: Roland TR-808 înregistrat de Michael Fischer (tidalcycles/sounds-tr808-fischer), CC0 1.0.
+- tobe-linn și percutii/dm/LM-2: LinnDrum LM-2, Oramics/Sampled, domeniul public.
+- tobe-jazz: Virtuosity Drums, Versilian Studios și Karoryfer Samples, CC0 1.0.
+- tobe-rock: AVL Drumkits „Black Pearl” (bandshed.net/avldrumkits), licența CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+  Modificări: câte o lovitură tare și una încetă din fiecare tobă, aduse la mono, cu liniștea de la început tăiată și volumul adus la același vârf. Fișierele modificate au aceeași licență, CC BY-SA 3.0.
+- cimpoi: Bagpipe de Gilles Sadowski / FreePats, CC0 1.0.
+- nai-andin: înregistrarea „Registro sonoro del Siku, Malta Ira” de Abelchristian111 (Wikimedia Commons), împărțită pe note de AEmotionStudio (Winds Studio), licența CC BY-SA 4.0.
+  Modificări: note aduse la mono și scurtate la 2,5 s. Fișierele modificate au aceeași licență, CC BY-SA 4.0.
+- clopote-tubulare, clopote-acordate, glockenspiel, fluier-sopran, fluier-alto, fluier-tenor, fluier-bas, ocarina, ocarina-mica, muzicuta, muzicuta-cromatica, balafon, kalimba, kalimba-kenya, mbira, mbira-mavembe,
+  dan-tranh, harpa-populara, strumstick, saxofon-tenor și percuțiile trianglu, clopoței de sanie, clopoței de mână, arbore de clopoței, talangă, agogo, guiro, cabasa, claves, shaker, conga, bongos, tamburină, tobă cu ramă, chimvale de deget, darbuka:
+  Versilian Community Sample Library (VCSL), Versilian Studios LLC, CC0 1.0.
+- vioara-solo, clarinet-concert, harpa, viole-grup, violoncele-grup, viori-orchestra, viori-ciupite, tuba, trompeta, trombon, corn, oboi, piccolo, fagot, timpani: VSCO 2 Community Edition, Versilian Studios LLC, CC0 1.0.
+- clopot de biserică: Joseph Sardin și Axeline T. (BigSoundBank), CC0.
+- chitara-martin: Martin HD28 de Jeff Learman (Discord SFZ GM Bank), CC0 1.0.
+- acordeon-butoane: Button Accordion HN, FreePats, CC0 1.0.
+- kanun: înregistrarea lui Barış Bozkurt (Freesound 211133), împărțită pe note de joetessy/qanun, CC0 1.0.
+- buzuki: Bouzouki multisamples de JustMog (Freesound 553597), CC0 1.0.
+- santuri: înregistrări de țambal (hammered dulcimer) de iternetcone (Freesound), licența CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificări: aduse la mono și scurtate.
+- cajon și clopotul african bobobo: Karoryfer Lecolds, „Gogodze Phu Vol I”, CC0 1.0.
+- djembe, dunun și shekere: din „Soleria African Percussion” (FUNtasia Audio); djembe de Ramon_Qfwfq (Ramon Di Pasquale, Freesound 507878), licența CC BY 4.0, și de PanPiper5, Infinita08 și jonopodmore, CC0;
+  dunun din Freesound (vezi licente/djembe-dunun-shekere-ATRIBUIRE.csv). Modificări: aduse la mono, scurtate.

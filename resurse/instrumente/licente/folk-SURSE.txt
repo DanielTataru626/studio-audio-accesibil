@@ -1,0 +1,4 @@
+Folk romanesc (cantautor, nu folclor): chitara acustica, muzicuta si percutie discreta. Martin HD28 de Jeff Learman, CC0, https://github.com/sfzinstruments/Discord-SFZ-GM-Bank . Muzicutele Hohner: VCSL, CC0, https://github.com/sgossner/VCSL . Cajon poate fi reutilizat din arhiva Africana, iar pianul si vioara din arhivele anterioare.
+
+Chitara Seagull: Gary Campion/FlameStudios, adaptata de FreePats, GPLv3 sau ulterior cu exceptia FreePats. Licenta si exceptia complete in readme.txt si gpl.txt ale instrumentului.
+Chitara clasica: Roberto/FreePats CC0, PCM extras direct din SF2 original.

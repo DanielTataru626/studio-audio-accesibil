@@ -1,0 +1,4 @@
+Versilian Studios LLC / VSCO 2 Community Edition: https://github.com/sgossner/VSCO-2-CE
+Versilian Community Sample Library: https://github.com/sgossner/VCSL
+Licenta CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Selectie din inregistrari originale; fisierele WAV si denumirile producatorului sunt pastrate. Unele instrumente au numai note din anumite intervale; motorul sampler trebuie sa interpoleze notele lipsa si sa verifice conventia octavei din sursa.
