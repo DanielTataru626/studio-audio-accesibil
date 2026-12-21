@@ -14,3 +14,6 @@ Surse și licențe:
 - smpldsnds.github.io/drum-machines: tobele aparatelor Roland TR-808 și LinnDrum LM-2, colecția publicată ca domeniu public (public domain); țin locul tobelor din „tobe-noi” pe telefon și pe site.
 - cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1: ONNX Runtime Web (Microsoft), licența MIT; rulează modelul de separare a vocii.
 - model-voce/htdemucs-voce-f16.onnx (lângă aplicație): rețeaua Hybrid Transformer Demucs (Meta, github.com/facebookresearch/demucs), licența MIT, exportată doar pentru voce.
+- instrumente (dosarul resurse\instrumente, făcut din D:\instrumente): pianul Meta Piano (CC0), chitările, basurile și ukulele FreePats (CC0; chitara acustică FSS: GPL cu excepția FreePats),
+  coardele, acordeonul, suflătorii și celelalte instrumente General MIDI din MuseScore_General.sf2 (licența MIT: FluidR3 de Frank Wen, FluidR3Mono de Michael Cowgill, adaptare S. Christian Collins),
+  tobele acustice MuldjordKit de Lars Muldjord (CC BY 4.0). Detalii și textele licențelor: resurse\instrumente\CITESTE-LICENTELE.txt și dosarul resurse\instrumente\licente.

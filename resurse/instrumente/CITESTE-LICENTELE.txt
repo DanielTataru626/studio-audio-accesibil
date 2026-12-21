@@ -1,0 +1,19 @@
+Instrumentele din acest dosar („resurse/instrumente”)
+
+Au fost făcute din arhivele din D:\instrumente: note MP3 mono, câte o notă la 3 semitonuri (aplicația le acordă pe celelalte), cel mult 2,5 secunde fiecare.
+Textele originale ale licențelor și ale autorilor sunt în dosarul „licente”.
+
+- pian: Meta Piano, note WAV înregistrate, licența CC0 1.0 (domeniul public).
+- chitara-clasica, chitara-electrica, chitara-jazz, chitara-distorsionata, bas-degete, bas-plectru, ukulele: băncile FreePats (FreePats project, freepats.zenvoid.org), redate notă cu notă cu FluidSynth; licența CC0 1.0.
+- chitara-acustica: FSS Steel-String Acoustic Guitar, FreePats (roberto@zenvoid.org), din mostrele „FS Seagull Steel String Acoustic Guitar” de FlameStudios;
+  licența GNU GPL cu excepția specială FreePats (sunetele pot fi folosite în muzică fără ca muzica să devină GPL). Textul: licente/chitara-acustica-gpl.txt.
+- vioara, viola, violoncel, contrabas, acordeon, nai, flaut, clarinet, saxofon-alto și toate dosarele „gm-…”: din MuseScore_General.sf2, licența MIT.
+  FluidR3 (original version) by Frank Wen, Copyright (c) 2000-02; Mono conversion (FluidR3Mono) by Michael Cowgill, Copyright (c) 2014-17;
+  Adaptation for MuseScore_General.sf2 by S. Christian Collins, Copyright (c) 2018-19; Temple Blocks by Ethan Winer, Copyright (c) 2002;
+  Drumline Cymbals by Michael Schorsch, Copyright (c) 2016. Textul complet al licenței MIT și sursele mostrelor: licente/MuseScore_General_License.md
+  și licente/MuseScore_General_Sample_Sources.csv. Dosarele „gm-…” au fost redate de Studio audio accesibil direct din fișierul SF2, cu atacul, scăderea
+  și nivelul ținut ale fiecărui instrument, fără reverberație.
+- tobe-acustice: MuldjordKit de Lars Muldjord (www.muldjord.com, www.drumgizmo.org), versiunea SF2 FreePats din 18.10.2020,
+  licența Creative Commons Attribution 4.0 International (http://creativecommons.org/licenses/by/4.0/).
+  Modificări: câte o lovitură tare și una încetă din toba mare, toba mică, hi-hat închis și deschis, ride, clopotul ride-ului, cinelurile crash și china și cele 4 tom-uri,
+  aduse la mono, cu liniștea de la început tăiată și volumul adus la același vârf.
