@@ -45,3 +45,20 @@ Textele originale sunt în dosarul „licente” (fișierele noi, după numele a
 - cajon și clopotul african bobobo: Karoryfer Lecolds, „Gogodze Phu Vol I”, CC0 1.0.
 - djembe, dunun și shekere: din „Soleria African Percussion” (FUNtasia Audio); djembe de Ramon_Qfwfq (Ramon Di Pasquale, Freesound 507878), licența CC BY 4.0, și de PanPiper5, Infinita08 și jonopodmore, CC0;
   dunun din Freesound (vezi licente/djembe-dunun-shekere-ATRIBUIRE.csv). Modificări: aduse la mono, scurtate.
+
+
+A TREIA PARTE (21 decembrie 2026, noaptea): JAZZ ȘI LATINO
+-----------------------------------------------------------
+Din arhivele Jazz_Saxofoane_Trompete_Vibrafon_WAV, Jazz_Piane_Chitara_Contrabas_Tobe_WAV și Latino_Salsa_Samba_Percutii_Instrumente_WAV.
+Mostrele au fost tăiate, făcute mono, transformate în MP3 128 kbps și, unde numele notelor era cu o octavă greșit, mutate la nota măsurată.
+
+- saxofon-alto-jazz: Weresax, D. Smolken / Karoryfer Samples, CC0 1.0. https://github.com/sfzinstruments/karoryfer.weresax
+- saxofon-tenor, vibrafon, vibrafon-arcus, marimba, percutii/vsl (o parte), percutii/wbl: Versilian Community Sample Library (VCSL), Versilian Studios, CC0 1.0. https://github.com/sgossner/VCSL
+- trompeta-surdina, trompeta-surdina-dreapta, trompeta-staccato, trombon-staccato, flaut-concert: VSCO 2 Community Edition, Versilian Studios, CC0 1.0. https://github.com/sgossner/VSCO-2-CE
+- chitara-archtop: Shinyguitar, D. Smolken / Karoryfer Samples, CC0 1.0. https://github.com/sfzinstruments/karoryfer.shinyguitar
+- contrabas-jazz: contrabas Otto Rubner 1958, pizzicato, D. Smolken, CC0 1.0. https://github.com/sfzinstruments/dsmolken.double-bass
+- pian-cp80, pian-pianet, pian-wurlitzer: E-Pianos de Greg Sullivan (http://www.sullivang.net/), mapate de kinwie, licența Creative Commons Attribution 3.0 (CC BY 3.0). https://github.com/sfzinstruments/GregSullivan.E-Pianos . Modificări: alese câte o intensitate, tăiate, mono, MP3.
+- tobe-perii: Swirly Brushes (Swirly Drums de Karoryfer Samples), CC0 1.0, prin Audizer. https://audizer.com/free-drum-kits/swirly-brushes/
+- percutii/tmz, cui, vsl, wbl: Virtuosity Percussion (Virtuosity Drums de Versilian Studios), CC0 1.0, prin Audizer. https://audizer.com/free-drum-kits/virtuosity-percussion/
+- percutii/cst, mrc, egs, clp și bătăile din palme ale ritmului de club (percutii/vc/Idiophones/Struck Idiophones/Claps): FreePats World Percussion, CC0 1.0. https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html
+- bas-yamaha: Finger Bass YR, Andrea Biasior / FreePats, CC0 1.0. https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html
