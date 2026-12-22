@@ -43,6 +43,8 @@ input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;marg
 <p>Primul cântec, de la zero. Pasul 1: la Compune un negativ, alege genul și apasă Generează negativul. Pasul 2: la Înregistrează-te, spune dacă ai căști, apasă Începe înregistrarea și cântă. Pasul 3: mergi la Modul automat, alege „Ultima mea înregistrare din aplicație” și lasă Rapid. Pasul 4: apasă „Fă totul automat”. Pasul 5: ascultă și apasă „Salvează rezultatul”.</p>
 <p>Efecte fără experiență. Începe cu un stil gata făcut, nu cu glisoarele. Mută apoi un singur glisor odată, puțin, și compară cu originalul. Dacă nu ești sigur că sună mai bine, pune-l la loc. Reverbul între 10 și 20 ajunge aproape mereu. Dacă te-ai încurcat, folosește Modul automat.</p>
 <h3>Ce este nou</h3>
+<h4 data-go="a2">Nou pe 22 decembrie: harta de măsuri la Negativ după o piesă de referință</h4><p>Alegi piesa originală ca fișier, iar aplicația îi află singură ritmul, măsura (4/4, 3/4 sau 6/8) și părțile: intro, strofe, tranziții, refrene, punte și final, fiecare cu numărul ei de măsuri. Totul este completat automat. Dacă vrei, schimbi doar partea care te interesează. Trecerile dintre părți cad acum exact pe bătaia 1.</p>
+<h4 data-go="n4">Nou pe 22 decembrie: mută negativul în altă gamă, la Scoate vocea de tot</h4><p>După ce scoți vocea, la ultimul pas poți urca sau coborî negativul cu semitonuri sau poți alege direct gama. Îți spune gama inițială și gama finală. Tobele rămân neatinse, iar durata nu se schimbă.</p>
 <h4 data-go="am1">Nou pe 22 decembrie: explicații cu exemple</h4><p>În fiecare secțiune de lucru, sus, lângă titlu, este „Explicații pas cu pas și exemple”. O deschizi și găsești pașii și una până la trei situații obișnuite, cu ce să alegi. La Studio profesionist, Studio live și Masterizează negativul, ai câte un exemplu cu valoare pentru efecte.</p>
 <h4 data-go="am1">Nou pe 22 decembrie: Modul automat</h4><p>Pui una sau mai multe voci și negativul, spui cine cântă (solo, duet, grup sau cor), iar aplicația le potrivește, le curăță, corectează notele, le mixează și le masterizează. Rapid face totul dintr-o dată. Detaliat se oprește la fiecare pas, cu explicație, exemplu și glisoare pe care le auzi pe loc. Poți compara cu originalul și poți anula tot. Butonul „Treci pe modul automat” e și în celelalte secțiuni, inclusiv la Video.</p>
 <h4 data-go="ms1">Nou pe 22 decembrie: Studio profesionist</h4><p>Unești înregistrări făcute separat, chiar de oameni din locuri diferite. Fiecare pistă are volum, poziție, decalaj, autotune, armonii, ecou, dublare, Mut și Solo. Masterizezi pe stiluri gata făcute sau după o piesă de referință și auzi schimbările în buclă.</p>
@@ -500,11 +502,15 @@ input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;marg
 <button id="sSolo">Înregistrează doar vocea mea, fără negativ</button><button id="sRec">Înregistrează</button><button id="sEdit">Ascultă și modifică înregistrarea</button><button id="sApply">Aplică modificările</button><button id="sPlay">Ascultă</button><button id="sDl">Salvează</button><button id="sToMs" aria-describedby="sToMsh">Trimite în Studio profesionist</button><p class="hint" id="sToMsh">Trimite înregistrarea curată, fără efecte, ca pistă pe care o mixezi cu alte voci.</p><p class="hint">Exemplu: ai înregistrat aici strofa și vrei să adaugi peste ea vocea unui prieten.</p></section>
 <dialog id="nDlg" aria-labelledby="nT"><h2 id="nT">Instrumente și părți</h2><div id="nB"></div><button id="nOk">Creează</button><button id="nUsual">Folosește generatorul obișnuit</button><button id="nNo">Închide</button></dialog>
 <section aria-labelledby="n4"><h2 id="n4">Scoate vocea de tot (puternic)</h2>
-<p>Pasul 1: alege melodia. Pasul 2: alege cât de tare să scoată. Pasul 3: apasă Scoate vocea și așteaptă. Pasul 4: ascultă și salvează. „Normal” păstrează cel mai bine instrumentele, „Puternic” scoate puțin mai mult din restul de voce, iar „Maxim” scoate cel mai mult, dar poate lua și din instrumente.</p>
+<p>Pasul 1: alege melodia. Pasul 2: alege cât de tare să scoată. Pasul 3: apasă Scoate vocea și așteaptă. Pasul 4: ascultă și salvează. Dacă vrei, la ultimul pas muți negativul în altă gamă. „Normal” păstrează cel mai bine instrumentele, „Puternic” scoate puțin mai mult din restul de voce, iar „Maxim” scoate cel mai mult, dar poate lua și din instrumente.</p>
 <label for="xF">Melodia (dacă nu alegi, se folosește cea încărcată)</label><input type="file" id="xF">
 <label for="xP">Putere</label><select id="xP"><option value="1">Normal</option><option value="2" selected>Puternic</option><option value="4">Maxim</option></select>
 <label for="xR">Refă sunetul instrumentelor după scoaterea vocii</label><select id="xR" aria-describedby="xRh"><option value="1" selected>Da, natural</option><option value="0">Nu</option><option value="2">Da, mai puternic</option></select><p class="hint" id="xRh">Unde a fost voce, instrumentele pot suna puțin înfundat. Le ridic la loc frecvențele scăzute și le fac atacurile mai clare.</p><p class="hint">Exemplu: chitara sună înfundat când era voce. Lasă „Da, natural”. Dacă tot e înfundată, încearcă „Da, mai puternic”.</p>
-<button id="xGo">Scoate vocea</button><button id="xSv">Salvează negativul</button></section>
+<button id="xGo">Scoate vocea</button><button id="xSv">Salvează negativul</button>
+<h3 id="xTh">Mută negativul în altă gamă, opțional</h3><p id="xTi">Gama inițială se află singură, după ce scoți vocea. Dacă nu vrei altă gamă, nu schimba nimic aici.</p>
+<label for="xTs">Cu cât mut negativul</label><select id="xTs" aria-describedby="xTsh"></select><p class="hint" id="xTsh">Tobele rămân neatinse, iar viteza și durata nu se schimbă. Sună cel mai curat până la 4 sau 5 semitonuri.</p><p class="hint">Exemplu: refrenul e prea sus pentru vocea ta. Alege „2 semitonuri mai jos” și ascultă. Dacă tot e sus, încearcă 3.</p>
+<label for="xTg">Sau alege direct gama în care vrei să ajungă</label><select id="xTg"><option value="0">Se completează după ce scoți vocea</option></select>
+<button id="xTa">Mută în gama aleasă și ascultă</button><button id="xTo">Înapoi la gama originală</button><button id="xTv">Salvează negativul în gama aleasă</button></section>
 <section aria-labelledby="n5"><h2 id="n5">Video: sunet, muzică și efecte</h2>
 <p>Pasul 1: alege videoclipul. Pasul 2: dacă vrei, alege o muzică. Pasul 3: potrivește volumele și efectele (0 la sunetul original îl scoate de tot). Pasul 4: apasă Pregătește și ascultă. Pasul 5: apasă Salvează videoclipul și ține ecranul aprins până termină; durează cât videoclipul.</p>
 <label for="vF">Videoclipul</label><input type="file" id="vF" accept="video/*">
@@ -2099,7 +2105,7 @@ const DRZ={beta:0.5,bl:3,bh:2.5,lo:0.01,mid:0.1,hi:0.15};
 // Masca păstrează partea armonică: H²/(H² + P²), cu mediana pe 17 bucăți în timp și pe 17 frecvențe, apoi netezită pe frecvență.
 // Lasă un mic rest sus (peste 4 kHz), ca să rămână consoanele vocii, și aproape nimic jos (sub 150 Hz), unde e toba mare.
 // Stânga și dreapta trec printr-o singură transformată (stânga ca parte reală, dreapta ca parte imaginară), cu aceeași mască: stereo păstrat, de 2 ori mai repede.
-async function drumsOut(b,Z){Z=Z||DRZ;const sr=b.sampleRate,n=b.length,N=sr>60000?4096:2048,L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L, H=N/4,nb=N/2+1,TH=8,T=2*TH+1,FH=8,E=Math.ceil((n+N-H)/H);
+async function drumsOut(b,Z,tacut){Z=Z||DRZ;const sr=b.sampleRate,n=b.length,N=sr>60000?4096:2048,L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L, H=N/4,nb=N/2+1,TH=8,T=2*TH+1,FH=8,E=Math.ceil((n+N-H)/H);
  const w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=Math.sin(Math.PI*(i+0.5)/N);
  const MG=[],XR=[],XI=[];for(let q=0;q<T;q++){MG.push(new Float32Array(nb));XR.push(new Float32Array(N));XI.push(new Float32Array(N))}
  const oL=new Float32Array(n),oR=new Float32Array(n),fl=new Float32Array(nb),B2=new Float32Array(nb),hm=new Float32Array(nb),g=new Float32Array(nb),tb=new Float32Array(T),fb=new Float32Array(2*FH+1);
@@ -2114,7 +2120,7 @@ async function drumsOut(b,Z){Z=Z||DRZ;const sr=b.sampleRate,n=b.length,N=sr>6000
   for(let k=0;k<nb;k++){const v=0.25*(hm[Math.max(0,k-1)]+hm[Math.min(nb-1,k+1)])+0.5*hm[k];g[k]=fl[k]+(1-fl[k])*v}
   const yr=XR[ro],yi=XI[ro];for(let k=0;k<nb;k++){yr[k]*=g[k];yi[k]*=g[k];if(k>0&&k<N/2){yr[N-k]*=g[k];yi[N-k]*=g[k]}}fft(yr,yi,true);
   const s0=o*H-(N-H);for(let i=0;i<N;i++){const p=s0+i;if(p>=0&&p<n){oL[p]+=0.5*yr[i]*w[i];oR[p]+=0.5*yi[i]*w[i]}}
-  if(performance.now()-ty>150){const pc=Math.floor(4*o/E);if(pc>last&&pc<4){last=pc;say('Scot tobele vechi, am ajuns la '+pc*25+' la sută.',true)}await new Promise(z=>setTimeout(z,0));ty=performance.now()}}
+  if(performance.now()-ty>150){const pc=Math.floor(4*o/E);if(pc>last&&pc<4){last=pc;if(!tacut)say('Scot tobele vechi, am ajuns la '+pc*25+' la sută.',true)}await new Promise(z=>setTimeout(z,0));ty=performance.now()}}
  const out=AC.createBuffer(2,n,sr);out.copyToChannel(oL,0);out.copyToChannel(oR,1);return out}
 // Gama din notele găsite (profilele Krumhansl), cu cât de sigură este: c (corelația cea mai bună) și cv (cât de diferite sunt notele între ele; la zgomot sunt toate cam la fel).
 function kfc(pc){let best=-2,res={root:0,minor:false};for(let r=0;r<12;r++)for(const mn of[0,1]){const x=[];for(let i=0;i<12;i++)x.push(pc[(i+r)%12]);const c=pear(x,mn?Pm:PM);if(c>best){best=c;res={root:r,minor:!!mn}}}
@@ -2705,6 +2711,8 @@ document.addEventListener('keydown',e=>{if(!(e.altKey&&e.shiftKey))return;if(e.c
 <p>Aici afli pe scurt ce s-a adăugat în aplicație, cele mai noi lucruri primele.</p>
 <h3>22 decembrie 2026</h3>
 <ul>
+<li>Negativ după o piesă de referință: ritmul, măsura și numărul de măsuri al fiecărei părți se completează singure și se pot schimba.</li>
+<li>Scoate vocea de tot: poți muta negativul în altă gamă.</li>
 <li>Explicații cu exemple simple în fiecare secțiune și la efectele noi.</li>
 <li>Modul automat: potrivește, curăță, corectează, mixează și masterizează singur una sau mai multe voci. Rapid sau pas cu pas.</li>
 <li>Studio profesionist: unești voci înregistrate separat și faci masterul, cu ascultare în buclă.</li>
@@ -3189,7 +3197,7 @@ const cereBpm=(q,A)=>q.x.bpm||A.bpm*(q.x.sp||1);
 // ---------- Analiza melodiei ----------
 const GWN={};function gq(d,s,N0,m,sr,tf){const k=m<48?4:m<60?2:1;let N=N0*k,s2=s+(N0>>1)-(N>>1),z=k*k;if(s2<0||s2+N>=d.length){N=N0;s2=s;z=1}const w=GWN[N]||(GWN[N]=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(6.2832*i/N))),co=2*Math.cos(2*Math.PI*440*tf*2**((m-69)/12)/sr);let a=0,p=0;for(let i=0;i<N;i++){const t=d[s2+i]*w[i]+co*a-p;p=a;a=t}return(a*a+p*p-co*a*p)/z}
 const FID=new WeakMap(),tk=()=>new Promise(r=>setTimeout(r,0));
-async function anaFid(b,mt){let M=FID.get(b);if(!M)FID.set(b,M={});const key=mt||0;if(M[key])return M[key];const sr=b.sampleRate,d=mono(b),T=tempoOf(b),H=512,n=Math.floor(d.length/H)-2,fps=sr/H;
+async function anaFid(b,mt,Mx){let M=Mx||FID.get(b);if(!M)FID.set(b,M={});const key=mt||0;if(M[key])return M[key];const sr=b.sampleRate,d=mono(b),T=tempoOf(b),H=512,n=Math.floor(d.length/H)-2,fps=sr/H;
  if(!M.on){// atacurile sunetelor, pe trei benzi: joase (toba mare, bas), toate, înalte (hi-hat)
   const E=[0,1,2].map(()=>new Float32Array(n)),a=Math.exp(-2*Math.PI*130/sr);let y1=0,y2=0,p1=0,p2=0;for(let i=0;i<n;i++){let e0=0,e1=0,e2=0;for(let j=0;j<H;j++){const v=d[i*H+j];y1=a*y1+(1-a)*v;y2=a*y2+(1-a)*y1;const h=v-2*p1+p2;p2=p1;p1=v;e0+=y2*y2;e1+=v*v;e2+=h*h}E[0][i]=e0;E[1][i]=e1;E[2][i]=e2;if(i%4000===3999)await tk()}
   M.E=E;M.on=E.map(e=>{let m=0;for(const v of e)m+=v;m=m/n+1e-12;const o=new Float32Array(n);let s=0;for(let i=1;i<n;i++){o[i]=Math.max(0,Math.log((e[i]+m*.03)/(e[i-1]+m*.03)));s+=o[i]*o[i]}s=Math.sqrt(s/n)+1e-9;for(let i=0;i<n;i++)o[i]/=s;return o});
@@ -3250,25 +3258,28 @@ async function faFid(q,A,band,secs,pas){const{json:J,x}=q,st=J.transpose_semiton
  const Nt=(b,k,m,u,d,v)=>{if(k===doar){cate++;note(c,b,k,m,u-o0,d,v)}},Ht=(u,f,d,v,z)=>{cate++;hit(c,out,nzb,u-o0,f,d,v,z)},Ph=(k,i,u,v)=>{if(k===doar){cate++;phit(c,out,k,i,u-o0,v)}};
  const bas=band.filter(k=>RBAS.includes(k)),sus=band.filter(k=>RSUS.includes(k)&&!RBAS.includes(k)),sol=band.filter(k=>RSOL.includes(k)),prc=band.filter(k=>PRC[k]&&PB[k]),plu=band.filter(k=>I[k][1]&&![...bas,...sus,...sol].includes(k)),dr=band.includes('drum');
  const pcs=z=>{const r=((z%12+st)%12+12)%12;return[r,(r+(z>11?3:4))%12,(r+7)%12]},vo=(p,l)=>p.map(v=>{let m=v;while(m<l)m+=12;return m}).sort((a,z)=>a-z),bs=r=>{let m=24+r;while(m<28)m+=12;return m+(m<33?0:0)};
- const bt=A.bt,at=A.SG,chAt=i=>{let s=Math.floor((i-A.j)/A.sg);return A.ch[Math.max(0,Math.min(A.ch.length-1,s))]};
+ const bt=A.bt,at=A.SG,chAt=i=>{if(A.chB)return A.chB[Math.max(0,Math.min(A.chB.length-1,i))];let s=Math.floor((i-A.j)/A.sg);return A.ch[Math.max(0,Math.min(A.ch.length-1,s))]};
  // toba mare și basul: pe locurile unde lovesc sunetele joase în melodie; bătaia 1 mereu
- const kS=[...A.lo.keys()].filter(q=>q===0||A.lo[q]>.55&&(q%2===0||A.lo[q]>.8)).slice(0,6),bS=kS.filter(q=>q%2===0);if(bS.length<2)bS.push(bt===4?8:0);if(kS.length<2&&bt===4)kS.push(8);
+ const RT={},ritm=bt=>{if(RT[bt])return RT[bt];const lo=A.loB?A.loB[bt]:A.lo,hi=A.hiB?A.hiB[bt]:A.hi,kS=[...lo.keys()].filter(q=>q===0||lo[q]>.55&&(q%2===0||lo[q]>.8)).slice(0,6),bS=kS.filter(q=>q%2===0);if(bS.length<2)bS.push(bt===4?8:bt===6?12:0);if(kS.length<2&&bt===4)kS.push(8);return RT[bt]={kS,bS,hi}};
  const sf=[0,A.sw/2,A.sw,(1+A.sw)/2],ps=(i,s)=>TT(i+Math.floor(s/4)+sf[s%4]),lv={sus:.2/Math.sqrt(Math.max(1,sus.length)),plu:.24/Math.sqrt(Math.max(1,plu.length)),sol:.2/Math.sqrt(Math.max(1,sol.length))};
  for(let bi=0;bi<A.bars.length;bi++){const B=A.bars[bi],T0=TT(B.i);if(T0>=len)break;if(!c||T0-o0>14){await gata();nou(T0);if(pas)pas(doar,'lucrez',Math.min(99,Math.round(100*T0/len)))}if(B.e<.06)continue;// pauză în melodie: pauză și aici
+  const bt=B.bt||A.bt,sg=B.sg||A.sg,{kS,bS,hi:HI}=ritm(bt);// fiecare parte poate avea altă măsură
   const intro=x.intro&&bi<x.intro,last=bi===A.bars.length-1,q0=B.e<.45,dy=.72+.28*Math.min(1.1,B.e),dOn=!intro&&!q0&&!last;
-  if(dr&&doar==='drum'&&dOn){kS.forEach(s=>{const u=ps(B.i,s);if(u<len)Ht(u,50,.25,.8*dy,1)});(bt===4?[1,3]:[1,2]).forEach(p=>{const u=TT(B.i+p);if(u<len)Ht(u,1800,.15,(bt===4?.6:.35)*dy)});for(let s=0;s<bt*4;s+=2){const u=ps(B.i,s);if(u<len)Ht(u,8000,.05,(.16+.12*A.hi[s])*dy)}
+  if(dr&&doar==='drum'&&dOn){kS.forEach(s=>{const u=ps(B.i,s);if(u<len)Ht(u,50,.25,.8*dy,1)});(bt===4?[1,3]:bt===6?[3]:[1,2]).forEach(p=>{const u=TT(B.i+p);if(u<len)Ht(u,1800,.15,(bt===3?.35:.6)*dy)});for(let s=0;s<bt*4;s+=bt===6?4:2){const u=ps(B.i,s);if(u<len)Ht(u,8000,.05,(.16+.12*HI[s])*dy)}
+   // trecerea spre partea următoare: o rupere scurtă de tobe pe ultima bătaie, iar partea nouă începe cu un cinel, exact pe bătaia 1
+   if(B.f){const m=bt*4;[m-4,m-3,m-2,m-1].forEach((s,z)=>{const u=ps(B.i,s);if(u<len)Ht(u,1800,.1,(.22+.09*z)*dy)})}if(B.c&&B.e>.6)Ht(TT(B.i),6500,.9,.3*dy);
    if(J.allow_improvisation&&bi%8===7)for(let s=bt*4-4;s<bt*4;s++){const u=ps(B.i,s);if(u<len)Ht(u,1800,.12,.45*dy)}}
-  if(dOn||(!intro&&!last&&prc.length&&!dr))prc.forEach(k=>{const R=PRC[k];if(R.ev&&bi%R.ev)return;R.p.forEach(([qq,i,v])=>{if(qq>=bt*2)return;const u=ps(B.i,qq*2);if(u<len)Ph(k,i,u,v*dy)})});
+  if(dOn||(!intro&&!last&&prc.length&&!dr))prc.forEach(k=>{const R=PRC[k];if(R.ev&&bi%R.ev)return;R.p.forEach(([qq,i,v])=>{if(qq>=(bt===6?8:bt*2))return;const u=ps(B.i,bt===6?[0,4,8,8,12,16,20,20][qq]:qq*2);if(u<len)Ph(k,i,u,v*dy)})});
   if(doar==='dbk'&&!PB.dbk&&dOn)for(let s=0;s<bt*2;s++){const u=ps(B.i,s*2);if(u<len)Ht(u,[0,4,5].includes(s)?110:3200,.1,.5*dy,[0,4,5].includes(s)?1:0)}
   // basul: nota de bază a acordului
   if(!intro)bas.slice(0,1).forEach(k=>{const L=last?[0]:bS;L.forEach((s,n)=>{const u=ps(B.i,s),e=last?Math.min(full,TT(B.i+bt)):n+1<L.length?ps(B.i,L[n+1]):TT(B.i+bt);if(u>=len)return;Nt(out,k,bs(pcs(chAt(B.i+Math.floor(s/4)))[0]),u,Math.max(.12,(e-u)*.95),.75*dy)})});
   // acordurile: ținute pe toată durata lor, sau ciupite pe bătăi și pe jumătăți
-  for(let i=B.i;i<B.i+bt;i+=A.sg){const z=chAt(i),same=i>B.i&&z===chAt(i-A.sg),u=TT(i);if(u>=len||i>=nb&&!last)continue;let e=i+A.sg;while(!same&&e<B.i+bt&&chAt(e)===z)e+=A.sg;const du=TT(e)-u,p=pcs(z);
+  for(let i=B.i;i<B.i+bt;i+=sg){const z=chAt(i),same=i>B.i&&z===chAt(i-sg),u=TT(i);if(u>=len||i>=nb&&!last)continue;let e=i+sg;while(!same&&e<B.i+bt&&chAt(e)===z)e+=sg;const du=TT(e)-u,p=pcs(z);
    if(!same){sus.forEach((k,n)=>vo(p,n%2?60:52).forEach(m=>Nt(mb,k,m,u,du*1.04,lv.sus*dy)));
     // instrumentele solo nu inventează o melodie: țin, încet, câte o notă din acord
     if(!intro||!plu.length&&!sus.length)sol.forEach((k,n)=>{const v=vo(p,60),m=J.allow_improvisation?null:v.reduce((a,w)=>Math.abs(w-(sol['l'+n]||64+n*3))<Math.abs(a-(sol['l'+n]||64+n*3))?w:a);if(m!==null){sol['l'+n]=m;Nt(mb,k,m,u,du*1.02,lv.sol*.8*dy)}else{const w=[v[0],v[1],v[2],v[1]],N=Math.max(1,Math.round((e-i)*2));for(let h=0;h<N;h++)if((h+n+bi)%3)Nt(mb,k,w[(h+bi)%4]+(h%4===3?12:0),TT(i+h/2),.5*du/N*1.6,lv.sol*dy)}})}
-   if(plu.length&&!last)for(let h=0;h<A.sg*2;h++){const uu=ps(i,h*2);if(uu>=len)continue;const beat=h%2===0,p1=(i-B.i)*2+h===0;plu.forEach((k,n)=>{// primul instrument bate fiecare jumătate de bătaie, al doilea doar bătăile, restul doar schimbarea acordului
-     if(n===1&&!beat||n>1&&(h||same)||q0&&!beat)return;const v=vo(p,n===0?52:n===1?55:60),d2=(n>1?du:TT(i+(h+(n===1||q0?2:1))/2)-uu)*1.15,g=lv.plu*(p1?1.1:beat?.9:.6)*dy;v.forEach((m,w)=>Nt(mb,k,m,uu+(n===0?(beat?w:2-w)*.009:0),d2,g))})}
+   if(plu.length&&!last)for(let h=0;h<sg*2;h++){const uu=ps(i,h*2);if(uu>=len)continue;const beat=h%2===0;if(bt===6&&!beat)continue;const p1=(i-B.i)*2+h===0;plu.forEach((k,n)=>{// primul instrument bate fiecare jumătate de bătaie, al doilea doar bătăile, restul doar schimbarea acordului
+     if(n===1&&(!beat||bt===6&&h%6)||n>1&&(h||same)||q0&&!beat)return;const v=vo(p,n===0?52:n===1?55:60),d2=(n>1?du:TT(i+(h+(n===1||q0?2:1))/2)-uu)*1.15,g=lv.plu*(p1?1.1:beat?.9:.6)*dy;v.forEach((m,w)=>Nt(mb,k,m,uu+(n===0?(beat?w:2-w)*.009:0),d2,g))})}
    if(plu.length&&last&&!same)plu.slice(0,2).forEach(k=>vo(p,52).forEach((m,w)=>Nt(mb,k,m,u+w*.02,Math.max(1,full-u),lv.plu)))}}
   await gata();if(pas)pas(doar,'gata',100)};
  {const coada=[...band],nl=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?2:3;await Promise.all(Array.from({length:nl},async()=>{while(coada.length)await pista(coada.shift())}))}
@@ -3347,36 +3358,107 @@ async function rfCauta(q){const k=nz(q).replace(/\s+/g,' ').trim();if(RFM.has(k)
  if(o.length){RFM.set(k,o);try{st[k]={t:Date.now(),l:o};const ks=Object.keys(st).sort((x,y)=>st[y].t-st[x].t).slice(0,20);localStorage.setItem('saRef',JSON.stringify(Object.fromEntries(ks.map(x=>[x,st[x]]))))}catch(e){}}
  return o}
 // Structura: [nume, măsuri]. Din versuri: rândurile care se repetă sunt refrenul, pauzele lungi sunt instrumental. Fără versuri: un tipar obișnuit de cântec.
-const RFN={intro:'intro',strofa:'strofă',refren:'refren',punte:'punte',instrumental:'instrumental',final:'final'};
+const RFN={intro:'intro',strofa:'strofă',refren:'refren',punte:'punte',instrumental:'instrumental',tranzitie:'tranziție',final:'final'};
 function rfScala(S,tot){const s0=S.reduce((a,x)=>a+x[1],0)||1;let l=S.map(x=>[x[0],Math.max(x[0]==='intro'||x[0]==='final'?1:2,Math.round(x[1]*tot/s0/2)*2)]),d=tot-l.reduce((a,x)=>a+x[1],0);while(d){const i=l.reduce((m,x,j)=>(x[1]>l[m][1]?j:m),0),p=Math.sign(d)*Math.min(Math.abs(d),2);if(l[i][1]+p<1){l.splice(i,1);d=tot-l.reduce((a,x)=>a+x[1],0);if(!l.length)return[['strofa',tot]];continue}l[i][1]+=p;d-=p}return l}
 function rfStruct(lin,dur,bar){const tot=Math.max(4,Math.round(dur/bar)),SAB=[['intro',4],['strofa',16],['refren',8],['strofa',16],['refren',8],['punte',8],['refren',8],['final',4]],sab=()=>tot<28?rfScala([['intro',2],['strofa',8],['refren',8],['final',2]],tot):rfScala(SAB,tot);
  const L=(lin||[]).filter(x=>x[1]>=0);if(L.length<8)return{s:sab(),v:false};
  const cn={};L.forEach(x=>cn[x[1]]=(cn[x[1]]||0)+1);const R=L.map(x=>cn[x[1]]>1);for(let i=1;i+1<R.length;i++)if(R[i-1]===R[i+1])R[i]=R[i-1];
  const fr=R.filter(Boolean).length/R.length;if(fr>.85||fr<.08)return{s:sab(),v:false};
  // marginile părților, în măsuri
- const M=[['intro',0]],m=t=>t/bar;for(let i=0;i<L.length;i++){const nm=R[i]?'refren':'strofa',gp=i?L[i][0]-L[i-1][0]:0;if(gp>5.5*bar)M.push(['instrumental',m(L[i-1][0])+2]);if(!i||gp>5.5*bar||R[i]!==R[i-1]||(R[i]&&L[i][1]===L[R.indexOf(true)][1]&&m(L[i][0])-M[M.length-1][1]>=7))M.push([nm,m(L[i][0])])}
+ const M=[['intro',0]],m=t=>t/bar;for(let i=0;i<L.length;i++){const nm=R[i]?'refren':'strofa',gp=i?L[i][0]-L[i-1][0]:0;if(gp>3.8*bar)M.push([gp>6.5*bar?'instrumental':'tranzitie',m(L[i-1][0])+2]);if(!i||gp>3.8*bar||R[i]!==R[i-1]||(R[i]&&L[i][1]===L[R.indexOf(true)][1]&&m(L[i][0])-M[M.length-1][1]>=7))M.push([nm,m(L[i][0])])}
  const en=m(L[L.length-1][0])+2;if(tot-en>=2)M.push(['final',en]);
  // pe grupe de 2 măsuri; părțile mai scurte de 4 măsuri se lipesc de cea dinainte
- let S=[];const Q=M.map(x=>[x[0],Math.max(0,Math.min(tot,Math.round(x[1]/2)*2))]);Q.forEach((x,i)=>{const n=(i+1<Q.length?Q[i+1][1]:tot)-x[1];if(n<=0)return;const p=S[S.length-1];if(p&&n<4&&x[0]!=='final')p[1]+=n;else if(p&&p[0]===x[0]&&p[0]!=='refren')p[1]+=n;else S.push([x[0],n])});
+ let S=[];const Q=M.map(x=>[x[0],Math.max(0,Math.min(tot,Math.round(x[1]/2)*2))]);Q.forEach((x,i)=>{const n=(i+1<Q.length?Q[i+1][1]:tot)-x[1];if(n<=0)return;const p=S[S.length-1];if(p&&n<4&&x[0]!=='final'&&!(x[0]==='tranzitie'&&n>=2))p[1]+=n;else if(p&&p[0]===x[0]&&p[0]!=='refren')p[1]+=n;else S.push([x[0],n])});
  let rf=0;S=S.map((x,i)=>{if(x[0]==='refren')rf++;return x[0]==='strofa'&&rf>=2&&x[1]<=10&&S.slice(i+1).some(y=>y[0]==='refren')?['punte',x[1]]:x});S=rfScala2(S,tot);const z=S[S.length-1];if(z&&z[0]!=='final'&&z[1]>=8){z[1]-=4;S.push(['final',4])}return{s:S,v:true}}
 const rfScala2=(S,tot)=>{const d=tot-S.reduce((a,x)=>a+x[1],0);if(d&&S.length)S[S.length-1][1]=Math.max(1,S[S.length-1][1]+d);return S};
 const rfTxt=S=>S.map(x=>RFN[x[0]]+' '+x[1]).join(', ');
-function rfCiteste(t){const o=[];for(const m of nz(t).matchAll(/(intro|strofa|vers|refren|punte|instrumental|solo|final|outro)[a-z]*\s*(?:de\s+)?(\d+)/g))if(+m[2]>0)o.push([{vers:'strofa',solo:'instrumental',outro:'final'}[m[1]]||m[1],Math.min(64,+m[2])]);return o}
+function rfCiteste(t){const o=[];for(const m of nz(t).matchAll(/(intro|strofa|vers|refren|punte|instrumental|solo|tranzitie|pasaj|final|outro)[a-z]*\s*(?:de\s+)?(\d+)/g))if(+m[2]>0)o.push([{vers:'strofa',solo:'instrumental',pasaj:'tranzitie',outro:'final'}[m[1]]||m[1],Math.min(64,+m[2])]);return o}
 const rfMin=s=>Math.floor(Math.round(s)/60)+':'+String(Math.round(s)%60).padStart(2,'0'),rfSec=t=>{const m=t.trim().match(/^(\d+)\s*[:.,]\s*(\d{1,2})$/);return m?+m[1]*60+ +m[2]:/^\d+$/.test(t.trim())?(+t<=15?+t*60:+t):0};
 // Acordurile: din demo, dacă același șir de 4 măsuri chiar se repetă în el; altfel, mersul obișnuit al genului, în gama aleasă.
 function rfProg(D,key){if(!D||!D.ch||D.ch.length<12||D.bt!==4||D.key.minor!==key.minor)return null;const pb=D.bt/D.sg,n=Math.floor(D.ch.length/pb);if(n<8)return null;let ok=0,o=[];for(let p=0;p<4;p++){const c={};let k=0;for(let i=p;i<n;i+=4){const z=D.ch[i*pb];c[z]=(c[z]||0)+1;k++}const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];ok+=b[1]/k;o.push(+b[0])}if(ok/4<.6)return null;const d=((key.root-D.key.root)%12+12)%12;return o.map(z=>(z%12+d)%12+(z>11?12:0))}
-const RF4=['club','edm','tec','hou','tra','dis','hrd','psy','gar','ita','eur'],RFSW=['swi','jaz','blu'];
-function rfA({bpm,key,dur,bt,S,g,pr}){const per=60/bpm,nB=S.reduce((a,x)=>a+x[1],0),nb=nB*bt,sg=bt===4?2:bt,pb=bt/sg,bar=bt*per,mn=key.minor,G0=G[g],mM=mn?[[0,8,3,10],[8,10,0,7],[5,5,8,10]]:[[0,9,5,7],[0,7,9,5],[9,5,2,7]];
+// ---------- Harta de măsuri: ritmul exact, măsura (4/4, 3/4, 6/8) și părțile piesei de referință ----------
+// anaFid găsește bătăile și măsura de 3 sau 4 timpi. Aici corectez trei greșeli obișnuite: ritmul luat de două ori mai repede (o baladă de 72 luată drept 144),
+// 6/8 luat drept 3/4 (bătaia prinsă din două în două optimi) și 6/8 luat drept 4/4 (bătaia bună, dar împărțită în trei, nu în două).
+// La 6/8, „bătăi pe minut” înseamnă două bătăi pe măsură, adică pătrimea cu punct; în generator lucrez cu cele șase optimi.
+async function anaRef(b,mt){const A=await anaFid(b,mt===6?0:mt||0),M=FID.get(b);M.R=M.R||{};if(M.R[mt||0])return M.R[mt||0];const fps=b.sampleRate/512,t=A.t,nb=t.length,bt=A.bt,em=M.en.slice().sort((x,y)=>x-y)[nb>>1]||0;
+ // cât de tare lovesc sunetele la fracțiunea f a bătăii i: atacul pe toate benzile și cel de jos
+ const at=(i,f)=>{const a=t[i],z=t[i+1]||a+(a-t[i-1]),c=Math.round((a+f*(z-a))*fps);let v=0;for(let k=-1;k<=2;k++)v=Math.max(v,Math.min(6,M.on[1][c+k]||0)+.5*Math.min(6,M.on[0][c+k]||0)+.5*Math.min(6,M.on[2][c+k]||0));return v},
+  med=(p,m,f)=>{let s=0,c=0;for(let i=p;i+1<nb;i+=m)if(i>=0&&M.en[i]>.2*em){s+=at(i,f);c++}return s/(c||1)};
+ const D={bt},tot=[0,1/6,.25,1/3,.5,2/3,.75].map(f=>med(0,1,f)),j=A.j;D.sub=tot;
+ // X: bătaia e bună, dar se împarte în trei; Y: bătaia prinsă ține două optimi din șase; Z: bătaia prinsă este chiar optimea
+ const X=Math.min(tot[3],tot[5])/(Math.max(tot[4],tot[2],tot[6])+.15),y=[0,1,2].map(p=>med(j+p,3,0)),y5=[0,1,2].map(p=>med(j+p,3,.5)),Y=bt===3?y5[1]/(.5*(y[1]+y[2])+.15):0;
+ let Z=0,zp=0;if(bt===3){const a=med(j,6,0),c=med(j+3,6,0),l=(p)=>{let s=0,k=0;for(let i=p;i+1<nb;i+=6)if(M.en[i]>.2*em){const f=Math.round(t[i]*fps);let v=0;for(let q=-2;q<=2;q++)v=Math.max(v,M.on[0][f+q]||0);s+=v;k++}return s/(k||1)},la=l(j),lc=l(j+3);Z=Math.max(la,lc)/(Math.min(la,lc)+.3);zp=la>=lc?0:3;D.z=[a,c,la,lc]}
+ const od=bt===4?.5*(med(j+1,4,0)+med(j+3,4,0)):0,ev=bt===4?.5*(med(j,4,0)+med(j+2,4,0)):1;D.X=X;D.Y=Y;D.Z=Z;D.odd=od/ev;
+ let R=A,tip='';const uB=60/A.bpm;// durata unei bătăi
+ const vX=X>1.25&&A.bpm<125,vY=bt===3&&Y>1.3&&A.bpm>60,vZ=bt===3&&A.bpm>=150&&Z>1.8;
+ if(mt===6||(!mt&&(vX||vY||vZ)))tip=vX?'X':vY?'Y':vZ?'Z':bt===3?(A.bpm>=150?'Z':'Y'):'X';else if((!mt||mt===4)&&bt===4&&A.bpm>=112&&od<.5*ev)tip='J';
+ const sum=(...l)=>{const o=new Float32Array(12);l.forEach(([c,g])=>c&&c.forEach((v,k)=>o[k]+=g*v));return o};
+ if(tip){const N={E:M.E,on:M.on,drift:M.drift,t:[],cc:[],cb:[],en:[]},pn=(tt,...l)=>{N.t.push(tt);N.cc.push(sum(...l.map(([i,g])=>[M.cc[i],g])));N.cb.push(sum(...l.map(([i,g])=>[M.cb[i],g])));N.en.push(l.reduce((s,[i,g])=>s+(M.en[i]||0)*g,0))};
+  if(tip==='J')for(let i=j%2;i<nb;i+=2)pn(t[i],[i,1],[i+1,1]);
+  else if(tip==='X')for(let i=0;i<nb;i++)pn(t[i],[i,1]);
+  else if(tip==='Z')for(let i=j%3;i<nb;i+=3)pn(t[i],[i,1],[i+1,1],[i+2,1]);
+  else for(let i=j%3;i<nb;i+=3){pn(t[i],[i,1],[i+1,.5]);if(i+1<nb)pn(i+2<nb?(t[i+1]+t[i+2])/2:t[i+1]+uB/2,[i+1,.5],[i+2,1])}
+  R=await anaFid(b,tip==='J'?mt||0:2,N);R.M=N}
+ else R.M=M;
+ R=tip&&tip!=='J'?optimi(R,R.M,fps):R;R.met=R.bt===6?'6/8':R.bt===3?'3/4':'4/4';R.bpmU=R.bt===6?R.bpm/3:R.bpm;R.dg={...D,tip};return M.R[mt||0]=R}
+// din bătăi de pătrime cu punct (două pe măsură) în optimi (șase pe măsură)
+function optimi(A,M,fps){const n=A.t.length,t=[];for(let i=0;i<n;i++){const a=A.t[i],z=i+1<n?A.t[i+1]:a+(a-A.t[i-1]);for(let k=0;k<3;k++)t.push(a+k*(z-a)/3)}const lo=new Array(24).fill(0),hi=lo.slice(),at=(o,s)=>{const c=Math.round(s*fps);let v=0;for(let k=-1;k<=2;k++)v=Math.max(v,o[c+k]||0);return v};
+ for(let i=A.j*3;i+1<t.length;i++){const p=(i-A.j*3)%6,d=t[i+1]-t[i];for(let q=0;q<4;q+=2){lo[p*4+q]+=at(M.on[0],t[i]+q*d/4);hi[p*4+q]+=at(M.on[2],t[i]+q*d/4)}}const nn=a=>{const m=Math.max(...a)+1e-9;return a.map(v=>v/m)};
+ return{...A,t,bt:6,j:A.j*3,sg:6,SG:A.SG.map(x=>x*3),lo:nn(lo),hi:nn(hi),sw:.5,bars:A.bars.map(x=>({i:x.i*3,e:x.e})),bpm:A.bpm*3}}
+// Unde se schimbă părțile și cum se numesc. Fiecare măsură are: notele de pe bătăile ei, tăria pe trei benzi și cât de des lovesc sunetele.
+// Granițele: locurile unde se schimbă amândouă, pe grupe obișnuite de 4 și 8 măsuri. Numele: bucățile care se repetă și sunt cele mai puternice sunt refrenul.
+function hartaDin(b,A,lin){const M=A.M,fps=b.sampleRate/512,B=A.bars,six=A.bt===6,bb=six?2:A.bt,bi=k=>six?B[k].i/3:B[k].i,tb=k=>k<B.length?A.t[B[k].i]:A.t[B[B.length-1].i]+(k-B.length+1)*A.bt*60/A.bpm;
+ let n=B.length;while(n>4&&(B[n-1].e<.12||tb(n)>b.duration+.35*A.bt*60/A.bpm))n--;
+ const C=[],F=[];for(let k=0;k<n;k++){const v=new Float32Array(12*bb);let s=0;for(let q=0;q<bb;q++){const c=M.cc[bi(k)+q];if(c)for(let z=0;z<12;z++)v[q*12+z]=Math.sqrt(c[z])}let m=0;for(const x of v)m+=x;m/=v.length;for(let i=0;i<v.length;i++){v[i]-=m;s+=v[i]*v[i]}s=Math.sqrt(s)+1e-9;for(let i=0;i<v.length;i++)v[i]/=s;C.push(v);
+  const a=Math.max(0,Math.round(tb(k)*fps)),z=Math.min(M.E[0].length,Math.round(tb(k+1)*fps)),f=[];for(let e=0;e<3;e++){let x=0,o=0;for(let i=a;i<z;i++){x+=M.E[e][i];o+=Math.min(5,M.on[e][i])}f.push(Math.log10(x/(z-a||1)+1e-9));f.push(o/(z-a||1))}F.push(f)}
+ const nf=6,W=[1,.7,1,.7,1,.7];for(let q=0;q<nf;q++){const l=F.map(f=>f[q]).sort((x,y)=>x-y),md=l[n>>1],sp=Math.max(q%2?.03:.12,(l[Math.floor(n*.85)]-l[Math.floor(n*.15)])/2);F.forEach(f=>f[q]=W[q]*Math.max(-3,Math.min(3,(f[q]-md)/sp)))}
+ const dot=(x,y)=>{let s=0;for(let i=0;i<x.length;i++)s+=x[i]*y[i];return s},mean=(a,z)=>{const m=new Float32Array(nf);for(let k=a;k<z;k++)for(let q=0;q<nf;q++)m[q]+=F[k][q]/(z-a);return m},dst=(x,y)=>Math.sqrt(x.reduce((s,v,i)=>s+(v-y[i])**2,0)/nf);
+ // noutatea sunetului (tărie, tobe) și noutatea acordurilor, la începutul fiecărei măsuri
+ const nT=new Float32Array(n+1),nC=new Float32Array(n+1);for(let k=1;k<n;k++){for(const w of[2,4]){const a=Math.max(0,k-w),z=Math.min(n,k+w);nT[k]=Math.max(nT[k],dst(mean(a,k),mean(k,z))*(w===2?.8:1))}
+  // același șir de 4 măsuri merge mai departe (k seamănă cu k−4) sau începe altul
+  let s=0,c=0;for(let q=0;q<4;q++)if(k+q<n&&k+q-4>=0){s+=dot(C[k+q],C[k+q-4]);c++}nC[k]=c?1-s/c:0}
+ const top=a=>{const l=[...a].sort((x,y)=>y-x);return l[Math.max(1,Math.floor(n*.08))]||1},mT=Math.max(.5,top(nT)),mC=Math.max(.15,top(nC));const nov=k=>{const loc=(a,k)=>a[k]>=Math.max(a[k-1]||0,a[k+1]||0)?1:.45;return Math.min(1.3,nT[k]/mT)*loc(nT,k)+.6*Math.min(1.2,nC[k]/mC)*loc(nC,k)};
+ const len=l=>l>32?1.4+(l-32)*.1:l%8===0?.42+(l>16?.12:0):l%4===0?.58+(l>16?.2:0):l===2?.86:l%2===0?.86:l===1?1.4:1.05;
+ let S;const NV=Array.from({length:n+1},(_,k)=>k>0&&k<n?nov(k):0);
+ const L=(lin||[]).filter(x=>x[1]>=0&&x[0]<b.duration);
+ if(L.length>=8){// momentele versurilor, trecute din secunde în măsuri după bătăile reale
+  const pos=s=>{let k=0;while(k<n&&tb(k+1)<=s)k++;return Math.max(0,k+(s-tb(k))/(tb(k+1)-tb(k)))},r=rfStruct(L.map(([s,id])=>[pos(s),id]),n,1);
+  if(r.v){let p=0;const c=r.s.map(([nm,m])=>{const a=p;p+=m;return{nm,a}});// granița se lipește de cea mai clară schimbare, la cel mult 2 măsuri
+   for(let i=1;i<c.length;i++){let bk=c[i].a,bv=-9;for(let k=Math.max(c[i-1].a+1,c[i].a-2);k<=Math.min(n-1,c[i].a+2);k++){const v=NV[k]-.12*Math.abs(k-c[i].a)-((k-c[i-1].a)%2?.35:0);if(v>bv){bv=v;bk=k}}c[i].a=bk}
+   S=c.filter((x,i)=>i+1>=c.length||c[i+1].a>x.a).map((x,i,l)=>({nm:x.nm,a:x.a,n:(i+1<l.length?l[i+1].a:n)-x.a})).filter(x=>x.n>0)}}
+ if(S)return{S,n,sursa:'versuri'};
+ const V=[0],P=[-1];for(let k=1;k<=n;k++){let bv=-1e9,bp=0;for(let a=Math.max(0,k-48);a<k;a++){const v=V[a]+(a?NV[a]:0)-len(k-a);if(v>bv){bv=v;bp=a}}V[k]=bv;P[k]=bp}
+ const cut=[n];for(let k=n;k>0;k=P[k])cut.push(P[k]);cut.reverse();S=cut.slice(0,-1).map((a,i)=>({a,n:cut[i+1]-a,f:mean(a,cut[i+1])}));
+ // aceeași parte: aceleași acorduri la rând și sunet asemănător
+ const sim=(x,y)=>{const m=Math.min(x.n,y.n,16);let s=0;for(let q=0;q<m;q++)s+=dot(C[x.a+q],C[y.a+q]);return s/m-.28*Math.max(0,dst(x.f,y.f)-.35)};
+ const all=[];for(let x=0;x<n;x+=2)for(let y=x+4;y<n;y+=3)all.push(dot(C[x],C[y]));all.sort((x,y)=>x-y);const md=all[all.length>>1]||0,hg=all[Math.floor(all.length*.96)]||1,pr=md+.5*(hg-md);
+ const G=[];S.forEach(x=>{let bg=null,bv=pr;G.forEach(g=>{const v=g.reduce((s,y)=>s+sim(x,y),0)/g.length;if(v>bv){bv=v;bg=g}});if(bg)bg.push(x);else G.push(bg=[x]);x.g=bg});
+ const tar=x=>(x.f[0]+x.f[2]+x.f[4])/3+.35*(x.f[1]+x.f[3]+x.f[5]),lg=g=>g.reduce((s,x)=>s+x.n,0),N=S.length,mij=S.slice(1,N-1);
+ // refrenul: cea mai puternică bucată de cel puțin 4 măsuri care revine; strofa: cea mai lungă dintre celelalte
+ const rep=G.filter(g=>g.filter(x=>x.n>=4).length>1).sort((x,y)=>y.reduce((s,z)=>s+tar(z)*z.n,0)/lg(y)-x.reduce((s,z)=>s+tar(z)*z.n,0)/lg(x)),rf=rep.length>1||(rep[0]&&G.length>1&&tar(rep[0][0])>0)?rep[0]:null,st=G.filter(g=>g!==rf&&g.some(x=>x.n>=6)).sort((x,y)=>lg(y)-lg(x))[0];
+ S.forEach((x,i)=>{const pr=S.slice(0,i).filter(y=>y.g===rf).length,ur=S.slice(i+1).some(y=>y.g===rf);x.nm=i===0&&N>1&&x.n<=8?'intro':i===N-1&&N>1&&x.n<=8&&x.g!==rf?'final':x.g===rf?'refren':x.n<=4?'tranzitie':x.g===st||!rf?'strofa':x.g===S[0].g?'instrumental':pr>=2&&ur?'punte':x.g.length>1?'strofa':pr?'punte':'strofa'});
+ for(let i=S.length-1;i>0;i--)if(S[i].nm==='tranzitie'&&S[i-1].nm==='tranzitie'){S[i-1].n+=S[i].n;if(S[i-1].n>5)S[i-1].nm='instrumental';S.splice(i,1)}
+ const z=S[S.length-1];if(z.nm!=='final'&&z.n>=8&&N>1&&NV.slice(z.a+z.n-4,z.a+z.n-3)[0]>.5){z.n-=4;S.push({nm:'final',a:z.a+z.n,n:4})}
+ return{S,n,sursa:'sunet',NV}}
+// Face negativul din harta de măsuri. rows: [{nm, n, met, b}] = numele părții, câte măsuri, felul măsurii, bătăi pe minut. Fiecare parte începe exact pe bătaia 1 a unei măsuri.
+// O = {A, S}: piesa originală și părțile ei; dacă există, acordurile și tăria fiecărei părți se iau din ea, chiar dacă i-ai schimbat numărul de măsuri.
+const METR={'4/4':[4,2,1],'3/4':[3,3,1],'6/8':[6,6,3]},metB=m=>m==='6/8'?2:m==='3/4'?3:4,rfDur=R=>R.reduce((a,r)=>a+r.n*metB(r.met)*60/r.b,0);
+function rfCon(rows,{key,g,pr,dur,O}){const nB=rows.reduce((a,r)=>a+r.n,0),mn=key.minor,G0=G[g],mM=mn?[[0,8,3,10],[8,10,0,7],[5,5,8,10]]:[[0,9,5,7],[0,7,9,5],[9,5,2,7]];
  const cal=r=>{const s=mn?{0:1,1:0,2:1,3:0,5:1,7:1,8:0,10:0}:{0:0,2:1,4:1,5:0,7:0,9:1,10:0};return(r+key.root)%12+(s[r%12]?12:0)},dg=G0&&(G0[2][2]===3)===mn?G0[3]:mM[0],pA=pr||dg.map(cal),pB=pr?pr:(dg.join()===mM[1].join()?mM[0]:mM[1]).map(cal),pC=pr?[pr[2],pr[3],pr[2],pr[3]]:mM[2].map(cal);
- const E={intro:.5,strofa:.72,refren:1.08,punte:.42,instrumental:.92,final:.5},bars=[],ch=[];let b=0;for(const[nm,n]of S)for(let i=0;i<n;i++,b++){bars.push({i:b*bt,e:E[nm]+(nm==='strofa'&&i>=8?.08:0)});const P=nm==='refren'?pB:nm==='punte'?pC:pA,z=b===nB-1?cal(0):P[i%4];for(let q=0;q<pb;q++)ch.push(z)}
- const lo=new Array(bt*4).fill(0),hi=lo.map((_,i)=>i%4===0?.8:i%2===0?.55:.2);(RF4.includes(g)?[0,4,8,12]:bt===3?[0]:[0,8,10]).forEach(q=>{if(q<lo.length)lo[q]=1});
- return{KE:null,t:Array.from({length:nb},(_,i)=>i*per),bt,j:0,key,sure:true,SG:Array.from({length:nb/sg},(_,i)=>i*sg),sg,ch,lo,hi,sw:RFSW.includes(g)?.667:.5,perc:true,pk:2,bars,bpm,drift:false,dur:Math.abs(dur-nB*bar)<bar?Math.max(dur,nB*bar):nB*bar}}
+ const E={intro:.5,strofa:.72,refren:1.08,punte:.42,instrumental:.92,tranzitie:.66,final:.5},bars=[],t=[],chB=[],cn={};let T=0,b=0;
+ rows.forEach((r,ri)=>{const[bt,sg,sub]=METR[r.met],per=60/r.b/sub;cn[r.nm]=(cn[r.nm]||0)+1;let o=null;if(O){const l=O.S.filter(x=>x.nm===r.nm);o=l[cn[r.nm]-1]||l[l.length-1]||O.S[Math.min(ri,O.S.length-1)]}
+  for(let i=0;i<r.n;i++){const ul=ri===rows.length-1&&i===r.n-1;let k=0,B0=null;if(o){const c=Math.min(4,o.n);k=ul?o.n-1:i<o.n?i:o.n-c+(i-o.n)%c;B0=O.A.bars[o.a+k]}
+   bars.push({i:b,bt,sg,s:r.nm,c:i===0&&ri>0,f:i===r.n-1&&!ul,e:B0?B0.e:E[r.nm]+(r.nm==='strofa'&&i>=8?.08:0)});const P=r.nm==='refren'?pB:r.nm==='punte'?pC:pA;
+   for(let q=0;q<bt;q++){t.push(T+q*per);chB.push(B0?O.A.ch[Math.max(0,Math.min(O.A.ch.length-1,Math.floor((B0.i+Math.floor(q*O.A.bt/bt)-O.A.j)/O.A.sg)))]:ul?cal(0):P[i%4])}T+=bt*per;b+=bt}});
+ const loB={},hiB={};for(const bt of[3,4,6]){const lo=new Array(bt*4).fill(0),hi=lo.map((_,i)=>i%4===0?.8:i%2===0?.55:.2);(bt===6?[0]:bt===3?[0]:RF4.includes(g)?[0,4,8,12]:[0,8,10]).forEach(q=>lo[q]=1);loB[bt]=O&&O.A.bt===bt?O.A.lo:lo;hiB[bt]=O&&O.A.bt===bt?O.A.hi:hi}
+ const[bt,sg,sub]=METR[rows[0].met],bar=metB(rows[0].met)*60/rows[0].b;return{KE:null,t,bt,j:0,key,sure:true,SG:[],sg,ch:[0],chB,lo:loB[bt],hi:hiB[bt],loB,hiB,sw:O?O.A.sw:RFSW.includes(g)?.667:.5,perc:true,pk:2,bars,bpm:rows[0].b*sub,drift:false,dur:dur&&Math.abs(dur-T)<bar?Math.max(dur,T):T}}
+const RF4=['club','edm','tec','hou','tra','dis','hrd','psy','gar','ita','eur'],RFSW=['swi','jaz','blu'];
 // ---------- Caseta din pagină ----------
 {$('mpan').insertAdjacentHTML('afterend',`<h3 id="rfh" tabindex="-1">Negativ după o piesă de referință</h3><p>Scrii numele unei piese, iar aplicația îi caută durata, genul, ritmul și ordinea strofelor și refrenelor, apoi face de la zero un negativ lung cât piesa. Poți adăuga un demo scurt cu vocea ta: din el iau nota de bază, nu durata. Caut în cataloagele publice iTunes, LRCLIB și Deezer, unde trimit doar numele piesei. Înregistrările tale rămân pe dispozitiv.</p>
 <label for="rfT">Titlul piesei de referință, de exemplu: Perfect de Ed Sheeran</label><input id="rfT" type="text" autocomplete="off">
 <label for="rfC">Cerințe, dacă ai, de exemplu: acustic, cu chitară și vioară, în La minor</label><textarea id="rfC" rows="3"></textarea>
 <label for="rfV">Demo cu vocea ta, opțional. Poate fi scurt.</label><input type="file" id="rfV">
-<label for="rfO">Piesa originală ca fișier, opțional. Cu ea, acordurile și structura se iau exact.</label><input type="file" id="rfO">
+<label for="rfO">Piesa originală ca fișier, opțional. Cu ea, ritmul, măsura, acordurile și structura se iau din sunetul ei.</label><input type="file" id="rfO">
 <button id="rfB">Caută piesa și completează</button>
 <div id="rfZ" hidden><h4 id="rfr" tabindex="-1">Rezumatul, înainte de generare</h4><p id="rfI"></p>
 <div id="rfSx" hidden><label for="rfS">Piesa găsită. Dacă nu e cea bună, alege alta</label><select id="rfS"></select></div>
@@ -3385,45 +3467,77 @@ function rfA({bpm,key,dur,bt,S,g,pr}){const per=60/bpm,nB=S.reduce((a,x)=>a+x[1]
 <label for="rfK">Nota de bază</label><select id="rfK">${NM.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
 <label for="rfM">Gama</label><select id="rfM"><option value="0">Majoră</option><option value="1">Minoră</option></select>
 <label for="rfD">Durata, în minute și secunde, de exemplu 3:20</label><input id="rfD" type="text" autocomplete="off">
-<label for="rfU">Structura, în măsuri</label><textarea id="rfU" rows="3"></textarea>
+<label for="rfMt">Măsura</label><select id="rfMt"><option value="4/4">4/4, cea mai obișnuită</option><option value="3/4">3/4, ca la vals</option><option value="6/8">6/8, legănată, două bătăi a câte trei</option></select>
+<label for="rfU">Structura, în măsuri</label><textarea id="rfU" rows="3" aria-describedby="rfUh"></textarea><p class="hint" id="rfUh">Este completată singură. Nu trebuie să schimbi nimic. Dacă vrei, poți scrie altceva, de exemplu: intro 4, strofă 16, tranziție 2, refren 8, final 4.</p>
+<p id="rfHt"></p><details id="rfHd"><summary>Harta de măsuri: vezi și, dacă vrei, schimbă fiecare parte</summary><p>Toate valorile sunt puse automat și negativul se poate face așa cum sunt. Schimbă doar ce vrei tu. Exemplu: refrenul are 8 măsuri și îl vrei de două ori mai lung; scrie 16.</p><div id="rfHl"></div><button id="rfHr">Pune la loc valorile automate</button></details>
 <label for="rfN">Instrumentele, despărțite prin virgulă</label><textarea id="rfN" rows="3"></textarea>
 <button id="rfX">Generează negativul</button></div>`);
 $('rfZ').insertAdjacentElement('afterend',$('gpn'));
-let F={},ref=null,L=[],demo=null,orig=null,dA=null,oA=null,lucru=false,cer=null;const IDS={rfG:'g',rfP:'bpm',rfK:'root',rfM:'minor',rfD:'dur',rfU:'str',rfN:'ins'};
+let F={},ref=null,L=[],demo=null,orig=null,dA=null,oA=null,lucru=false,cer=null;const IDS={rfG:'g',rfP:'bpm',rfK:'root',rfM:'minor',rfD:'dur',rfU:'str',rfN:'ins',rfMt:'mt'};
 // Ce schimbă omul cu mâna rămâne al lui, orice aș găsi după aceea.
-Object.entries(IDS).forEach(([id,k])=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{F[k]='ales de tine';if((k==='bpm'||k==='dur')&&!F.str)refStr()})));
-const val=()=>({bpm:Math.max(40,Math.min(220,parseFloat(String($('rfP').value).replace(',','.'))||100)),dur:Math.max(20,Math.min(720,rfSec($('rfD').value)||180)),key:{root:+$('rfK').value,minor:$('rfM').value==='1'}}),btx=()=>oA?oA.bt:cer&&cer.x.mt===3?3:4;
-let vers=false;function refStr(){const v=val(),bar=btx()*60/v.bpm,r=ref?v.dur/ref.dur:0;// altă durată decât a piesei: păstrez ordinea părților și le scurtez sau le lungesc pe toate; la una mult mai scurtă, tiparul obișnuit
- let o=rfStruct(ref&&r>.6?ref.lin:null,ref&&r>.6?ref.dur:v.dur,bar);if(o.v&&Math.abs(r-1)>.02)o={s:rfScala(o.s,Math.max(4,Math.round(v.dur/bar))),v:true};vers=o.v;$('rfU').value=oA?'după fișierul original':rfTxt(o.s)}
+const METN={'4/4':4,'3/4':3,'6/8':6},DS='ales de tine';
+// rows: harta de măsuri folosită la generare; HR: harta găsită în piesa originală. Valorile puse automat nu trebuie confirmate.
+let rows=[],HR=null,HRk='',vers=false,gB=0;
+Object.entries(IDS).forEach(([id,k])=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{if(id==='rfMt'&&ev==='input')return;F[k]=DS;
+ if(k==='bpm'){const b=val().bpm;if(gB)rows.forEach(r=>{if(!r.fb)r.b=Math.round(r.b*b/gB*100)/100});gB=b;if(!F.str&&!oA)refStr();else{if(!F.dur)$('rfD').value=rfMin(rfDur(rows));scrie(true)}}
+ if(k==='dur'&&!F.str)refStr();if(k==='str')dinText();if(k==='mt')schMas()})));
+const val=()=>({bpm:Math.max(40,Math.min(220,parseFloat(String($('rfP').value).replace(',','.'))||100)),dur:Math.max(20,Math.min(720,rfSec($('rfD').value)||180)),key:{root:+$('rfK').value,minor:$('rfM').value==='1'}});
+const lista=()=>rows.map(r=>[r.nm,r.n]),opM=m=>Object.keys(METN).map(k=>`<option${k===m?' selected':''}>${k}</option>`).join('');
+// Scrie harta: propoziția de rezumat și câmpurile. Când schimbi un câmp, nu îl refac sub degetul tău, actualizez doar restul.
+function scrie(campuri){const m=rows.reduce((a,r)=>a+r.n,0),ms=[...new Set(rows.map(r=>r.met))];$('rfHt').textContent=rows.length?'Harta de măsuri: '+rows.length+(rows.length===1?' parte, ':' părți, ')+m+(m%100>0&&m%100<20?' măsuri, ':' de măsuri, ')+ms.join(' și ')+', durata '+rfMin(rfDur(rows))+'. '+(F.str?'Este schimbată de tine.':oA?(HR.sursa==='versuri'?'Granițele sunt din sunetul piesei și din momentele versurilor.':'Granițele sunt din sunetul piesei. Numele părților sunt cele mai probabile, iar tu le poți schimba.'):vers?'Este calculată din durată, ritm și momentele versurilor.':'Este un tipar obișnuit de cântec, potrivit la durată.'):'';
+ let T=0;const leg=(r,i)=>{const t=T;T+=rfDur([r]);return'Partea '+(i+1)+', '+RFN[r.nm]+', de la '+rfMin(t)+' la '+rfMin(T)};
+ if(campuri||$('rfHl').children.length!==rows.length)$('rfHl').innerHTML=rows.map((r,i)=>`<fieldset data-i="${i}"><legend>${leg(r,i)}</legend><label for="rfn${i}">Numărul de măsuri</label><input id="rfn${i}" data-c="n" type="number" min="1" max="64" step="1" value="${r.n}"><label for="rfm${i}">Felul măsurii</label><select id="rfm${i}" data-c="met">${opM(r.met)}</select><label for="rfb${i}">Bătăi pe minut</label><input id="rfb${i}" data-c="b" type="number" min="40" max="220" step="0.1" value="${Math.round(r.b*10)/10}"><label for="rfz${i}">Ce parte este</label><select id="rfz${i}" data-c="nm">${Object.entries(RFN).map(([k,v])=>`<option value="${k}"${k===r.nm?' selected':''}>${v}</option>`).join('')}</select></fieldset>`).join('');
+ else[...$('rfHl').children].forEach((f,i)=>f.firstElementChild.textContent=leg(rows[i],i))}
+$('rfHl').addEventListener('change',e=>{const f=e.target.closest('fieldset'),r=f&&rows[+f.dataset.i],c=e.target.dataset.c;if(!r||!c)return;const v=e.target.value;
+ if(c==='n'||c==='b'){const x=parseFloat(String(v).replace(',','.'));if(!(x>0)){e.target.value=c==='n'?r.n:Math.round(r.b*10)/10;return say('Am păstrat valoarea dinainte.')}r[c]=c==='n'?Math.max(1,Math.min(64,Math.round(x))):Math.max(40,Math.min(220,x));if(c==='b')r.fb=true;e.target.value=r[c]}else r[c]=v;
+ F.str=DS;$('rfU').value=rfTxt(lista());$('rfD').value=rfMin(rfDur(rows));scrie(false);say('Am schimbat partea '+(+f.dataset.i+1)+'. Durata este acum '+$('rfD').value+'.')});
+$('rfHr').onclick=()=>{if(!cer)return;delete F.str;delete F.dur;delete F.bpm;const m=F.mt;delete F.mt;if(m&&oA)return schMas(true);completa();say('Am pus la loc valorile automate: '+$('rfHt').textContent,true)};
+// ce ai scris în casetă; dacă nu se înțelege, rămâne harta automată și negativul se face oricum
+function dinText(){const l=rfCiteste($('rfU').value);if(!l.length)return false;const v=val(),mt=$('rfMt').value;if(l.map(x=>x.join()).join()===lista().map(x=>x.join()).join())return true;rows=l.map(([nm,n],i)=>{const o=rows[i]&&rows[i].nm===nm?rows[i]:null;return{nm,n,met:o?o.met:mt,b:o?o.b:v.bpm,fb:o?o.fb:false}});$('rfD').value=rfMin(rfDur(rows));scrie(true);return true}
+function citeste(){if(!F.str||dinText())return'';delete F.str;refStr();return'Nu am înțeles structura scrisă, așa că am folosit-o pe cea automată. '}
+// altă măsură: dacă am piesa originală, îi caut din nou măsurile; altfel refac doar numărul lor
+async function schMas(auto){if(!oA){if(F.str){rows.forEach(r=>r.met=$('rfMt').value);$('rfD').value=rfMin(rfDur(rows));scrie(true)}else refStr();return say($('rfHt').textContent)}
+ if(lucru)return;lucru=true;try{oA=await anaRef(orig.b,auto?cer.x.mt:METN[$('rfMt').value]);delete F.str;completa();say((auto?'Am pus la loc valorile automate. ':'Am recitit piesa în '+$('rfMt').value+'. ')+$('rfHt').textContent,true)}catch(e){console.warn(e);say('Nu am putut schimba măsura.',true)}finally{lucru=false}}
+function refStr(){const v=val(),met=$('rfMt').value,r=ref?v.dur/ref.dur:0;gB=v.bpm;
+ if(oA){const l=ref&&ref.lin&&Math.abs(ref.dur-orig.b.duration)<4?ref.lin:null,k=oA.met+(l?ref.titlu+ref.dur:'')+orig.b.duration;if(!HR||HRk!==k||HR.A!==oA){HR=hartaDin(orig.b,oA,l);HR.A=oA;HRk=k}const T=i=>{const B=oA.bars[i];return B?oA.t[B.i]:null},f=v.bpm/oA.bpmU;
+  let S=HR.S.map(p=>[p.nm,p.n]),bs=HR.S.map(p=>{const a=T(p.a),z=T(p.a+p.n);return z===null?oA.bpmU:Math.round(p.n*metB(oA.met)*60/(z-a)*100)/100});const D=rfDur(S.map((x,i)=>({n:x[1],met:oA.met,b:bs[i]*f})));
+  if(F.dur&&Math.abs(v.dur-D)>2*metB(met)*60/v.bpm){S=rfScala(S,Math.max(S.length,Math.round(v.dur*v.bpm/60/metB(met))));bs=S.map(()=>oA.bpmU)}
+  rows=S.map((x,i)=>({nm:x[0],n:x[1],met:oA.met,b:Math.round(bs[i]*f*100)/100}))}
+ else{const bar=metB(met)*60/v.bpm;// altă durată decât a piesei: păstrez ordinea părților și le scurtez sau le lungesc pe toate; la una mult mai scurtă, tiparul obișnuit
+  let o=rfStruct(ref&&r>.6?ref.lin:null,ref&&r>.6?ref.dur:v.dur,bar);if(o.v&&Math.abs(r-1)>.02)o={s:rfScala(o.s,Math.max(4,Math.round(v.dur/bar))),v:true};vers=o.v;rows=o.s.map(([nm,n])=>({nm:nm==='tranzitie'&&n>5?'instrumental':nm,n,met,b:v.bpm}))}
+ $('rfU').value=rfTxt(lista());scrie(true)}
 const file=async(id,f)=>{const e=$(id).files[0];if(!e)return null;return f&&f.f===e?f:{f:e,b:await dec(e)}};
 // Completează doar ce lipsește. Ordinea: ce ai ales tu, ce ai scris în cerințe, fișierele tale, cataloagele, apoi obișnuitul genului.
 function completa(){const x=cer.x,J=cer.json,din={};const pune=(id,k,c)=>{if(F[k]){din[k]=F[k];return}for(const[v,s]of c)if(v!==null&&v!==undefined&&v!==''&&v===v){$(id).value=v;din[k]=s;return}};
  const gr=ref?nz(ref.gen):'',gm=ref&&/colind|craciun|christmas|xmas|vitleem|bethlehem|veste minunata|jingle|mos craciun|silent night/.test(nz(ref.titlu))?'col':GMK[RFG[gr]]||GMK[Object.keys(GMK).find(k=>gr.includes(k))];pune('rfG','g',[[x.g,'din cerințe'],[gm&&G[gm]?gm:null,'de la '+(ref?ref.src:'')],['pop','obișnuit']]);const g=$('rfG').value;
- pune('rfP','bpm',[[x.bpm,'din cerințe'],[oA?Math.round(oA.bpm*10)/10:null,'din fișierul original'],[ref&&ref.bpm||null,'de la Deezer'],[dA&&dA.perc?Math.round(dA.bpm):null,'din demo'],[G[g][1],'obișnuit pentru gen']]);
+ pune('rfP','bpm',[[x.bpm,'din cerințe'],[oA?Math.round(oA.bpmU*10)/10:null,'din fișierul original'],[ref&&ref.bpm||null,'de la Deezer'],[dA&&dA.perc?Math.round(dA.bpm):null,'din demo'],[G[g][1],'obișnuit pentru gen']]);
+ pune('rfMt','mt',[[x.mt===6?'6/8':x.mt===3?'3/4':x.mt?'4/4':null,'din cerințe'],[oA?oA.met:null,'din fișierul original'],['4/4','obișnuită']]);
  const nk=x.nk,mg=G[g][2][2]===3;pune('rfK','root',[[nk?nk.root:null,'din cerințe'],[demo?demo.k.root:null,'din demo'],[oA?oA.key.root:null,'din fișierul original'],[mg?9:0,'obișnuită']]);
  pune('rfM','minor',[[nk&&nk.minor!==null?+nk.minor:null,'din cerințe'],[oA?+oA.key.minor:null,'din fișierul original'],[demo?+demo.k.minor:null,'din demo'],[+mg,'obișnuită pentru gen']]);
  pune('rfD','dur',[[oA?rfMin(oA.dur):null,'din fișierul original'],[ref?rfMin(ref.dur):null,'de la '+(ref?ref.src:'')],['3:00','obișnuită']]);
- if(!F.str)refStr();din.str=F.str||(oA?'din fișierul original':vers?'din momentele versurilor, LRCLIB':'tipar obișnuit de cântec');
+ if(!F.str)refStr();din.str=F.str||(oA?(HR&&HR.sursa==='versuri'?'din fișierul original și din momentele versurilor':'din fișierul original'):vers?'din momentele versurilor, LRCLIB':'tipar obișnuit de cântec');
  pune('rfN','ins',[[cereBanda({x:{...x,g}},true).map(k=>I[k][0].replace(/\s*[(,].*$/,'').toLowerCase()).join(', '),x.add.length||x.rem.length||x.ac?'din cerințe':'obișnuite pentru gen']]);
- const v=val();$('rfI').textContent=(ref?'Piesa găsită: '+ref.titlu+', '+ref.artist+'. ':'')+'De unde vine fiecare: genul, '+din.g+'; ritmul, '+din.bpm+'; nota de bază, '+din.root+'; gama, '+din.minor+'; durata, '+din.dur+'; structura, '+din.str+'; instrumentele, '+din.ins+'.'+(din.root==='obișnuită'?' Nota de bază nu se poate afla din titlu: alege-o tu, încarcă un demo sau piesa originală.':'')+(demo&&demo.b.duration<v.dur*.8?' Demo-ul are '+rfMin(demo.b.duration)+', iar negativul va avea '+rfMin(v.dur)+'.':'')+(dA&&dA.perc&&Math.abs(Math.log2(dA.bpm/v.bpm)-Math.round(Math.log2(dA.bpm/v.bpm)))>.09?' Atenție: demo-ul pare cântat la '+Math.round(dA.bpm)+' de bătăi, iar negativul merge la '+Math.round(v.bpm)+'.':'')}
+ const v=val();$('rfI').textContent=(ref?'Piesa găsită: '+ref.titlu+', '+ref.artist+'. ':'')+'De unde vine fiecare: genul, '+din.g+'; ritmul, '+din.bpm+'; măsura, '+din.mt+'; nota de bază, '+din.root+'; gama, '+din.minor+'; durata, '+din.dur+'; structura, '+din.str+'; instrumentele, '+din.ins+'.'+(din.root==='obișnuită'?' Nota de bază nu se poate afla din titlu: alege-o tu, încarcă un demo sau piesa originală.':'')+(oA?'':' Fără fișierul piesei originale, măsura și numărul de măsuri sunt o estimare. Pentru valori luate din piesă, alege-o la „Piesa originală ca fișier”.')+(demo&&demo.b.duration<v.dur*.8?' Demo-ul are '+rfMin(demo.b.duration)+', iar negativul va avea '+rfMin(v.dur)+'.':'')+(dA&&dA.perc&&Math.abs(Math.log2(dA.bpm/v.bpm)-Math.round(Math.log2(dA.bpm/v.bpm)))>.09?' Atenție: demo-ul pare cântat la '+Math.round(dA.bpm)+' de bătăi, iar negativul merge la '+Math.round(v.bpm)+'.':'')}
 const cauta=async(extB)=>{if(lucru)return say('Încă lucrez. Așteaptă.',true);lucru=true;try{const cr=$('rfC').value,din=refDin(cr),q=($('rfT').value.trim()||din).trim();if(!q&&!$('rfO').files[0]&&!$('rfV').files[0]&&!extB)return say('Scrie întâi titlul piesei de referință sau alege un fișier.',true);
   // numele piesei nu trebuie citit ca o cerință („Rock…” din titlu nu înseamnă genul rock)
-  const cq=din?cr.replace(din,' ').replace(/[„“”"]\s*[„“”"]/g,' '):cr;cer=cereJSON(cq,null);cer.x.nk=cereNota(cq);ref=null;L=[];let nu='';
+  const cq=din?cr.replace(din,' ').replace(/[„“”"]\s*[„“”"]/g,' '):cr;cer=cereJSON(cq,null);cer.x.nk=cereNota(cq);if(/6\s*\/\s*8/.test(cq))cer.x.mt=6;ref=null;L=[];let nu='';
   if(q){say('Caut piesa: '+q+'.',true);try{L=await rfCauta(q);if(!L.length)nu='Nu am găsit piesa „'+q+'” în cataloage. '}catch(e){nu='Nu am putut căuta piesa, pentru că nu merge internetul sau cataloagele nu răspund. '}}
   if(L.length){ref=L[0];$('rfS').innerHTML=L.map((c,i)=>`<option value="${i}">${(c.titlu+', '+c.artist+', '+rfMin(c.dur)).replace(/[<>&]/g,' ')}</option>`).join('')}$('rfSx').hidden=!L.length;
-  try{const d=extB?{f:extB,b:extB}:await file('rfV',demo),o=await file('rfO',orig);if(d&&d!==demo){say('Ascult demo-ul, ca să-i aflu nota de bază.',true);await tk();const k=keyOf(d.b);d.k={root:k.root,minor:!!k.minor};dA=null;if(d.b.duration>12)try{dA=await anaFid(d.b,0);if(dA.perc)d.k=dA.key}catch(e){}}if(!d)dA=null;demo=d;if(o&&(o!==orig||!oA)){say('Ascult piesa originală: bătăile, acordurile și structura.',true);await tk();oA=await anaFid(o.b,cer.x.mt);if(oA.ch.length<2)oA=null}if(!o)oA=null;orig=o}catch(e){nu+='Nu am putut citi un fișier. Încearcă mp3, m4a sau wav. '}
+  try{const d=extB?{f:extB,b:extB}:await file('rfV',demo),o=await file('rfO',orig);if(d&&d!==demo){say('Ascult demo-ul, ca să-i aflu nota de bază.',true);await tk();const k=keyOf(d.b);d.k={root:k.root,minor:!!k.minor};dA=null;if(d.b.duration>12)try{dA=await anaFid(d.b,0);if(dA.perc)d.k=dA.key}catch(e){}}if(!d)dA=null;demo=d;if(o){if(o!==orig||!oA)say('Ascult piesa originală: bătăile, măsura, acordurile și părțile.',true);await tk();oA=await anaRef(o.b,F.mt?METN[$('rfMt').value]:cer.x.mt);if(oA.ch.length<2)oA=null}if(!o)oA=null;orig=o}catch(e){nu+='Nu am putut citi un fișier. Încearcă mp3, m4a sau wav. '}
   if(ref&&!oA&&!F.bpm&&!cer.x.bpm){say('Caut ritmul piesei.',true);await rfBpm(ref)}
-  completa();$('rfZ').hidden=false;say(nu+(nu?'Am completat restul cu valori obișnuite; le poți schimba. ':'')+(ref?'Am găsit '+ref.titlu+', '+ref.artist+', '+rfMin(ref.dur)+'. ':'')+'Rezumatul este mai jos: genul '+G[$('rfG').value][0]+', '+$('rfP').value+' de bătăi, '+NM[+$('rfK').value]+' '+($('rfM').value==='1'?'minor':'major')+', durata '+$('rfD').value+'. Verifică și apoi apasă Generează negativul.',true);return true}
+  completa();$('rfZ').hidden=false;say(nu+(nu?'Am completat restul cu valori obișnuite; le poți schimba. ':'')+(ref?'Am găsit '+ref.titlu+', '+ref.artist+', '+rfMin(ref.dur)+'. ':'')+'Rezumatul este mai jos: genul '+G[$('rfG').value][0]+', '+$('rfP').value+' de bătăi, măsura '+$('rfMt').value+', '+rows.length+' părți, '+NM[+$('rfK').value]+' '+($('rfM').value==='1'?'minor':'major')+', durata '+$('rfD').value+'. Verifică și apoi apasă Generează negativul.',true);return true}
  catch(e){console.error(e);say('Nu am reușit să pregătesc rezumatul: '+((e&&e.message)||e),true)}finally{lucru=false}};
 $('rfB').onclick=()=>cauta();
 $('rfT').addEventListener('change',()=>{F={};PAN.inapoi==='rfr'&&PAN.ascunde()});
 $('rfS').onchange=async()=>{ref=L[+$('rfS').value];if(!oA&&!F.bpm&&!cer.x.bpm)await rfBpm(ref);completa();say('Am ales '+ref.titlu+', '+ref.artist+', '+rfMin(ref.dur)+'. Am completat din nou rezumatul.',true)};
-$('rfX').onclick=async()=>{if(lucru||!cer)return say('Încă lucrez. Așteaptă.',true);lucru=true;try{const v=val(),g=$('rfG').value,bt=btx(),bar=bt*60/v.bpm,q={json:JSON.parse(JSON.stringify(cer.json)),x:{...cer.x}},J=q.json,x=q.x;
+$('rfX').onclick=async()=>{if(lucru||!cer)return say('Încă lucrez. Așteaptă.',true);lucru=true;try{const v=val(),g=$('rfG').value,q={json:JSON.parse(JSON.stringify(cer.json)),x:{...cer.x}},J=q.json,x=q.x;
   x.g=g;const scris=$('rfN').value,ad=cereInstr(nz(scris)),nec=scris.split(',').map(s=>s.trim()).filter(s=>s&&!cereInstr(nz(s)).length);if(ad.length){x.add=ad;x.only=true;x.plus=false}const band=cereBanda(q,true);
-  Object.assign(J,{key_mode:'source',transpose_semitones:0,tempo_mode:'lock_source',lock_beat_grid:true});x.bpm=null;x.sp=null;let A,S=null;
-  if(oA&&!F.str){A=oA;let r=v.key.root;if(v.key.minor!==A.key.minor)r=v.key.minor?(r+3)%12:(r+9)%12;let d=((r-A.key.root)%12+12)%12;if(d>6)d-=12;J.transpose_semitones=d;if(Math.abs(v.bpm/A.bpm-1)>.01){J.tempo_mode='custom';x.bpm=v.bpm}}
-  else{S=rfCiteste($('rfU').value);if(!S.length)return say('Nu am înțeles structura. Scrie, de exemplu: intro 4, strofă 16, refren 8, final 4.',true);if(!F.str)S=rfScala2(S,Math.max(4,Math.round(v.dur/bar)));x.intro=0;A=rfA({bpm:v.bpm,key:v.key,dur:v.dur,bt,S,g,pr:rfProg(dA&&dA.perc?dA:null,v.key)})}
-  PAN.pune($('rfX'),band,'rfr',('negativ-'+(ref?rfTok(ref.titlu).join('-'):'dupa-referinta')).slice(0,60));say((nec.length?'Nu cunosc: '+nec.join(', ')+'. ':'')+'Generez negativul de '+rfMin(A.dur/(J.tempo_mode==='custom'?v.bpm/A.bpm:1))+' cu '+band.length+(band.length===1?' instrument':' instrumente')+'. Îți spun când e gata fiecare.',true);
+  Object.assign(J,{key_mode:'source',transpose_semitones:0,tempo_mode:'lock_source',lock_beat_grid:true});x.bpm=null;x.sp=null;let A;const bz=citeste();if(!rows.length)refStr();
+  let d=0;if(oA){let r=v.key.root;if(v.key.minor!==oA.key.minor)r=v.key.minor?(r+3)%12:(r+9)%12;d=((r-oA.key.root)%12+12)%12;if(d>6)d-=12;J.transpose_semitones=d}
+  if(oA&&!F.str&&!F.dur){// structura originalului, neschimbată: merg exact pe bătăile lui
+   const B=oA.bars.map(b=>({...b}));HR.S.forEach((p,i)=>{B[p.a].s=p.nm;if(i){B[p.a].c=true;B[p.a-1].f=true}});A={...oA,bars:B};if(Math.abs(v.bpm/A.bpmU-1)>.01){J.tempo_mode='custom';x.bpm=v.bpm*A.bpm/A.bpmU}}
+  else{x.intro=0;A=rfCon(rows,{key:oA?oA.key:v.key,g,dur:F.str?0:v.dur,pr:rfProg(dA&&dA.perc?dA:null,v.key),O:oA?{A:oA,S:HR.S}:null})}
+  PAN.pune($('rfX'),band,'rfr',('negativ-'+(ref?rfTok(ref.titlu).join('-'):'dupa-referinta')).slice(0,60));say((nec.length?'Nu cunosc: '+nec.join(', ')+'. ':'')+bz+'Generez negativul de '+rfMin(A.dur/(J.tempo_mode==='custom'?v.bpm/A.bpmU:1))+' cu '+band.length+(band.length===1?' instrument':' instrumente')+'. Îți spun când e gata fiecare.',true);
   const r=await faFid(q,A,band,0,(k,s,p)=>PAN.pas(k,s,p)),lips=band.filter(k=>I[k][1]&&!bank[k]&&!my[k]);PAN.gata(r);say('Negativul de '+rfMin(r.duration)+' este gata, dar nesalvat. Ascultă mostra în playerul de sub lista instrumentelor, apoi alege Salvează sau Ajustează.'+(lips.length?' Atenție: nu s-au încărcat sunetele reale pentru '+lips.map(k=>I[k][0]).join(', ')+'.':''),true)}
  catch(e){console.error(e);PAN.ascunde();say('Nu am reușit să fac negativul: '+((e&&e.message)||e),true)}finally{lucru=false}};
 // Chemat din „Cere negativul în cuvintele tale”, când cererea numește o piesă: melodia aleasă devine demo, iar durata vine de la piesa numită.
@@ -3524,9 +3638,9 @@ window.restaur=async(A,W,sr,put)=>{if(!put||!window.__spec)return A;const N=2048
  let f=0;return window.__spec(A[0],A[1],(lr,li,rr,ri)=>{const g=G[f++]||G[n-1];let q=0;for(let k=B[0][0];k<K;k++){while(q<nb-1&&k>=B[q][1])q++;const c=(B[q][0]+B[q][1])/2,j=k<c?Math.max(0,q-1):Math.min(nb-1,q+1),cj=(B[j][0]+B[j][1])/2,u=j===q?0:Math.min(1,Math.abs(k-c)/Math.abs(cj-c)),db=g[q]*(1-u)+g[j]*u;if(db<.01)continue;const l=10**(db/20);lr[k]*=l;li[k]*=l;rr[k]*=l;ri[k]*=l}})};
 const buf=(a,b)=>{const o=AC.createBuffer(2,a.length,AC.sampleRate);o.copyToChannel(a,0);o.copyToChannel(b,1);return o};
 const two=x=>[x.getChannelData(0),x.getChannelData(x.numberOfChannels>1?1:0)];
-let xSrc=null,xOut=null,work=false,xErr='';const xStare=()=>'Încă scot vocea'+(SEPP?', am ajuns la '+SEPP+' la sută':', pregătesc separarea')+'. Te anunț când e gata. ';
+let xSrc=null,xOut=null,work=false,xErr='',xMt=false;const xStare=()=>xMt?'Încă mut negativul în altă gamă. Te anunț când e gata. ':'Încă scot vocea'+(SEPP?', am ajuns la '+SEPP+' la sută':', pregătesc separarea')+'. Te anunț când e gata. ';
 $('xF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{xSrc=await dec(f);if(!work){xOut=null;xErr=''}say('Melodia este încărcată. Acum apasă Scoate vocea.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
-$('xGo').onclick=async()=>{const s=xSrc||backing;if(!s)return say('Mai întâi alege o melodie.',true);if(work)return say(xStare()+'Nu trebuie să apeși din nou.',true);work=true;SEPP=0;xOut=null;xErr='';
+$('xGo').onclick=async()=>{const s=xSrc||(backing===xOut&&xBaza&&xSt?xBaza:backing);if(!s)return say('Mai întâi alege o melodie.',true);if(work)return say(xStare()+'Nu trebuie să apeși din nou.',true);work=true;SEPP=0;xOut=null;xErr='';xBaza=xGm=xDes=null;xSt=0;
  try{const P=+$('xP').value,[L,R]=two(s);say('Scot vocea. Poate dura câteva minute. Nu închide pagina.',true);
   let ai=null;try{if(await aiPing())ai=await aiSep(s)}catch(e){}
   let o;if(ai){ // scad vocea găsită și șterg și resturile ei
@@ -3548,9 +3662,29 @@ $('xGo').onclick=async()=>{const s=xSrc||backing;if(!s)return say('Mai întâi a
    const hz=s.sampleRate/2048;o=await spec(L,R,(lr,li,rr,ri)=>{for(let k=Math.ceil(130/hz);k<Math.min(1025,14000/hz);k++){
     const pl=lr[k]*lr[k]+li[k]*li[k],pr=rr[k]*rr[k]+ri[k]*ri[k],sim=Math.max(0,2*(lr[k]*rr[k]+li[k]*ri[k])/(pl+pr+1e-12)),m=Math.min(1,sim**(6/P)),cr=(lr[k]+rr[k])/2*m,ci=(li[k]+ri[k])/2*m;lr[k]-=cr;li[k]-=ci;rr[k]-=cr;ri[k]-=ci}})}
   const rf=+$('xR').value;if(rf)try{etapa('refac sunetul instrumentelor');o=await restaur(o,[L.map((x,i)=>x-o[0][i]),R.map((x,i)=>x-o[1][i])],s.sampleRate,rf)}catch(e){console.warn('restaur',e)}
-  xOut=buf(o[0],o[1]);norm(xOut);backing=xOut;jOrig=xOut;fromC=false;playBuf(xOut);say(ai?'Gata, vocea este scoasă, cu inteligența artificială. Ascultă rezultatul, apoi apasă Salvează negativul.':'Gata, cu metoda simplă. Poate rămâne puțin din voce. Ascultă rezultatul, apoi apasă Salvează negativul.',true)
+  xOut=buf(o[0],o[1]);norm(xOut);backing=xOut;jOrig=xOut;fromC=false;xBaza=xOut;xGama();let xg='';if(+$('xTs').value)try{xMt=true;await xAplica();xg=' Negativul este mutat în '+xNume(xMut(xGm,xSt))+', '+xSem(xSt)+'.'}catch(e){console.warn('xTs',e);xg=' Nu am reușit să îl mut în altă gamă.';playBuf(xOut)}finally{xMt=false}else playBuf(xOut);say(ai?'Gata, vocea este scoasă, cu inteligența artificială. Ascultă rezultatul, apoi apasă Salvează negativul.'+xg:'Gata, cu metoda simplă. Poate rămâne puțin din voce. Ascultă rezultatul, apoi apasă Salvează negativul.'+xg,true)
  }catch(e){console.warn('xGo',e);say(xErr='Melodia nu a putut fi prelucrată. Încearcă una mai scurtă.',true)}finally{work=false;etapa('')}};
-$('xSv').onclick=()=>work?say(xStare()+'Abia atunci apasă Salvează negativul.',true):xOut?dl('negativ-fara-voce',xOut):say(xErr?'Nu am ce salva. '+xErr:'Mai întâi apasă Scoate vocea.',true);
+$('xSv').onclick=()=>work?say(xStare()+'Abia atunci apasă Salvează negativul.',true):xOut?dl(xNf(),xOut):say(xErr?'Nu am ce salva. '+xErr:'Mai întâi apasă Scoate vocea.',true);
+// ===== Negativul în altă gamă =====
+// Tobele nu au gamă: le despart de restul (drumsOut), mut doar instrumentele, cu vocoderul de fază, apoi le pun la loc neatinse. Așa loviturile rămân clare și exact pe loc.
+// La urmă readuc culoarea sunetului, pe benzi late, ca instrumentele mutate mai sus să nu sune subțire și cele mutate mai jos să nu sune înfundat.
+let xBaza=null,xGm=null,xSt=0,xDes=null;const xNume=k=>NM[k.root]+' '+(k.minor?'minor':'major'),xMut=(k,s)=>({root:((k.root+s)%12+12)%12,minor:k.minor}),xSem=s=>s===0?'fără mutare':Math.abs(s)+(Math.abs(s)===1?' semiton mai ':' semitonuri mai ')+(s>0?'sus':'jos');
+async function transNeg(b,st){const n=b.length,sr=b.sampleRate,[L,R]=two(b);if(!xDes||xDes.b!==b){etapa('despart tobele de instrumente');const h=await drumsOut(b,{beta:.35,bl:.6,bh:.6,lo:.01,mid:.01,hi:.01},true),[a,c]=two(h);xDes={b,H:[a,c],D:[L.map((x,i)=>x-a[i]),R.map((x,i)=>x-c[i])]}}
+ etapa('mut instrumentele în gama nouă');let S=await pvShiftCh(xDes.H,st);
+ const N=2048,F=[90,180,360,720,1440,2880,5760,11520],nb=F.length,q=k=>Math.max(0,Math.min(nb-1,Math.log2(k*sr/N/90))),ma=async(X,g)=>{const e=new Float64Array(nb);const o=await window.__spec(X[0],X[1],(lr,li,rr,ri)=>{for(let k=2;k<N/2;k++){if(g){const p=q(k),i=Math.floor(p),f=p-i,l=10**((g[i]*(1-f)+g[Math.min(nb-1,i+1)]*f)/20);lr[k]*=l;li[k]*=l;rr[k]*=l;ri[k]*=l}else e[Math.round(q(k))]+=lr[k]*lr[k]+li[k]*li[k]+rr[k]*rr[k]+ri[k]*ri[k]}});return g?o:e};
+ etapa('refac culoarea sunetului');const e0=await ma(xDes.H),e1=await ma(S),g=Array.from(e0,(v,i)=>e1[i]>1e-6*Math.max(...e1)?Math.max(-3,Math.min(3,.6*10*Math.log10((v+1e-9)/(e1[i]+1e-9)))):0);S=await ma(S,g);
+ const o=buf(S[0].map((x,i)=>x+xDes.D[0][i]),S[1].map((x,i)=>x+xDes.D[1][i]));let pk=0;for(const c of two(o))for(const x of c)pk=Math.max(pk,Math.abs(x));if(pk>.95)for(const c of two(o))for(let i=0;i<n;i++)c[i]*=.95/pk;return o}
+function xArata(){const s=+$('xTs').value;if(!xGm){$('xTi').textContent='Gama inițială se află singură, după ce scoți vocea. Dacă nu vrei altă gamă, nu schimba nimic aici.';return}$('xTi').textContent='Gama inițială: '+xNume(xGm)+'. '+(s?'Gama finală: '+xNume(xMut(xGm,s))+', '+xSem(s)+'.'+(s===xSt?' Este aplicată.':' Încă nu este aplicată: apasă „Mută în gama aleasă și ascultă”.'):'Gama finală: aceeași.');$('xTg').value=String(((s%12)+12)%12)}
+function xGama(){try{const k=window.SP&&SP.acordaj?SP.acordaj(xBaza).k:keyOf(xBaza);xGm={root:k.root,minor:!!k.minor}}catch(e){const k=keyOf(xBaza);xGm={root:k.root,minor:!!k.minor}}$('xTg').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${xNume(xMut(xGm,i))}${i?'':', originală'}</option>`).join('');xArata()}
+const xNf=()=>'negativ-fara-voce'+(xSt&&xGm?'-in-'+xNume(xMut(xGm,xSt)).toLowerCase().replace('♯','-diez').replace(' ','-'):'');
+async function xAplica(){const s=+$('xTs').value;if(s===xSt)return true;const t=xBaza,o=s?await transNeg(t,s):t;xSt=s;xOut=o;backing=o;jOrig=o;fromC=false;playBuf(o);xArata();console.info('[gama] inițială: '+xNume(xGm)+', finală: '+xNume(xMut(xGm,s))+', semitonuri: '+s);return true}
+const xFa=async fn=>{if(work)return say(xStare()+'Abia atunci poți schimba gama.',true);if(!xBaza)return say(xErr?'Nu am ce muta. '+xErr:'Mai întâi apasă Scoate vocea, la pasul 3.',true);work=true;xMt=true;try{const s=+$('xTs').value;if(s!==xSt&&s)say('Mut negativul '+xSem(s)+'. Poate dura până la un minut sau două.',true);await tick();await xAplica();await fn(s)}catch(e){console.warn('xTa',e);say('Nu am reușit să mut negativul în altă gamă. A rămas cum era.',true)}finally{work=false;xMt=false;etapa('')}};
+{const o=[];for(let s=12;s>=-12;s--)o.push(`<option value="${s}"${s?'':' selected'}>${s?xSem(s)+(s%2===0?', adică '+(Math.abs(s)===2?'un ton':Math.abs(s)===12?'o octavă':Math.abs(s)/2+' tonuri'):''):'Original, 0 semitonuri'}</option>`);$('xTs').innerHTML=o.join('')}
+$('xTs').onchange=()=>{xArata();if(xGm)say($('xTi').textContent)};
+$('xTg').onchange=()=>{if(!xGm)return;let d=+$('xTg').value;if(d>6)d-=12;$('xTs').value=String(d);xArata();say($('xTi').textContent)};
+$('xTa').onclick=()=>xFa(s=>say(s?'Gata. Negativul este acum în '+xNume(xMut(xGm,s))+', '+xSem(s)+' față de '+xNume(xGm)+'. Ascultă-l în player.':'Asculți negativul în gama originală, '+xNume(xGm)+'.',true));
+$('xTo').onclick=()=>{$('xTs').value='0';xFa(()=>say('Am revenit la gama originală, '+xNume(xGm)+'.',true))};
+$('xTv').onclick=()=>xFa(()=>dl(xNf(),xOut));
 
 const C={o:['Volumul sunetului original',0,200,100],m:['Volumul muzicii',0,200,50],ec:['Scoate ecoul, la sută',0,100,0],nz:['Scoate zgomotul, la sută',0,100,0],vc:['Voce mai clară',0,12,0],bs:['Sunete joase',-12,12,0],rv:['Adaugă reverb (sală)',0,100,0],sy:['Potrivirea sunetului cu imaginea, milisecunde',-3000,3000,0]};
 $('vC').innerHTML=Object.entries(C).map(([k,[l,a,z,v]])=>`<label for="v_${k}">${l}</label><input type="range" id="v_${k}" min="${a}" max="${z}" value="${v}">`).join('');
@@ -3652,7 +3786,7 @@ alic:'Spune de unde vin sunetele și ce drepturi de folosire au.|Este doar de ci
 n1:'Faci muzică fără voce, cu instrumentele pe care le vrei tu. Nu trebuie să știi muzică.|Apasă „Alege instrumentele și creează negativul”.|Lasă Genul pe Automat dacă nu știi ce să alegi.|La locurile 1, 2, 3 alege ordinea părților, sau lasă cum este.|Bifează instrumentele. Când bifezi unul, îl auzi.|Mută glisorul de măsuri: aplicația îți spune câte minute va avea piesa.|Apasă „Creează” și așteaptă mesajul.|Apasă „Ascultă negativul creat”.|Dacă vrei efecte, apasă „Ascultă cu efecte”, mișcă glisoarele, apoi „Păstrează efectele”.|La final apasă „Salvează negativul creat”.',
 n2:'Faci un negativ nou care seamănă ca stil cu o melodie de-a ta.|Apasă „Alege melodia” și alege o piesă din telefon.|Așteaptă. Aplicația ghicește cât de repede merge și ce fel de muzică e.|Se deschide o fereastră. Poți lăsa totul așa cum e.|Apasă „Creează”.|Negativul se ascultă în secțiunea „Compune un negativ”.',
 n3:'Cânți sau vorbești cu efecte în timp real.|Pune căștile și lasă bifat „Am căști”.|Alege melodia, sau apasă „Înregistrează doar vocea mea”.|Alege un efect gata făcut sau mișcă glisoarele. Pentru note corecte, ridică Autotune.|Înregistrează, apoi apasă „Oprește”.|Ca să schimbi după: „Ascultă și modifică”, „Oprește”, „Aplică modificările”.|Apasă „Ascultă” și „Salvează”.',
-n4:'Scoate vocea dintr-o melodie și rămâne muzica.|Alege melodia.|Alege puterea: Normal, Puternic sau Maxim.|Apasă „Scoate vocea” și așteaptă.|Ascultă și apasă „Salvează negativul”. Poate rămâne puțină voce.',
+n4:'Scoate vocea dintr-o melodie și rămâne muzica.|Alege melodia.|Alege puterea: Normal, Puternic sau Maxim.|Apasă „Scoate vocea” și așteaptă.|Ascultă și apasă „Salvează negativul”. Poate rămâne puțină voce.|Dacă e prea sus sau prea jos pentru tine, mergi la pasul „Altă gamă, opțional”.',
 n5:'Schimbă sunetul unui videoclip.|Alege videoclipul.|Alege muzica, dacă vrei.|Potrivește volumele. 0 la sunetul original îl scoate.|Reglează ecoul, zgomotul și efectele.|Apasă „Pregătește și ascultă”.|Apasă „Salvează videoclipul” și ține ecranul aprins.',
 n6:'Salvează instrumentele reale în telefon.|Conectează-te la internet.|Apasă „Descarcă instrumentele reale”.|Așteaptă mesajul „Gata”.'};
 // exemple scurte, pe înțelesul oricui
@@ -3665,7 +3799,7 @@ const EX={"am1": ["Ai cântat un colind singură, peste un negativ. Alege „Ult
 "a15": ["Ai un negativ „La mulți ani” în telefon. Îl alegi, cânți, alegi un stil și în câteva minute ai cântecul gata."],
 "a14": ["Melodia e prea sus pentru tine: încearcă întâi cu 2 semitonuri mai jos.", "Vrei să cânți tu în locul cântărețului: alege „Scot vocea, rămâne muzica”."],
 "a12": ["Ai primit un cântec pe WhatsApp. Îl alegi aici, spui că este negativ, apoi alegi ce vrei să faci cu el."],
-"a2": ["Pentru un cântec de dragoste lent: genul Baladă și energie mică.", "Pentru Crăciun: genul Colinde.", "Alegi singur instrumentele: pentru un cântec liniștit pian, chitară și vioară; pentru petrecere adaugă tobe, bas și acordeon.", "Îți place cum sună un cântec: alege-l la „Negativ după melodia ta” și aplicația face un negativ în același stil."],
+"a2": ["Pentru un cântec de dragoste lent: genul Baladă și energie mică.", "Pentru Crăciun: genul Colinde.", "Alegi singur instrumentele: pentru un cântec liniștit pian, chitară și vioară; pentru petrecere adaugă tobe, bas și acordeon.", "Îți place cum sună un cântec: alege-l la „Negativ după melodia ta” și aplicația face un negativ în același stil.", "Vrei un negativ construit ca o piesă anume: la „Negativ după o piesă de referință” scrie titlul și alege fișierul ei. Ritmul, măsura și părțile se completează singure. Apoi apasă „Generează negativul”."],
 "a3": ["Cânți fără căști: lasă „Fără căști”, pune telefonul la o palmă de gură și cântă normal.", "Prima dată, încearcă doar 10 secunde și ascultă cum iese."],
 "a17": ["Exersezi un cântec și te grăbești: pune 80 de bătăi pe minut. Când îți iese, urcă la 90, apoi la 100."],
 "a11": ["Ai cântat de trei ori aceeași strofă. Ascultă-le pe rând, păstrează-o pe cea mai bună și șterge-le pe celelalte."],
@@ -3677,7 +3811,7 @@ const EX={"am1": ["Ai cântat un colind singură, peste un negativ. Alege „Ult
 "a7": ["Nu se înțeleg cuvintele: coboară volumul negativului de la 70 la 55.", "Vocea vine după muzică: mută „Decalaj voce” spre minus, câte puțin."],
 "a8": ["Scrie povestea simplu, de exemplu: „Mi-e dor de bunica și de casa ei de la țară”."],
 "n3": ["Pentru prima încercare: pune căștile, alege „Cântăreț în studio” și cântă un refren.", "Vrei să râzi cu copiii: alege „Veveriță” sau „Robot”."],
-"n4": ["Vrei să cânți peste un cântec cunoscut, dar nu găsești negativul lui: alege melodia, lasă „Puternic” și apasă „Scoate vocea”.", "Dacă se mai aude vocea, încearcă „Maxim”. Dacă instrumentele sună ciudat, încearcă „Normal”."],
+"n4": ["Vrei să cânți peste un cântec cunoscut, dar nu găsești negativul lui: alege melodia, lasă „Puternic” și apasă „Scoate vocea”.", "Dacă se mai aude vocea, încearcă „Maxim”. Dacă instrumentele sună ciudat, încearcă „Normal”.", "Negativul e gata, dar e prea sus pentru vocea ta: la ultimul pas alege „2 semitonuri mai jos” și apasă „Mută în gama aleasă și ascultă”."],
 "n5": ["Ai filmat o serbare și bate vântul în microfon: urcă „Scoate zgomotul” la 40.", "Vrei muzică sub vorbire: alege muzica și pune volumul ei la 20."],
 "n6": ["Pleci la țară, unde nu ai semnal: descarcă instrumentele acasă, pe Wi-Fi."],
 "pr1": ["Ai făcut strofa și mâine vrei să cânți refrenul: scrie „Cântec pentru mama”, salvează, iar mâine îl deschizi."],
@@ -4153,7 +4287,7 @@ const WZ={a14:[['Alege melodia','jf'],['Scoate vocea, schimbă gama, viteza sau 
  a7:[['De unde iei sunetul','src_a7'],['Decalaj și volume','of'],['Pornește și descarcă rezultatul','go']],
  a8:[['Povestea versurilor','ls'],['Cererea pentru Claude','lq'],['Versurile tale','lt']],
  n3:[['De unde iei sunetul','src_n3'],['Negativul și căștile','sFile'],['Efectul și gama','sPre'],['Reglajele','sCtl'],['Înregistrează','sSolo'],['Ascultă, modifică și salvează','sEdit']],
- n4:[['Alege melodia','xF'],['Cât de tare scot vocea și refacerea instrumentelor','xP'],['Scoate vocea și salvează','xGo']],n5:[['Alege videoclipul','vF'],['Muzica de fundal și sunetul separat','vM'],['Volume și efecte','vC'],['Pregătește și salvează','vPre']],
+ n4:[['Alege melodia','xF'],['Cât de tare scot vocea și refacerea instrumentelor','xP'],['Scoate vocea și salvează','xGo'],['Altă gamă, opțional','xTh']],n5:[['Alege videoclipul','vF'],['Muzica de fundal și sunetul separat','vM'],['Volume și efecte','vC'],['Pregătește și salvează','vPre']],
  u1:[['De unde iei melodia','uSrc'],['Tonul și viteza','uP'],['Ascultă și aplică','uT']],u2:[['De unde vine vocea','uvS'],['Potrivește vocea','uvO'],['Corul','uvN'],['Volumele','uvC'],['Ascultă, mixează și salvează','uvT']],
  a16:[['De unde iei sunetul','src_a16'],['Formatul și volumul final','sfmt'],['Separările păstrate','sepls']],a17:[['Tempo și măsură','mbpm'],['Sunetul și pornirea','msn'],['Află tempo-ul','mtap']],
  pr1:[['Salvează proiectul','prN'],['Deschide, redenumește sau șterge','prL']],n6:[['Descarcă instrumentele','offGo']]};
