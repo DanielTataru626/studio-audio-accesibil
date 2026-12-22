@@ -1,11 +1,11 @@
 // Lucrătorul din fundal (service worker) al Studio Audio Accesibil: face aplicația să meargă și fără internet.
 // - Pagina: întâi de pe internet (ca să vină versiunea nouă), iar fără internet, copia ținută minte.
 // - Sunetele și programele (dosarul „resurse” și site-urile de unde vin): se țin minte la prima folosire, apoi se iau din telefon.
-// - Modelul de separare a vocii (model-voce, 86 MB) se ține minte la prima folosire, ca să nu se descarce din nou.
+// - Modelul de separare a vocii (model-voce, 86 MB) nu trece pe aici: pagina îl păstrează singură, pe bucăți (vezi MOD în pagină).
 // - Lista instrumentelor (resurse/instrumente/index.json): întâi de pe internet, ca instrumentele noi să apară singure; fără internet, copia ținută minte.
 // - UITA: sunete înlocuite pe site în același loc; la versiunea nouă a lucrătorului se șterg o dată din telefon și se iau din nou.
 // - Nu ține minte: serverul laptopului (/api/), tobele „tobe-noi” și mostrele tale din „samples”.
-const V = 'sa-4';
+const V = 'sa-5';
 const UITA = ['/resurse/instrumente/saxofon-tenor/'];
 const PAGINA = 'sa-pagina-' + V, SUNETE = 'sa-sunete-1';
 const SITURI = /^(gleitz\.github\.io|smpldsnds\.github\.io|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|storage\.googleapis\.com)$/;
@@ -75,12 +75,12 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.origin === self.location.origin) {
     const p = u.pathname;
-    if (p.includes('/api/') || p.includes('/tobe-noi/') || p.includes('/samples/')) return;
+    if (p.includes('/api/') || p.includes('/tobe-noi/') || p.includes('/model-voce/') || p.includes('/samples/')) return;
     if (p.endsWith('/resurse/instrumente/index.json')) return e.respondWith(lista(req));
     if (req.mode === 'navigate' || /\.(html|webmanifest)$/.test(p) || p.endsWith('/')) return e.respondWith(pagina(req));
     // Ajutoarele (workers) care rulează pe celelalte nuclee au nevoie și ele de aceleași antete, altfel nu pornesc.
     if (req.destination === 'worker' || req.destination === 'sharedworker') return e.respondWith(sunet(req).then(izolat));
-    if (p.includes('/resurse/') || p.includes('/model-voce/') || /\.(png|js|mjs|wasm|onnx)$/.test(p)) return e.respondWith(sunet(req));
+    if (p.includes('/resurse/') || /\.(png|js|mjs|wasm|onnx)$/.test(p)) return e.respondWith(sunet(req));
     return;
   }
   if (SITURI.test(u.hostname)) e.respondWith(sunet(req));
