@@ -27,7 +27,7 @@ input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;marg
 .ac-negru section,.ac-alb section{border:2px solid var(--fg)}.ac-contur :focus,.ac-contur :focus-visible{outline:7px solid var(--fg)!important;outline-offset:3px}.ac-static *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style></head><body><main>
 <h1>Studio audio simplu</h1>
-<p>Versiunea aplicației: 23 decembrie, v12.</p>
+<p>Versiunea aplicației: 31 decembrie, v12.</p>
 <p><span id="nvt">Alege o secțiune din meniul „Sari la o secțiune” și apasă „Mergi la secțiunea aleasă”.</span> Vezi doar secțiunea aleasă și rămâi pe ea până apeși „Ieșire din această funcție”. Pe tastatură: Alt+Shift+R pornește sau oprește înregistrarea, Alt+Shift+G pornește rezultatul final, iar Escape te scoate din funcția curentă. Folosește căști când te înregistrezi. Aplicația merge în Chrome, Edge, Firefox și Safari.</p>
 <nav aria-label="Navigare"><label for="nv">Sari la o secțiune</label><select id="nv"><option value="">Alege o secțiune</option><option value="w1">Ce este nou și ghid pentru începători</option><option value="a13">Permisiuni</option><option value="a16">Salvarea fișierelor</option><option value="a15">Cântă oricine</option><option value="a14">Joacă-te cu o melodie</option><option value="a12">Importă audio din telefon</option><option value="a2">Compune un negativ, nou sau după melodia ta</option><option value="a3">Înregistrează-te</option><option value="a17">Metronom</option><option value="a11">Înregistrările mele</option><option value="pr1">Proiectele mele</option><option value="a10">Vocea-ghid</option><option value="a9">În ce gamă cânt?</option><option value="a4">Taie și lipește</option><option value="a5">Curăță și corectează vocea</option><option value="a6">Efecte de studio</option><option value="a7">Mixează și ascultă</option><option value="a8">Versuri</option><option value="n1">Negativ cu instrumente alese de tine</option><option value="n3">Studio live: cânt cu efecte</option><option value="n4">Scoate vocea de tot (puternic)</option><option value="n5">Video: sunet, muzică și efecte</option><option value="u1">Urcă, coboară sau schimbă viteza negativului (nou)</option><option value="n6">Pregătește pentru fără internet</option></select>
 <button id="nvb">Mergi la secțiunea aleasă</button><label style="font-weight:400"><input type="checkbox" id="ajs" checked> Ajutor explicat simplu: explicațiile de lângă glisoare</label></nav>
@@ -43,6 +43,7 @@ input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;marg
 <p>Primul cântec, de la zero. Pasul 1: la Compune un negativ, alege genul și apasă Generează negativul. Pasul 2: la Înregistrează-te, spune dacă ai căști, apasă Începe înregistrarea și cântă. Pasul 3: mergi la Modul automat, alege „Ultima mea înregistrare din aplicație” și lasă Rapid. Pasul 4: apasă „Fă totul automat”. Pasul 5: ascultă și apasă „Salvează rezultatul”.</p>
 <p>Efecte fără experiență. Începe cu un stil gata făcut, nu cu glisoarele. Mută apoi un singur glisor odată, puțin, și compară cu originalul. Dacă nu ești sigur că sună mai bine, pune-l la loc. Reverbul între 10 și 20 ajunge aproape mereu. Dacă te-ai încurcat, folosește Modul automat.</p>
 <h3>Ce este nou</h3>
+<h4 data-go="n4">Nou pe 31 decembrie: protecție când pagina se închide singură</h4><p>Unde: la Scoate vocea de tot. Pe telefon și tabletă, separarea folosește mult mai puțină memorie, dar durează cu cam o treime mai mult. Dacă telefonul închide totuși pagina, la redeschidere nu mai pornește nimic singur: îți spun ce s-a întâmplat, unde a rămas lucrul și ce să apeși. După o închidere, separarea trece în modul economic. După două la rând, folosește metoda simplă, iar butonul „Încearcă iar cu inteligența artificială” o pornește din nou.</p><p>Când un fișier nu poate fi citit, afli motivul: este gol, stricat, protejat, prea lung sau nu este audio. Pe telefon, o melodie poate avea cel mult 20 de minute, iar separarea cu inteligență artificială merge până la 10 minute.</p><p>La „Detalii despre descărcare și spațiu” găsești lista închiderilor, cu sistemul, versiunea aplicației, dispozitivul, formatul și durata fișierului. Rămâne numai pe dispozitivul tău. O poți trimite cu „Copiază detaliile”.</p>
 <h4>Nou pe 30 decembrie, pe laptop: Enter deschide secțiunea aleasă</h4><p>În lista „Sari la o secțiune”, alegi cu săgețile și apeși Enter. Secțiunea se deschide, iar cursorul ajunge pe titlul ei. Escape te duce înapoi la listă. Și în „Caută o funcție” poți apăsa Enter. Butonul „Mergi la secțiunea aleasă” a rămas, pentru cine folosește mouse-ul.</p>
 <h4 data-go="n4">Nou pe 30 decembrie: Scoate vocea, descărcare reparată și lucru mai rapid</h4><p>Unde: la Scoate vocea de tot. Separatorul se descarcă pe bucăți verificate și continuă de unde a rămas, chiar dacă ecranul s-a blocat sau s-a pierdut internetul. Mesajele spun cauza adevărată, nu „memorie” la orice oprire. Ai butoanele „Reîncearcă descărcarea”, când a rămas ceva de descărcat, și „Șterge separatorul descărcat”, plus „Detalii despre descărcare și spațiu”. Separarea lucrează în fundal, se oprește imediat când ceri și continuă de unde a rămas dacă pagina se închide. Unde placa video permite, merge mai repede.</p>
 <h4 data-go="a12">Nou pe 25 decembrie: toate opțiunile la fișierul importat</h4><p>După „Importă audio din telefon”, fereastra cu opțiuni se deschide de fiecare dată de la început, cu toate opțiunile, și spune câte sunt.</p>
@@ -562,7 +563,7 @@ input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;marg
 <dialog id="nDlg" aria-labelledby="nT"><h2 id="nT">Instrumente și părți</h2><div id="nB"></div><button id="nOk">Creează</button><button id="nUsual">Folosește generatorul obișnuit</button><button id="nNo">Închide</button></dialog>
 <section aria-labelledby="n4"><h2 id="n4">Scoate vocea de tot (puternic)</h2>
 <p>Pasul 1: alege melodia. Pasul 2: alege cât de tare să scoată. Pasul 3: apasă Scoate vocea și așteaptă. Pasul 4: ascultă și salvează. Dacă vrei, la ultimul pas muți negativul în altă gamă. „Normal” păstrează cel mai bine instrumentele, „Puternic” scoate puțin mai mult din restul de voce, iar „Maxim” scoate cel mai mult, dar poate lua și din instrumente.</p>
-<label for="xF">Melodia (dacă nu alegi, se folosește cea încărcată)</label><input type="file" id="xF"><p id="xMd"></p><button id="xMb" hidden>Descarcă acum separatorul de voce, 86 MB</button><button id="xMc" hidden>Șterge separatorul descărcat</button><details id="xMj"><summary>Detalii despre descărcare și spațiu</summary><p id="xMs"></p><ul id="xMl"></ul><button id="xMk">Copiază detaliile</button></details>
+<label for="xF">Melodia (dacă nu alegi, se folosește cea încărcată)</label><input type="file" id="xF"><p id="xMd"></p><button id="xMb" hidden>Descarcă acum separatorul de voce, 86 MB</button><p id="xMi2" hidden></p><button id="xMi" hidden>Încearcă iar cu inteligența artificială</button><button id="xMc" hidden>Șterge separatorul descărcat</button><details id="xMj"><summary>Detalii despre descărcare și spațiu</summary><p id="xMs"></p><p id="xMd2"></p><ul id="xMr"></ul><ul id="xMl"></ul><button id="xMk">Copiază detaliile</button></details>
 <label for="xP">Putere</label><select id="xP"><option value="1">Normal</option><option value="2" selected>Puternic</option><option value="4">Maxim</option></select>
 <label for="xR">Refă sunetul instrumentelor după scoaterea vocii</label><select id="xR" aria-describedby="xRh"><option value="1" selected>Da, natural</option><option value="0">Nu</option><option value="2">Da, mai puternic</option></select><p class="hint" id="xRh">Unde a fost voce, instrumentele pot suna puțin înfundat. Le ridic la loc frecvențele scăzute și le fac atacurile mai clare.</p><p class="hint">Exemplu: chitara sună înfundat când era voce. Lasă „Da, natural”. Dacă tot e înfundată, încearcă „Da, mai puternic”.</p>
 <label><input type="checkbox" id="xBk" aria-describedby="xBkh"> Păstrează vocile de fundal (backing vocals)</label><p class="hint" id="xBkh">Scot vocea principală și pun la loc în negativ corul și vocile a doua. Merge când vocile de fundal se aud spre stânga și spre dreapta. Dacă sunt la mijloc, ca vocea principală, nu le pot despărți.</p>
@@ -674,12 +675,64 @@ try{if(!APP&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&l
 let takeNoHp=false;
 function hpTxt(){const e=$('hph');if(e)e.textContent=$('hp').value==='1'?'Cu căști este cel mai curat. Negativul se aude doar în căști și nu intră în microfon.':'Fără căști, negativul se aude din difuzor și intră puțin în microfon. După înregistrare, aplicația scoate urma lui din vocea ta. Ține telefonul aproape de gură, într-o cameră liniștită, și dă negativul mai încet.'}
 let lastFile=null;document.addEventListener('change',e=>{const t=e.target;if(t&&t.type==='file'&&t.files&&t.files[0])lastFile=t.files[0]},true);
-async function dec(f){const b=await dec0(f);return b}
-async function dec0(f){await AC.resume();const ab=await f.arrayBuffer();
- try{return await AC.decodeAudioData(ab.slice(0))}catch(e1){}
+// ---------- Protecția la căderea paginii ----------
+// Când pagina ia prea multă memorie, telefonul o închide, iar browserul o deschide din nou singur. Aplicația nu se reîncarcă niciodată singură, deci bucla apare doar dacă
+// după fiecare redeschidere pornește iar același lucru greu. De aceea: la redeschidere nu pornesc nimic greu singur, țin minte unde a căzut și după două căderi fără progres mă opresc.
+const CAD={n0:0,ad:'',
+ ia(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},scrie(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ rau(){const r=this.ia('sepRau',null);return r&&Date.now()-(r.t||0)<432e5?r:{n:0,p:-1}},n(){return this.rau().n||0},
+ // o cădere nouă; dacă de data trecută s-a avansat, număr de la capăt
+ noteaza(o){const r=this.rau(),p=o.f==='separ'?o.p||0:o.f==='final'?100:-1,f=o.fis||{};let n=o.f==='descarc'||o.f==='citesc'?r.n||0:r.n&&p<=r.p?r.n+1:r.n&&o.f!=='separ'&&o.f!=='final'?r.n+1:1;
+  this.scrie('sepRau',{n,p:Math.max(p,r.p??-1),t:Date.now()});const l=this.ia('sepCad',[]);l.push({t:Date.now(),f:o.f||'prelucrare',p:o.p||0,mod:o.mod||'',c:f.c||'',d:f.d||0,sr:f.sr||0,s:o.s||'',...this.disp()});this.scrie('sepCad',l.slice(-20));return n},
+ bine(){this.scrie('sepRau',null)},
+ disp(){const u=navigator.userAgent.replace(/Version\/[\d.]+ (?=Chrome)/,''),v=(u.match(/OS (\d+[_\d]*) like Mac/)||[])[1],a=(u.match(/Android ([\d.]+)/)||[])[1],b=(u.match(/(Edg|OPR|SamsungBrowser|CriOS|FxiOS|Firefox|Chrome|Version)[A-Za-z]*\/([\d.]+)/)||[]);
+  return{os:v?'iOS '+v.replace(/_/g,'.'):a?'Android '+a:/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPadOS':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':'alt sistem',br:(APP?'aplicația Android, ':'')+(b[1]==='Version'?'Safari':b[1]||'browser')+' '+(b[2]||''),ap:((document.body&&document.body.textContent.match(/Versiunea aplicației: ([^.]{3,30})\./))||[])[1]||'',
+   dv:((u.match(/iPhone|iPad/)||[])[0]||(u.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||'calculator')+', ecran '+screen.width+' pe '+screen.height+(navigator.deviceMemory?', '+navigator.deviceMemory+' GB memorie':'')+(navigator.hardwareConcurrency?', '+navigator.hardwareConcurrency+' nuclee':'')}},
+ // căderile, grupate după sistem, versiune, dispozitiv, format și durată
+ rezumat(){const g=new Map();for(const x of this.ia('sepCad',[])){const k=[x.os,x.br,'aplicația '+x.ap,x.dv,'format '+(x.c||'necunoscut'),'durata '+(x.d?x.d<120?'sub 2 minute':x.d<300?'2-5 minute':x.d<600?'5-10 minute':'peste 10 minute':'necunoscută'),'etapa '+x.f+(x.mod?' ('+x.mod+')':'')].join('; ');g.set(k,(g.get(k)||0)+1)}return[...g].map(([k,n])=>n+(n===1?' cădere: ':' căderi: ')+k)}};
+// Pornire sigură: dacă pagina s-a redeschis de trei ori în două minute fără să o fi închis cineva, nu mai pornesc nimic singur.
+const SIGUR=(()=>{const l=CAD.ia('saPorn',[]).filter(t=>Date.now()-t<120000);l.push(Date.now());CAD.scrie('saPorn',l.slice(-5));return l.length>2})();
+addEventListener('pagehide',()=>CAD.scrie('saPorn',null));if(SIGUR)try{sessionStorage.removeItem('sec')}catch(e){}
+if(SIGUR)setTimeout(()=>say('Pagina s-a închis singură de mai multe ori la rând, așa că am pornit-o în modul sigur: nu încarc nimic singur. Fișierele salvate au rămas. Închide celelalte aplicații, apoi alege ce vrei să faci.',true),2500);
+// ---------- Citirea fișierelor ----------
+class DecErr extends Error{constructor(cod,t){super(cod);this.cod=cod;this.t=t}}
+let DECER='';const decMsg=()=>DECER||'Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.';
+// Antetul: ce fel de fișier este, rata, canalele și durata, fără să îl decodez.
+async function antetF(f){const cit=async(a,n)=>new DataView(await f.slice(a,a+n).arrayBuffer()),S=(v,o,n)=>{let s='';for(let i=0;i<n&&o+i<v.byteLength;i++)s+=String.fromCharCode(v.getUint8(o+i));return s},r={c:'',sr:0,ch:0,d:0,vbr:false,off:0};
+ if(!f.size)return{...r,c:'gol'};let v=await cit(0,65536);const m=S(v,0,4),m8=S(v,4,4);
+ if(m==='RIFF'&&S(v,8,4)==='WAVE'){r.c='wav';let o=12,bp=0;while(o+8<v.byteLength){const id=S(v,o,4),z=v.getUint32(o+4,true);if(id==='fmt '){r.ch=v.getUint16(o+10,true);r.sr=v.getUint32(o+12,true);bp=v.getUint32(o+16,true)}if(id==='data'){if(bp)r.d=Math.min(z||Infinity,f.size-o-8)/bp;break}o+=8+z+(z&1)}return r}
+ if(m==='fLaC'){r.c='flac';const a=v.getUint32(18);r.sr=a>>>12;r.ch=((a>>>9)&7)+1;const n=(v.getUint8(21)&15)*2**32+v.getUint32(22);r.d=r.sr?n/r.sr:0;return r}
+ if(m==='OggS'){r.c=S(v,28,8)==='OpusHead'?'opus':'ogg';return r}
+ if(m==='FORM')return{...r,c:'aiff'};if(m==='#!AM')return{...r,c:'amr'};if(m==='MThd')return{...r,c:'midi'};if(v.byteLength>3&&v.getUint32(0)===0x1A45DFA3)return{...r,c:'webm'};if(v.byteLength>3&&v.getUint32(0)===0x3026B275)return{...r,c:'wma'};
+ if(m8==='ftyp'){r.c='m4a';let o=0;for(let q=0;q<60&&o+8<=f.size;q++){const h=await cit(o,16);if(h.byteLength<8)break;let z=h.getUint32(0);const id=S(h,4,4);if(z===1&&h.byteLength>=16)z=h.getUint32(8)*2**32+h.getUint32(12);if(id==='moov'){const w=await cit(o,Math.min(z,4<<20));for(let i=8;i+32<w.byteLength;i++){const c=w.getUint32(i);if(c===0x6D766864&&!r.d){const v1=w.getUint8(i+4)===1,ts=w.getUint32(i+(v1?24:16)),du=v1?w.getUint32(i+28)*2**32+w.getUint32(i+32):w.getUint32(i+20);if(ts)r.d=du/ts}else if(c===0x64726D73)r.drm=true;else if(c===0x616C6163)r.c='alac'}break}if(z<8)break;o+=z}return r}
+ // mp3: sar peste ID3 (poate avea o poză mare), apoi caut două cadre valide la rând
+ let o0=0;if(S(v,0,3)==='ID3')o0=10+((v.getUint8(6)&127)<<21|(v.getUint8(7)&127)<<14|(v.getUint8(8)&127)<<7|v.getUint8(9)&127)+(v.getUint8(5)&16?10:0);const id3=o0>0;v=await cit(o0,262144);
+ const B1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],B2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],cad=i=>{if(i+4>v.byteLength)return null;const h=v.getUint32(i);if(h>>>21!==2047)return null;const ve=h>>>19&3,la=h>>>17&3,b=h>>>12&15,q=h>>>10&3;if(ve===1||la!==1||!b||b===15||q===3)return null;const sr=[44100,48000,32000][q]/(ve===3?1:ve===2?2:4),kb=(ve===3?B1:B2)[b];return{sr,kb,ch:(h>>>6&3)===3?1:2,m1:ve===3,l:Math.floor((ve===3?144000:72000)*kb/sr)+(h>>>9&1)}};
+ for(let i=0;i+4<v.byteLength;i++){if(v.getUint8(i)===255&&(v.getUint8(i+1)&0xF6)===0xF0&&!id3&&i===0)return{...r,c:'aac'};const c=cad(i);if(!c||i+c.l<v.byteLength&&!cad(i+c.l))continue;r.c='mp3';r.sr=c.sr;r.ch=c.ch;r.off=o0+i;const sp=c.m1?1152:576,x=i+4+(c.m1?(c.ch===1?17:32):(c.ch===1?9:17)),t=S(v,x,4);
+  if((t==='Xing'||t==='Info')&&v.getUint32(x+4)&1){r.vbr=t==='Xing';r.d=v.getUint32(x+8)*sp/c.sr}else if(S(v,i+36,4)==='VBRI'){r.vbr=true;r.d=v.getUint32(i+50)*sp/c.sr}
+  else{let j=i,s=0,n=0,k0=c.kb;for(let y;(y=cad(j));j+=y.l){s+=y.kb;n++;if(y.kb!==k0)r.vbr=true}r.d=n?(f.size-r.off)*8/(s/n*1000):0}return r}
+ const t=S(v,0,300).trim().toLowerCase();r.c=/^(<!doctype|<html|<\?xml|%pdf|pk\u0003|\u0089png|\u00ff\u00d8)/.test(t)||/^(%PDF|PK\u0003|\u0089PNG|\u00ff\u00d8)/.test(m)?'altceva':'';return r}
+const TELF=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,TELMAX=20*60;
+let ULTF={};// antetul ultimului fișier citit, pentru jurnal
+const nMin=s=>{const m=Math.max(1,Math.round(s/60));return m===1?'un minut':m+(m>19&&(m%100===0||m%100>19)?' de minute':' minute')};
+// Aceeași melodie cerută de două părți ale paginii deodată se decodează o singură dată.
+let DECP=null;
+async function dec(f){if(DECP&&DECP.f===f)return DECP.p;const o={f};DECP=o;o.p=(async()=>{DECER='';lucruStart('citesc');try{return await dec0(f)}catch(e){DECER=e&&e.t||'';throw e}finally{lucruGata();if(DECP===o)DECP=null}})();return o.p}
+const cuTimp=(p,ms,cod,t)=>{let k;return Promise.race([p,new Promise((_,no)=>{k=setTimeout(()=>no(new DecErr(cod,t)),ms)})]).finally(()=>clearTimeout(k))};
+async function dec0(f){await Promise.race([AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);const nume='„'+(f.name||'melodia')+'”';let h={};try{h=await antetF(f)}catch(e){if(e&&/NotReadable|NotFound/.test(e.name))throw new DecErr('citire','Nu pot citi '+nume+' din telefon. Dacă fișierul este în iCloud sau în Google Drive, descarcă-l întâi pe dispozitiv.')}
+ ULTF={c:h.c+(h.vbr?' VBR':''),d:Math.round(h.d||0),sr:h.sr};lucruFis();
+ if(h.c==='gol')throw new DecErr('gol','Fișierul '+nume+' este gol. Descarcă-l sau exportă-l din nou.');
+ if(h.drm)throw new DecErr('drm','Fișierul '+nume+' este protejat la copiere, așa că nu poate fi folosit. Alege alt fișier.');
+ if(h.c==='altceva')throw new DecErr('altceva','Fișierul '+nume+' nu este un fișier audio, chiar dacă are nume de melodie. Alege un mp3, m4a, wav sau flac.');
+ if(h.c==='midi')throw new DecErr('midi','Fișierul '+nume+' este MIDI: conține note, nu sunet. Alege un mp3, m4a, wav sau flac.');
+ if(TELF&&h.d>TELMAX)throw new DecErr('lung','Fișierul '+nume+' durează cam '+nMin(h.d)+'. Pe telefon pot lucra cu cel mult 20 de minute, altfel pagina s-ar închide din lipsă de memorie. Taie fișierul sau folosește un calculator.');
+ const LENT='Citirea fișierului '+nume+' durează prea mult, așa că am oprit-o. Fișierul poate fi stricat.',incearca=async x=>{const b=await cuTimp(x.arrayBuffer().then(a=>AC.decodeAudioData(a)),180000,'lent',LENT);if(!b||!b.length)throw new Error('gol');return b};
+ try{return await incearca(f)}catch(e){if(e&&e.cod==='lent')throw e;MOD.nota('nu pot decoda direct ('+(h.c||'format necunoscut')+'): '+(e&&e.name||e))}
+ // mp3 cu un început neobișnuit: încerc de la primul cadru bun
+ if(h.c==='mp3'&&h.off>0)try{const b=await incearca(f.slice(h.off));MOD.nota('am citit fișierul de la primul cadru valid');return b}catch(e){}
  say('Formatul nu este recunoscut direct. Încerc o metodă mai lentă. Durează cât durează fișierul.',true);
  try{return await decViaElement(f)}catch(e2){}
- throw new Error('format')}
+ throw new DecErr('format',h.c?'Fișierul '+nume+' este '+h.c+', dar nu a putut fi citit. Este stricat, incomplet sau de un fel pe care browserul acesta nu îl cunoaște. Încearcă un mp3, m4a sau wav.':'Fișierul '+nume+' nu este un fișier audio cunoscut sau este stricat. Încearcă un mp3, m4a sau wav.')}
 function decViaElement(f){return new Promise((res,rej)=>{const a=new Audio(),u=URL.createObjectURL(f);a.src=u;a.preload='auto';a.playsInline=true;
  let src,sp,ch=[],done=false;
  const fin=ok=>{if(done)return;done=true;try{a.pause();sp&&sp.disconnect();src&&src.disconnect()}catch(e){}URL.revokeObjectURL(u);if(!ok||!ch.length)return rej(new Error('x'));let n=0;ch.forEach(c=>{n+=c.length});const o=AC.createBuffer(1,n,AC.sampleRate),d=new Float32Array(n);let p=0;ch.forEach(c=>{d.set(c,p);p+=c.length});o.copyToChannel(d,0);res(o)};
@@ -786,7 +839,7 @@ async function centerOut(L,R,al,lo,hi,keep,fs0){lo=lo||120;hi=hi||7000;const N=2
 // deci aplicația merge deschisă direct din studio-audio.html; „Porneste Studio Audio.bat” rămâne pentru cazul în care serverul a fost închis.
 // Dacă serverul nu e pornit, butoanele folosesc metoda simplă de mai sus (centerOut).
 // Pe telefon, cu aplicația deschisă de pe internet, serverul laptopului nu există: nu-l mai caut (altfel telefonul ar putea cere voie pentru „rețeaua locală”).
-const AINO=!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const AINO=!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const AIU=(/^https?:$/.test(location.protocol)&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.port==='8765')?'':'http://127.0.0.1:8765';let AIok=false;
 // Separările din memorie (RAM): fiecare ține 3 melodii stereo întregi (vocea, negativul, fără tobe), adică sute de MB la o melodie lungă.
 // Țin doar ultima pe telefon și ultimele două pe calculator; cele mai vechi rămân în cele 5 separări păstrate în telefon (SEPS), de unde se iau din nou repede.
@@ -840,7 +893,7 @@ function brISpec(spec,c,out){const L=BRSEG,pad=BRH/2*3,le=BRH*Math.ceil(L/BRH)+2
 // deci în memoria de lucru stă cel mult o bucată, iar o întrerupere nu pierde nimic. Modelul e marcat „gata” numai când toate bucățile sunt bune.
 class SepErr extends Error{constructor(cod,d){super(cod+(d?': '+d:''));this.cod=cod;this.d=d||''}}
 const MODSUME=["f6cf6567d33a77a3c2c4e43e6be526dda5ca96b58a216f92f769cac8530213a6", "b9801f15cf6a1e69520538dd6242a8534a084fb86444d103cef75b320b0b7da0", "b93767e217c2babadf435bee4eef6abb49b00acbf1f41e2937e6f2b5616233e3", "96ee93f06d419513e9b7f6647284e83df91b755b749c2cff8fe3fd68117b20d2", "b3300009a353c27e7595e71d43f148c9a1e0755fd988176c9bb2fc096f99a9d5", "65d63d6afe939e2c2640fe3e3d6ae0b8f08ea568492313c789b05aa4c45ac564", "41e00ff993f7e820b394b71c7cf1eb563c69b3eec52fc7632e22f5f1700ef267", "48576ff22857ebbea8e90f6506d5b309dcd120ce762f57925f30b85c96e082c7", "ae5fcbc19ec19495c3fbdb28c80a0a6d606d41aa6cca139eed5028949e7ec062", "4909c2c1657aef36f3d090b86cb2584443cc7b535912e51ee4d799bed32237d4", "9515fa350f531a7004af03a30bd46b308b07049c1fb8634281d7a255c6366360"];
-const MODSCH={"f16": {"f": "schema-f16.onnx", "sar": 20288, "sha": "992d7157178807e8a338e249e2d178e36a3239a3adaf28a930dc731ce6497fce"}, "f32": {"f": "schema-f32.onnx", "sar": 0, "sha": "993c7312d094764fae21bab23b1e7fd598c0d62bf0b1c28933391d4ba7d40885"}};
+const MODSCH={"f16": {"f": "schema-f16.onnx", "sar": 20288, "sha": "992d7157178807e8a338e249e2d178e36a3239a3adaf28a930dc731ce6497fce"}, "f32": {"f": "schema-f32.onnx", "sar": 0, "sha": "993c7312d094764fae21bab23b1e7fd598c0d62bf0b1c28933391d4ba7d40885"}, "f16u": {"f": "schema-f16u.onnx", "sar": 20288, "sha": "dc68ce856c1facd56421f1b009212e84c0a7fcfdc4dee8845698e1e1ecc59e02"}, "f32u": {"f": "schema-f32u.onnx", "sar": 0, "sha": "2a1ab414dd0b302d2297b40f519b244153f3e224fa446efe0a22d599a3b3e8a8"}};
 const sha256=async a=>{try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',a))].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return null}};
 const MOD={d:null,p:null,B:8<<20,T:90695247,nu:false,ram:null,rup:false,opr:false,ct:null,motiv:'',
  db(){return this.d||(this.d=new Promise((ok,no)=>{const q=indexedDB.open('studio-audio-separator',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>{const d=q.result;d.onclose=()=>{this.d=null};ok(d)};q.onerror=()=>no(q.error);q.onblocked=()=>no(new Error('blocat'))}).catch(e=>{this.d=null;throw e}))},
@@ -917,8 +970,9 @@ const MOD={d:null,p:null,B:8<<20,T:90695247,nu:false,ram:null,rup:false,opr:fals
  async bucati(f){if(this.ram&&this.ram.gata){let o=0;for(const a of this.ram.b){await f(a.slice().buffer,o);o+=a.length}return}const i=await this.info();let o=0;for(let k=0;k<i.n;k++){const a=await this.run('readonly',s=>s.get(k));if(!a)throw new SepErr('stricat','lipsește bucata '+k);const l=a.byteLength;await f(a,o);o+=l}},
  async buf(){const b=new Uint8Array(this.T);let g=0;await this.bucati(async(a,o)=>{b.set(new Uint8Array(a),o);g=o+a.byteLength});return b.subarray(0,g)},
  // schema rețelei (4,5 MB): fără greutăți, le ia pe cele din modelul mare. O am pe 16 biți (mai rapidă, jumătate din memorie) și pe 32.
- async schema(p){if(!this.al())return null;const c=MODSCH[p],key='schema-'+p;try{const a=await this.run('readonly',s=>s.get(key));if(a&&a.sha===c.sha)return a.b}catch(e){}
-  try{const r=await fetch(new URL(c.f,this.url()).href,{cache:'no-cache'});if(!r.ok)throw new Error('schema '+r.status);const b=await r.arrayBuffer(),h=await sha256(b);if(h!==null&&h!==c.sha)throw new Error('schema stricată');try{await this.run('readwrite',s=>s.put({sha:c.sha,b},key))}catch(e){}return b}catch(e){this.nota('schema '+p+' lipsește: '+(e&&e.message));return null}},
+ // Pe telefon iau varianta care eliberează fiecare buffer imediat după ultima folosire: vârful pe placa video scade de la 1600 la 340 MB, cu cam o treime mai lent.
+ async schema(p){if(!this.al())return null;if(TELF)p+='u';const c=MODSCH[p],key='schema-'+p;try{const a=await this.run('readonly',s=>s.get(key));if(a&&a.sha===c.sha)return a.b}catch(e){}
+  try{const r=await fetch(new URL(c.f,this.url()).href,{cache:'no-cache'});if(!r.ok)throw new Error('schema '+r.status);const b=await r.arrayBuffer(),h=await sha256(b);if(h!==null&&h!==c.sha)throw new Error('schema stricată');try{await this.run('readwrite',s=>s.put({sha:c.sha,b},key));if(TELF)await this.run('readwrite',s=>s.delete(key.slice(0,-1)))}catch(e){}return b}catch(e){this.nota('schema '+p+' lipsește: '+(e&&e.message));return null}},
  // date mobile sau economisire de date: nu descarc fără să întreb
  scump(){const c=navigator.connection;return !!(c&&(c.saveData||c.type==='cellular'))},
  da(){try{return localStorage.getItem('sepOk')==='1'}catch(e){return false}},
@@ -931,9 +985,9 @@ const MOD={d:null,p:null,B:8<<20,T:90695247,nu:false,ram:null,rup:false,opr:fals
  async curata(){if(!confirm('Șterg separatorul de voce descărcat de pe acest dispozitiv? Melodiile și negativele tale rămân. Data viitoare se descarcă din nou, 86 MB.'))return say('Nu am șters nimic.',true);
   this.opr=true;if(this.ct)this.ct.abort();if(this.p)try{await this.p}catch(e){}this.ram=null;this.rup=false;this.motiv='';let bine=true;try{await this.run('readwrite',s=>s.clear())}catch(e){bine=false;this.nota('ștergerea nu a mers: '+(e&&e.message))}await this.sterge();try{localStorage.removeItem('sepF16')}catch(e){}if(bine)this.nota('descărcarea a fost ștearsă, la cerere');await this.arata();const b=$('xMb');if(b&&!b.hidden)b.focus();say(bine?'Am șters separatorul descărcat. Îl poți descărca din nou cu butonul de aici.':'Nu am putut șterge. Închide celelalte file cu aplicația și încearcă din nou.',true)},
  // după ce alegi melodia, îl aduc singur, ca să fie gata când apeși „Scoate vocea”
- async singur(){if(APP||AIok||!brOk()||this.p||this.scump()||(AINO&&!this.da())||await this.are())return;this.tacut(false)},
+ async singur(){if(SIGUR||CAD.n()>=2||APP||AIok||!brOk()||this.p||this.scump()||(AINO&&!this.da())||await this.are())return;this.tacut(false)},
  // telefonul s-a deblocat sau a revenit internetul: reiau singur ce s-a întrerupt
- reia(){if(this.rup&&!this.p&&!document.hidden&&navigator.onLine!==false&&!APP){this.rup=false;this.nota('reiau singur descărcarea');this.tacut(false)}}};
+ reia(){if(!SIGUR&&this.rup&&!this.p&&!document.hidden&&navigator.onLine!==false&&!APP){this.rup=false;this.nota('reiau singur descărcarea');this.tacut(false)}}};
 addEventListener('online',()=>MOD.reia());addEventListener('pageshow',()=>MOD.reia());document.addEventListener('visibilitychange',()=>MOD.reia());
 // Ține ecranul aprins cât descarc sau separ: cu ecranul blocat, iPhone-ul oprește pagina.
 let VGN=0,VGL=null;const vgIa=async()=>{try{if(VGN&&!VGL&&!document.hidden&&navigator.wakeLock){const l=await navigator.wakeLock.request('screen');if(!VGN)return l.release();VGL=l;l.addEventListener('release',()=>{if(VGL===l)VGL=null})}}catch(e){}};
@@ -942,10 +996,10 @@ document.addEventListener('visibilitychange',vgIa);
 // Separarea începută se scrie pe disc bucată cu bucată. Dacă pagina se închide sau o oprești, aceeași melodie continuă de unde a rămas.
 const PART={d:null,db(){return this.d||(this.d=new Promise((ok,no)=>{const q=indexedDB.open('studio-audio-separare-inceputa',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}).catch(e=>{this.d=null;throw e}))},
  async run(m,f){const d=await this.db();return new Promise((ok,no)=>{const t=d.transaction('p',m),q=f(t.objectStore('p'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})},
- async incepe(fp,n,tobe){try{const i=await this.run('readonly',s=>s.get('info'));if(i&&i.fp===fp&&i.n===n&&(i.tobe||!tobe)){const k=await this.run('readonly',s=>s.getAllKeys());return new Set(k.filter(x=>typeof x==='number'))}await this.run('readwrite',s=>{s.clear();return s.put({fp,n,tobe:!!tobe},'info')})}catch(e){this.nu=true}return new Set()},
- async pune(k,v){if(this.nu)return;const o=v.map(d=>{let m=0;for(let i=0;i<d.length;i++){const a=d[i]<0?-d[i]:d[i];if(a>m)m=a}const g=m||1,q=new Int16Array(d.length);for(let i=0;i<d.length;i++)q[i]=Math.round(d[i]/g*32767);return{g,q}});try{await this.run('readwrite',s=>s.put(o,k))}catch(e){this.nu=true}},
- async ia(k){const o=await this.run('readonly',s=>s.get(k));return o.map(({g,q})=>{const d=new Float32Array(q.length),m=g/32767;for(let i=0;i<q.length;i++)d[i]=q[i]*m;return d})},
- async sterge(){this.nu=false;try{localStorage.removeItem('sepPart')}catch(e){}try{await this.run('readwrite',s=>s.clear())}catch(e){}}};
+ async incepe(fp,n,tobe){this.mem.clear();this.nu=false;try{const i=await this.run('readonly',s=>s.get('info'));if(i&&i.fp===fp&&i.n===n&&(i.tobe||!tobe)){const k=await this.run('readonly',s=>s.getAllKeys());return new Set(k.filter(x=>typeof x==='number'))}await this.run('readwrite',s=>{s.clear();return s.put({fp,n,tobe:!!tobe},'info')})}catch(e){this.nu=true}return new Set()},
+ mem:new Map(),async pune(k,v){const o=v.map(d=>{let m=0;for(let i=0;i<d.length;i++){const a=d[i]<0?-d[i]:d[i];if(a>m)m=a}const g=m||1,q=new Int16Array(d.length);for(let i=0;i<d.length;i++)q[i]=Math.round(d[i]/g*32767);return{g,q}});if(!this.nu)try{await this.run('readwrite',s=>s.put(o,k));return}catch(e){this.nu=true}this.mem.set(k,o)},
+ async ia(k,ce){let o=this.mem.get(k)||await this.run('readonly',s=>s.get(k));if(ce!=null)o=[o[ce]];return o.map(({g,q})=>{const d=new Float32Array(q.length),m=g/32767;for(let i=0;i<q.length;i++)d[i]=q[i]*m;return d})},
+ async sterge(){this.nu=false;this.mem.clear();try{localStorage.removeItem('sepPart')}catch(e){}try{await this.run('readwrite',s=>s.clear())}catch(e){}}};
 // ---- calculele din fundal ----
 // Cele două canale se transformă împreună (unul ca parte reală, celălalt ca parte imaginară): jumătate din lucru, același rezultat.
 function brSpec2(L1,R1,mag){const L=BRSEG,N=BRN,pad=BRH/2*3,Lp=BRT*BRH+2*pad,re=new Float64Array(N),im=new Float64Array(N),sc=.5/Math.sqrt(N),S=BRF*BRT;
@@ -958,17 +1012,21 @@ function brISpec2(sp,wv,oL,oR){const L=BRSEG,N=BRN,pad=BRH/2*3,nf=BRT+4,M=(nf-1)
   brFFT(re,im,true);const o=(t+2)*BRH;for(let n=0;n<N;n++){const w=BRW[n]*sc;aL[o+n]+=re[n]*w;aR[o+n]+=im[n]*w}}
  for(let i=0;i<L;i++){const j=i+pad+N/2,w=BRWS[j]>1e-11?1/BRWS[j]:0;oL[i]=aL[j]*w+wv[i];oR[i]=aR[j]*w+wv[L+i]}}
 // Lucrătorul: primește modelul, apoi bucăți de melodie; cât placa video lucrează la o bucată, el o termină pe cea dinainte. La sfârșit se închide și toată memoria lui se eliberează.
-function brMunca(){let W=null,ort=null,s=null,sir=Promise.resolve(),ant=null,mg=[null,null],mi=0;const T=(a,f)=>new ort.Tensor('float32',a,f);
+function brMunca(){let W=null,WT=0,ort=null,s=null,sir=Promise.resolve(),ant=null,mg=[null,null],mi=0;const T=(a,f)=>new ort.Tensor('float32',a,f);
  const porn=async(mix)=>{mi^=1;const mag=mg[mi]||(mg[mi]=new Float32Array(4*BRF*BRT));brSpec2(mix.subarray(0,BRSEG),mix.subarray(BRSEG),mag);return()=>s.run({mag:T(mag,[1,4,BRF,BRT]),mix:T(mix,[1,2,BRSEG])})};
  const fin=async(k,r,tobe)=>{const o=[],f=(a,b)=>{const l=new Float32Array(BRSEG),q=new Float32Array(BRSEG);brISpec2(a,b,l,q);for(let i=0;i<BRSEG;i+=7)if(!isFinite(l[i])||!isFinite(q[i]))throw new Error('nefinit');o.push(l,q)};f(r.spec.data,r.wave.data);if(tobe&&r.dspec)f(r.dspec.data,r.dwave.data);for(const x of Object.values(r))if(x&&x.dispose)x.dispose();postMessage({t:'rez',k,o},o.map(x=>x.buffer))};
  // proba: un sunet calculat dintr-o formulă, cu răspunsul corect știut. Așa aflu dacă placa video a acestui telefon calculează bine pe 16 biți.
  const proba=async ref=>{const mix=new Float32Array(2*BRSEG);for(let c=0;c<2;c++){const p=c*.4;for(let i=0;i<BRSEG;i++)mix[c*BRSEG+i]=(Math.sin(i*.0313+p)+.6*Math.sin(i*.0471+p*2)+.4*Math.sin(i*.0944+3*Math.sin(i*.0008))+.25*Math.sin(i*.31+p))*(.5+.5*Math.sin(i*2*Math.PI/22050))*1.1}
   const r=await(await porn(mix))(),g=[];for(const n of['spec','dspec']){const d=r[n].data;for(let c=0;c<2;c++)for(let f=2;f<130;f+=4)for(let t=3;t<336;t+=14)g.push(d[c*BRF*BRT+f*BRT+t]);const w=r[n==='spec'?'wave':'dwave'].data;for(let i=0;i<1000;i++)g.push(w[100+680*i])}
   for(const x of Object.values(r))x.dispose();const db=[];let o=0;for(const n of[1536,1000,1536,1000]){let a=0,b=0;for(let i=0;i<n;i++,o++){a+=ref[o]*ref[o];b+=(ref[o]-g[o])**2}db.push(Math.round(10*Math.log10(a/(b+1e-30))*10)/10)}return db};
+ // Pare un singur șir de octeți, dar dă felii direct din bucățile primite.
+ class Felii extends Uint8Array{static get[Symbol.species](){return Uint8Array}static din(B,tot){const f=new Felii(0);f.B=B;Object.defineProperty(f,'byteLength',{value:tot});Object.defineProperty(f,'length',{value:tot});return f}
+  subarray(a,z){const x=this.B.find(([o,d])=>a>=o&&a<o+d.length);if(z<=x[0]+x[1].length)return x[1].subarray(a-x[0],z-x[0]);const r=new Uint8Array(z-a);for(const[o,d]of this.B){const i=Math.max(a,o),j=Math.min(z,o+d.length);if(j>i)r.set(d.subarray(i-o,j-o),i-a)}return r}}
  const face=async m=>{
-  if(m.t==='g'){W=W||new Uint8Array(m.tot);W.set(new Uint8Array(m.a),m.o);return}
-  if(m.t==='start'){if(m.ep==='webgpu'&&!(self.navigator&&navigator.gpu))throw new Error('fara-gpu');ort=await import(m.ort);ort.env.wasm.wasmPaths=m.base;ort.env.wasm.numThreads=m.ep==='wasm'&&self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;ort.env.logLevel='error';
-   const op={executionProviders:[m.ep],graphOptimizationLevel:'disabled'};if(m.sch)s=await ort.InferenceSession.create(new Uint8Array(m.sch,m.sar),{...op,externalData:[{path:'greutati.bin',data:W}]});else s=await ort.InferenceSession.create(W,op);W=null;const db=m.ref?await proba(new Float32Array(m.sch,0,m.sar/4)):null;m.sch=null;return postMessage({t:'gata',db})}
+  if(m.t==='g'){(W=W||[]).push([m.o,new Uint8Array(m.a)]);WT=m.tot;return}
+  if(m.t==='start'){if(m.ep==='webgpu'&&!(self.navigator&&navigator.gpu))throw new Error('fara-gpu');// Biblioteca știe să trimită operațiile câte puține odată (memoria plăcii video se refolosește mai des), dar nu are setare pentru asta în pagină; o adaug la încărcare.
+   ort=null;if(m.cm)try{const c=await(await fetch(m.ort)).text(),n=c.replace('X(u,h,y,r)}}}','X(u,h,y,r)}}b.maxNumPendingDispatches&&X(u,"maxNumPendingDispatches",String(b.maxNumPendingDispatches),r)}');if(n!==c){const l=URL.createObjectURL(new Blob([n],{type:'text/javascript'}));ort=await import(l);URL.revokeObjectURL(l)}}catch(e){ort=null}if(!ort){m.cm=0;ort=await import(m.ort)}ort.env.wasm.wasmPaths=m.base;ort.env.wasm.numThreads=m.ep==='wasm'&&self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||2):1;ort.env.logLevel='error';
+   const op={executionProviders:[m.ep==='webgpu'&&m.cm?{name:'webgpu',storageBufferCacheMode:m.cb||'bucket',maxNumPendingDispatches:m.cm}:m.ep],graphOptimizationLevel:'disabled'};if(m.sch)s=await ort.InferenceSession.create(new Uint8Array(m.sch,m.sar),{...op,externalData:[{path:'greutati.bin',data:Felii.din(W,WT)}]});else{const T0=new Uint8Array(WT);W.forEach(([o,d])=>T0.set(d,o));W=null;s=await ort.InferenceSession.create(T0,op)}W=null;try{const dv=await ort.env.webgpu.device;if(dv&&dv.lost)dv.lost.then(x=>{if(x.reason!=='destroyed')postMessage({t:'er',m:'placa video s-a oprit: '+(x.message||'')})})}catch(e){}const db=m.ref?await proba(new Float32Array(m.sch,0,m.sar/4)):null;m.sch=null;return postMessage({t:'gata',db})}
   if(m.t==='seg'){const p=await porn(m.mix),a=ant;let g=null;if(a)g=await a.r;const r=p();r.catch(()=>{});ant={k:m.k,r,tobe:m.tobe};if(a)await fin(a.k,g,a.tobe);return}
   if(m.t==='tot'){const a=ant;ant=null;if(a)await fin(a.k,await a.r,a.tobe)}};
  onmessage=e=>{sir=sir.then(()=>face(e.data)).catch(x=>postMessage({t:'er',m:String(x&&x.message||x)}))}}
@@ -978,21 +1036,29 @@ let SEPSTOP=null,SEPFP='',SEPMOTIV='';
 async function brPorneste(ep,p,proba){const mj=await rUrl(ORTD+'ort.webgpu.min.mjs'),oa=new URL(mj,location.href).href,base=oa.replace(/ort\.webgpu\.min\.mjs$/,'');
  let sch=p==='orig'?null:await MOD.schema(p);if(!sch&&p==='f16')throw new Error('fara-schema');
  const u=URL.createObjectURL(new Blob([brCod()],{type:'text/javascript'})),w=new Worker(u,location.protocol==='file:'?{}:{type:'module'}),as=new Map();let gata=null,mort=null,tm=0;
- const cade=e=>{if(mort)return;mort=e;clearInterval(tm);w.terminate();URL.revokeObjectURL(u);if(gata)gata[1](e);as.forEach(x=>x[1](e));as.clear()};
+ const vz=()=>{viu=Date.now()};const cade=e=>{if(mort)return;mort=e;clearInterval(tm);SEPFUN=null;document.removeEventListener('visibilitychange',vz);w.terminate();URL.revokeObjectURL(u);if(gata)gata[1](e);as.forEach(x=>x[1](e));as.clear()};
  w.onerror=e=>{e.preventDefault&&e.preventDefault();cade(new Error('lucrator: '+(e.message||'nu pornește')))};let viu=Date.now();
  w.onmessage=e=>{viu=Date.now();const m=e.data;if(m.t==='gata'){const g=gata;gata=null;g[0](m.db)}else if(m.t==='rez'){const x=as.get(m.k);as.delete(m.k);x&&x[0](m.o)}else cade(new Error(m.m))};
- SEPSTOP=()=>cade(new Error('oprit'));document.addEventListener('visibilitychange',()=>{viu=Date.now()});tm=setInterval(()=>{if(!document.hidden&&(gata||as.size)&&Date.now()-viu>(ep==='wasm'?600000:240000))cade(new Error('blocat'))},5000);
+ SEPSTOP=()=>cade(new Error('oprit'));SEPFUN=()=>cade(new Error('în fundal'));document.addEventListener('visibilitychange',vz);tm=setInterval(()=>{if(!document.hidden&&(gata||as.size)&&Date.now()-viu>(ep==='wasm'?600000:240000))cade(new Error('blocat'))},5000);
  try{await MOD.bucati(async(a,o)=>{if(mort)throw mort;w.postMessage({t:'g',a,o,tot:MOD.al()?MOD.T:(await MOD.info()||{}).tot||MOD.T},[a])});
- const pr=new Promise((ok,no)=>{gata=[ok,no]});const m={t:'start',ort:oa,base,ep,sch,sar:sch?MODSCH[p].sar:0,ref:!!proba};w.postMessage(m,sch?[sch]:[]);sch=null;if(mort)throw mort;const db=await pr;
+ const pr=new Promise((ok,no)=>{gata=[ok,no]});const m={t:'start',cm:'__cm' in window?window.__cm:TELF?1:0,cb:'__cb' in window?window.__cb:TELF?'lazyRelease':'',ort:oa,base,ep,sch,sar:sch?MODSCH[p].sar:0,ref:!!proba};w.postMessage(m,sch?[sch]:[]);sch=null;if(mort)throw mort;const db=await pr;
  return{db,ep,p,seg:(k,mix,tobe)=>new Promise((ok,no)=>{if(mort)return no(mort);as.set(k,[ok,no]);w.postMessage({t:'seg',k,mix,tobe},[mix.buffer])}),tot(){w.postMessage({t:'tot'})},inchide(){cade(new Error('inchis'))}}}catch(e){cade(e);throw e}}
 // Alege calea cea mai rapidă care calculează corect pe acest dispozitiv.
-async function brAlege(evita){const f=k=>{try{return localStorage.getItem(k)}catch(e){return null}},pn=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},V=MODSCH.f16.sha.slice(0,8);
+async function brAlege(evita){const f=k=>{try{return localStorage.getItem(k)}catch(e){return null}},pn=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},V=MODSCH.f16.sha.slice(0,8)+(TELF?'t':'');
  if(navigator.gpu&&!BRCPU){let ad=null;try{ad=await navigator.gpu.requestAdapter()}catch(e){}
   // „incerc” rămas de data trecută înseamnă că pagina a căzut chiar la probă: nu mai risc
-  if(f('sepF16')===V+'incerc'){pn('sepF16',V+'nu');MOD.nota('pagina a căzut la proba pe 16 biți; lucrez pe 32')}
+  if(f('sepF16')===V+'incerc'&&!TELF){pn('sepF16',V+'nu');MOD.nota('pagina a căzut la proba pe 16 biți; lucrez pe 32')}
   if(ad&&ad.features.has('shader-f16')&&f('sepF16')!==V+'nu'&&!evita.has('f16')&&MOD.al())try{const da=f('sepF16')===V+'da';if(!da)pn('sepF16',V+'incerc');const w=await brPorneste('webgpu','f16',!da);if(da){MOD.nota('separ pe placa video, pe 16 biți');return w}if(w.db.every(x=>x>=18)){pn('sepF16',V+'da');MOD.nota('separ pe placa video, pe 16 biți; proba: '+w.db.join(', ')+' dB');return w}w.inchide();pn('sepF16',V+'nu');MOD.nota('16 biți nu calculează bine aici: '+w.db.join(', ')+' dB; lucrez pe 32')}catch(e){pn('sepF16',SEPX||document.hidden||/^fara-/.test(e.message)?'':V+'nu');if(SEPX||document.hidden||e.message==='fara-gpu')throw e;MOD.nota('16 biți nu merge: '+e.message)}
+  if(TELF&&CAD.n()&&ad&&ad.features.has('shader-f16')&&evita.has('f16'))throw new Error('modul economic nu a mers');
   if(!evita.has('f32')){const w=await brPorneste('webgpu','f32').catch(e=>{if(SEPX||e.message==='fara-gpu'||AINO)throw e;MOD.nota('placa video nu merge: '+e.message);return null});if(w){MOD.nota('separ pe placa video, pe 32 de biți');return w}}}
  if(AINO)throw new Error('placa video nu merge');const w=await brPorneste('wasm','f32');MOD.nota('separ pe procesor');return w}
+// Citire între eșantioane, cu o curbă prin patru puncte (mai curată la sunetele înalte decât linia dreaptă).
+function cub(d,x){const i=Math.floor(x),t=x-i,n=d.length;if(t<1e-9)return i<n?d[i]:0;const b=i<n?d[i]:0,a=i>0?d[i-1]:b,c=i+1<n?d[i+1]:0,e=i+2<n?d[i+2]:c;return b+.5*t*(c-a+t*(2*a-5*b+4*c-e+t*(3*(b-c)+e-a)))}
+// Pe iPhone și iPad, o pagină grea lăsată în fundal este închisă de sistem. De aceea, când treci în altă aplicație, scot modelul din memorie; bucățile gata sunt pe disc.
+const IOSM=/iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let FUNDAL=false,SEPFUN=null;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){FUNDAL=false;return}if(IOSM&&SEPFUN){FUNDAL=true;SEPFUN()}});
+// Aplicația Android anunță aici când telefonul rămâne fără memorie: eliberez ce se poate reface.
+window.__memorie=()=>{aiMem.clear();plUsor();MOD.nota('telefonul a rămas cu puțină memorie; am eliberat ce se putea reface')};
 // Separarea în fundal. Întoarce undefined dacă browserul nu are placă video în lucrători: atunci lucrează calea veche, în pagină.
 async function brSepW(b,ce,tobe){if(typeof Worker!=='function'||window.__faraW)return undefined;const SR=44100,t0=Date.now();SEPMOTIV='';veghe(true);let w=null;
  try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în aplicație. Pregătesc modelul.',true);await tick();
@@ -1001,36 +1067,38 @@ async function brSepW(b,ce,tobe){if(typeof Worker!=='function'||window.__faraW)r
   if(!are){lucruFaza('descarc');SEPSTOP=()=>{MOD.opr=true;if(MOD.ct)MOD.ct.abort()};say('Descarc modelul de separare a vocii, 86 MB. Se face o singură dată; apoi merge și fără internet.',true)}
   await MOD.ia(f=>{if(are)return;etapa('descarc modelul de separare',Math.min(99,f*100));const q=Math.floor(f*4);if(q>la&&q<4){la=q;say('Modelul s-a descărcat '+q*25+' la sută.',true)}});if(SEPX)throw new Error('oprit');lucruFaza('separ');
   if(!are)say(MOD.nu?'Modelul s-a descărcat, dar nu l-am putut păstra. ':'Modelul s-a descărcat și este păstrat.',true);
-  etapa('pregătesc melodia');let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
-  const n=x.length;let L0=x.getChannelData(0),R0=x.getChannelData(x.numberOfChannels>1?1:0);x=null;
-  let mu=0;for(let i=0;i<n;i++)mu+=(L0[i]+R0[i])/2;mu/=n;let va=0;for(let i=0;i<n;i++){const d=(L0[i]+R0[i])/2-mu;va+=d*d}const sd=Math.sqrt(va/Math.max(1,n-1))+1e-8;
-  const stride=Math.floor(0.75*BRSEG),offs=[];for(let o=0;o<n;o+=stride)offs.push(o);const NB=offs.length;
-  const W=new Float32Array(BRSEG),hS=BRSEG>>1;for(let i=0;i<BRSEG;i++)W[i]=i<hS?(i+1):(BRSEG-i);const wm=Math.max(W[hS-1],W[hS]);for(let i=0;i<BRSEG;i++)W[i]/=wm;
-  // Rezultatul se scrie direct în bufferul final (fără copii ale melodiei întregi), ca pe telefon să încapă în memorie și melodiile lungi.
-  const vb=AC.createBuffer(2,n,SR),O=[vb.getChannelData(0),vb.getChannelData(1)];let db=null;if(tobe){db=AC.createBuffer(2,n,SR);O.push(db.getChannelData(0),db.getChannelData(1))}
-  const aduna=(k,v)=>{const o=offs[k],vl=Math.min(BRSEG,n-o);O.forEach((d,c)=>{const a=v[c];for(let i=0;i<vl;i++)d[o+i]+=W[i]*a[i]})};
+  // Nu fac nicio copie a melodiei: fiecare bucată se citește direct din ea, cu trecerea la 44 100 Hz pe loc, iar rezultatele stau pe disc până la sfârșit.
+  etapa('pregătesc melodia');const qr=b.sampleRate/SR,n=Math.ceil(b.length/qr),S0=b.getChannelData(0),S1=b.getChannelData(b.numberOfChannels>1?1:0);
+  let mu=0,va=0;{let a=0,q=0;for(let i=0;i<n;i++){const m=(cub(S0,i*qr)+cub(S1,i*qr))/2;a+=m;q+=m*m}mu=a/n;va=q-a*a/n}const sd=Math.sqrt(Math.max(0,va)/Math.max(1,n-1))+1e-8;
+  const stride=Math.floor(0.75*BRSEG),offs=[];for(let o=0;o<n;o+=stride)offs.push(o);const NB=offs.length,NC=tobe?4:2;
   const facut=new Array(NB).fill(false),vechi=await PART.incepe(SEPFP,n,tobe);let nr=0,reluate=0;
-  for(const k of vechi)if(k<NB)try{const v=await PART.ia(k);if(v.length<O.length)continue;aduna(k,v);facut[k]=true;nr++;reluate++}catch(e){}
+  for(const k of vechi)if(k<NB){facut[k]=true;nr++;reluate++}
   // liniște (sub −66 dB): nu are ce voce să fie, deci nu mai pornesc modelul
-  for(let k=0;k<NB;k++)if(!facut[k]){const o=offs[k],e=Math.min(n,o+BRSEG);let vf=0;for(let i=o;i<e;i++){const a=Math.abs(L0[i]),c=Math.abs(R0[i]);if(a>vf)vf=a;if(c>vf)vf=c}if(vf<5e-4){facut[k]=true;nr++}}
+  for(let k=0;k<NB;k++)if(!facut[k]){const o=Math.floor(offs[k]*qr),e=Math.min(b.length,Math.ceil((offs[k]+BRSEG)*qr));let vf=0;for(let i=o;i<e;i++){const a=Math.abs(S0[i]),c=Math.abs(S1[i]);if(a>vf)vf=a;if(c>vf)vf=c}if(vf<5e-4){facut[k]=2;nr++}}
   if(reluate)say('Am găsit separarea începută data trecută. Continui de la '+Math.floor(nr*100/NB)+' la sută.',true);
-  const P0=()=>{SEPP=Math.floor(nr*100/NB);etapa('separ vocea',SEPP);$('ett').textContent+=', bucata '+Math.min(NB,nr+1)+' din '+NB;try{localStorage.setItem('sepPart',String(SEPP))}catch(e){}};
-  let t1=0,zis=0,lz=0,la2=Math.floor(nr*4/NB),noi=0;const evita=new Set();let cad=0;
+  const P0=()=>{SEPP=Math.floor(nr*100/NB);lucruFaza('separ',SEPP);etapa('separ vocea',SEPP);$('ett').textContent+=', bucata '+Math.min(NB,nr+1)+' din '+NB;try{localStorage.setItem('sepPart',String(SEPP))}catch(e){}};
+  let t1=0,zis=0,lz=0,la2=Math.floor(nr*4/NB),noi=0;const evita=new Set(),ECO=TELF&&CAD.n()>0;let cad=0,lot=0;if(ECO)MOD.nota('lucrez în modul economic, după o cădere');
   while(nr<NB){let ascuns=document.hidden;const av=()=>{if(document.hidden)ascuns=true};document.addEventListener('visibilitychange',av);
-   try{etapa('pornesc separarea');if(!w){if(!cad)say('Pornesc separarea. Prima bucată poate dura până la un minut. Te anunț când e gata tot; abia atunci poți salva.',true);w=await brAlege(evita);BREP=w.ep+(w.p==='f16'?'-f16':'')}
-    P0();t1=t1||performance.now();const co=[];const ia=async()=>{const[k,p]=co.shift(),v=await p;aduna(k,v);facut[k]=true;nr++;noi++;await PART.pune(k,v);P0();
+   try{etapa('pornesc separarea');if(!w){if(!cad)say('Pornesc separarea. Prima bucată poate dura până la un minut. Te anunț când e gata tot; abia atunci poți salva.',true);if(TELF){aiMem.clear();plUsor()}w=await brAlege(evita);BREP=w.ep+(w.p==='f16'?'-f16':'')}
+    P0();t1=t1||performance.now();const co=[];const ia=async()=>{const[k,p]=co.shift(),v=await p;await PART.pune(k,v);facut[k]=true;nr++;noi++;P0();
       const rem=(performance.now()-t1)/1000/noi*(NB-nr),q=Math.floor(nr*4/NB);if(noi===1&&nr<NB){lz=Date.now();say('Prima bucată e gata. Toată melodia mai durează cam '+brCat(rem)+'. '+SEPXT,true)}else if(q>la2&&nr<NB){la2=q;lz=Date.now();say('Separarea a ajuns la '+SEPP+' la sută. Mai durează cam '+brCat(rem)+'.',true)}else if(Date.now()-lz>45000&&nr<NB){lz=Date.now();say('Încă lucrez, sunt la '+SEPP+' la sută. Mai durează cam '+brCat(rem)+'.',true)}};
     const rm=[];for(let k=0;k<NB;k++)if(!facut[k])rm.push(k);
-    for(const k of rm){if(SEPX)throw new Error('oprit');const o=offs[k],vl=Math.min(BRSEG,n-o),m=new Float32Array(2*BRSEG);for(let i=0;i<vl;i++){m[i]=(L0[o+i]-mu)/sd;m[BRSEG+i]=(R0[o+i]-mu)/sd}const p=w.seg(k,m,!!tobe);p.catch(()=>{});co.push([k,p]);if(co.length>2)await ia()}
+    for(const k of rm){if(SEPX)throw new Error('oprit');const o=offs[k],vl=Math.min(BRSEG,n-o),m=new Float32Array(2*BRSEG);for(let i=0;i<vl;i++){m[i]=(cub(S0,(o+i)*qr)-mu)/sd;m[BRSEG+i]=(cub(S1,(o+i)*qr)-mu)/sd}const p=w.seg(k,m,!!tobe);p.catch(()=>{});co.push([k,p]);if(TELF){w.tot();while(co.length)await ia();if(ECO&&++lot>=5&&nr<NB){lot=0;w.inchide();w=null;etapa('eliberez memoria');await new Promise(r=>setTimeout(r,900));if(SEPX)throw new Error('oprit');w=await brAlege(evita)}}else if(co.length>2)await ia()}
     w.tot();while(co.length)await ia()}
-   catch(e){if(w){w.inchide()}const pw=w;w=null;if(SEPX||e.message==='oprit')throw new Error('oprit');if(e.message==='fara-gpu'&&navigator.gpu)return undefined;MOD.nota('separarea s-a întrerupt la '+Math.floor(nr*100/NB)+' la sută: '+e.message+(ascuns?' (ecran blocat sau altă aplicație în față)':''));
-    if(++cad>4)throw e;if(ascuns){await new Promise(r=>{const g=()=>{if(!document.hidden||SEPX){document.removeEventListener('visibilitychange',g);clearInterval(t);r()}},t=setInterval(g,700);document.addEventListener('visibilitychange',g)});say('Ai revenit. Continui separarea de la '+Math.floor(nr*100/NB)+' la sută.',true)}
+   catch(e){if(w){w.inchide()}const pw=w;w=null;if(FUNDAL)ascuns=true;if(SEPX||e.message==='oprit')throw new Error('oprit');if(e.message==='fara-gpu'&&navigator.gpu)return undefined;MOD.nota('separarea s-a întrerupt la '+Math.floor(nr*100/NB)+' la sută: '+e.message+(ascuns?' (ecran blocat sau altă aplicație în față)':''));
+    if(!ascuns&&++cad>4)throw e;if(ascuns){await new Promise(r=>{const g=()=>{if(!document.hidden||SEPX){document.removeEventListener('visibilitychange',g);clearInterval(t);r()}},t=setInterval(g,700);document.addEventListener('visibilitychange',g)});say('Ai revenit. Continui separarea de la '+Math.floor(nr*100/NB)+' la sută.',true)}
     else{if(pw)evita.add(pw.p);else if(AINO)throw e;if(pw&&pw.ep==='wasm')throw e;if(evita.has('f32')){if(AINO)throw e;BRCPU=true}say('Schimb felul de calcul și continui de la '+Math.floor(nr*100/NB)+' la sută.',true)}}
    finally{document.removeEventListener('visibilitychange',av)}}
-  if(w)w.inchide();w=null;L0=R0=null;
-  // Suma ponderilor în fiecare punct (cel mult două bucăți se suprapun), calculată pe loc în loc să țin încă o melodie întreagă în memorie.
-  const oL=O[0],oR=O[1],dL=O[2],dR=O[3];for(let i=0;i<n;i++){const k=Math.floor(i/stride);let q=0;for(let j=Math.max(0,k-1);j<=k&&j<NB;j++){const d=i-offs[j];if(d>=0&&d<BRSEG)q+=W[d]}q=q||1;oL[i]=oL[i]/q*sd+mu;oR[i]=oR[i]/q*sd+mu;if(db){dL[i]=dL[i]/q*sd+mu;dR[i]=dR[i]/q*sd+mu}}
-  return await brFin(b,vb,db,SR,t0,b)}
+  if(w)w.inchide();w=null;SEPSTOP=null;lucruFaza('final',100);etapa('pun bucățile cap la cap');
+  // Abia acum, cu modelul scos din memorie, fac rezultatul: un canal pe rând, din bucățile de pe disc.
+  const W=new Float32Array(BRSEG),hS=BRSEG>>1;for(let i=0;i<BRSEG;i++)W[i]=i<hS?(i+1):(BRSEG-i);const wm=Math.max(W[hS-1],W[hS]);for(let i=0;i<BRSEG;i++)W[i]/=wm;
+  const vb=AC.createBuffer(2,b.length,b.sampleRate),db=tobe?AC.createBuffer(2,b.length,b.sampleRate):null;
+  for(let c=0;c<NC;c++){const tinta=(c<2?vb:db).getChannelData(c&1),d=qr===1?tinta:new Float32Array(n);
+   for(let k=0;k<NB;k++){if(facut[k]===2)continue;const o=offs[k],vl=Math.min(BRSEG,n-o),a=(await PART.ia(k,c))[0];for(let i=0;i<vl;i++)d[o+i]+=W[i]*a[i];if(SEPX)throw new Error('oprit')}
+   // suma ponderilor în fiecare punct (cel mult două bucăți se suprapun), calculată pe loc
+   for(let i=0;i<n;i++){const k=Math.floor(i/stride);let q=0;for(let j=Math.max(0,k-1);j<=k&&j<NB;j++){const e=i-offs[j];if(e>=0&&e<BRSEG)q+=W[e]}d[i]=d[i]/(q||1)*sd+mu}
+   if(d!==tinta)for(let i=0;i<tinta.length;i++)tinta[i]=cub(d,i/qr);await tick(0)}
+  return await brFin(b,vb,db,b.sampleRate,t0,b)}
  catch(e){console.warn('brSepW',e);const m=e&&e.message;if(m==='oprit'||m==='refuzat'||e.cod==='oprit'){SEPMOTIV='';say(m==='refuzat'?'Bine, nu descarc modelul. Folosesc metoda simplă.':'Am oprit separarea cu inteligență artificială. Ce s-a lucrat este păstrat.',true);return null}
   SEPMOTIV=e&&e.cod||/net|loc|baza|ram/.test(MOD.cod(e))?await MOD.mesaj(e):'Separarea cu inteligență artificială nu a mers pe acest dispozitiv. Eroarea este: '+m+'. Ce s-a lucrat este păstrat; poți încerca din nou.';say(SEPMOTIV+' Folosesc metoda simplă.',true);return null}
  finally{if(w)w.inchide();SEPSTOP=null;veghe(false)}}
@@ -1051,7 +1119,7 @@ async function brSession(){if(BRS)return BRS;if(BRP)return BRP;etapa('pregătesc
 // tobe=true: modelul dă și tobele, iar faraTobe = melodia fără tobe (voce, bas și restul), ca la server; altfel faraTobe este null (nu mai țin încă o melodie în memorie).
 async function brSep(b,ce,tobe){const key=b;if(aiMem.has(key)&&aiMem.get(key).q==='br'&&(!tobe||aiMem.get(key).r.faraTobe))return aiMem.get(key).r;
  if(APP)return brSepApp(b,ce,tobe);
- {const z=await brSepW(b,ce,tobe);if(z!==undefined)return z;MOD.nota('placa video nu merge în fundal, lucrez în pagină')}
+ {const z=await brSepW(b,ce,tobe);if(z!==undefined)return z;if(TELF&&CAD.n()){SEPMOTIV='pe acest telefon separarea nu poate lucra în fundal, iar în pagină cere prea multă memorie.';return null}MOD.nota('placa video nu merge în fundal, lucrez în pagină')}
  try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în aplicație. Pregătesc modelul.',true);await tick();
   const s=await brSession(),ort=BRORT,SR=44100;etapa('pregătesc melodia');
   let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
@@ -1099,10 +1167,9 @@ async function brFin(b,vb,db,SR,t0,key){
 const b64=a=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>{const u=f.result;r(u.slice(u.indexOf(',')+1))};f.onerror=j;f.readAsDataURL(new Blob([a]))});
 async function brSepApp(b,ce,tobe){const A=window.AndroidApp,key=b,SR=44100,t0=Date.now();
  try{say((ce||'Separ vocea')+' cu inteligență artificială, direct în telefon. Întâi pregătesc melodia.',true);await tick();
-  let x=b;if(b.sampleRate!==SR||b.numberOfChannels<2){const oc=new OfflineAudioContext(2,Math.ceil(b.length*SR/b.sampleRate),SR),sn=oc.createBufferSource();sn.buffer=b;sn.connect(oc.destination);sn.start();x=await oc.startRendering()}
-  const n=x.length;let r=A.sepIncep(SR,n);if(r!=='ok')throw new Error(r);
-  const CH=1<<20;for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let o=0;o<n;o+=CH){const m=Math.min(CH,n-o),a=new Int16Array(m);for(let i=0;i<m;i++){const v=d[o+i];a[i]=v>=1?32767:v<=-1?-32768:Math.round(v*32767)}if(SEPX)throw new Error('oprit');r=A.sepBucata(await b64(a));if(r!=='ok')throw new Error(r)}}
-  x=null;try{A.ecranAprins(true)}catch(e){}
+  const q0=b.sampleRate/SR,n=Math.ceil(b.length/q0);let r=A.sepIncep(SR,n);if(r!=='ok')throw new Error(r);
+  const CH=1<<20;for(let c=0;c<2;c++){const d=b.getChannelData(Math.min(c,b.numberOfChannels-1));for(let o=0;o<n;o+=CH){const m=Math.min(CH,n-o),a=new Int16Array(m);for(let i=0;i<m;i++){const v=cub(d,(o+i)*q0);a[i]=v>=1?32767:v<=-1?-32768:Math.round(v*32767)}if(SEPX)throw new Error('oprit');r=A.sepBucata(await b64(a));if(r!=='ok')throw new Error(r)}}
+  try{A.ecranAprins(true)}catch(e){}
   r=A.sepPornesc(!!tobe,($('sepmod')&&$('sepmod').value)||'');if(r!=='ok')throw new Error(r);
   let last=0,zisM=false,zis0=false,zis1=false,cer=false;
   for(;;){await new Promise(z=>setTimeout(z,1000));if(SEPX&&!cer){cer=true;A.sepOpresc()}const s=JSON.parse(A.sepStare());
@@ -1110,15 +1177,16 @@ async function brSepApp(b,ce,tobe){const A=window.AndroidApp,key=b,SR=44100,t0=D
    if(s.stare==='eroare')throw new Error(s.mesaj==='memorie'?'memorie':'nativ: '+s.mesaj);
    if(s.stare==='oprit')throw new Error('oprit');
    if(s.stare==='model'&&!zisM){zisM=true;say('Încarc modelul de separare în memoria telefonului. Durează câteva secunde.',true)}
-   else if(s.stare==='lucrez'){const T=s.total,k=s.gata;SEPP=Math.floor(k*100/T);etapa('separ vocea',SEPP);
+   else if(s.stare==='lucrez'){const T=s.total,k=s.gata;SEPP=Math.floor(k*100/T);lucruFaza('separ',SEPP);etapa('separ vocea',SEPP);
     if(k===0){if(!zis0){zis0=true;say('Am început separarea. Melodia are '+T+(T===1?' bucată':T%100<20?' bucăți':' de bucăți')+' de câte 8 secunde. '+(T>1?'Îți spun cât mai durează după prima.':''),true)}}
     else if(!zis1&&T>1&&k<T){zis1=true;last=Math.floor(k*4/T);say('Prima bucată e gata. Toată melodia mai durează cam '+brCat(s.sec*(T-k)/k)+'. '+SEPXT,true)}
     else{const p=Math.floor(k*100/T),q=Math.floor(p/25);if(q>last&&p<100){last=q;say('Separarea a ajuns la '+p+' la sută.',true)}}}}
   {const z=JSON.parse(A.sepStare());say('Separarea e gata, în '+brCat(z.sec||((Date.now()-t0)/1000))+(z.mod==='rapid'?', în modul rapid':($('sepmod')&&$('sepmod').value==='rapid'?', în modul obișnuit, pentru că modul rapid nu merge pe acest telefon':''))+'. Pregătesc rezultatul.',true)}
-  const rd=async f=>new Float32Array(await (await fetch('/sep/'+f+'?'+Date.now())).arrayBuffer());
-  let v=await rd('voce.f32');const vb=AC.createBuffer(2,n,SR);vb.copyToChannel(v.subarray(0,n),0);vb.copyToChannel(v.subarray(n,2*n),1);v=null;
-  let db=null;if(tobe){let d=await rd('tobe.f32');db=AC.createBuffer(2,n,SR);db.copyToChannel(d.subarray(0,n),0);db.copyToChannel(d.subarray(n,2*n),1);d=null}
-  BREP='telefon';return await brFin(b,vb,db,SR,t0,key)}
+  // citesc rezultatul din fișier pe măsură ce vine, un canal pe rând, fără să țin tot fișierul în memorie
+  const qr=b.sampleRate/SR,rd=async f=>{const o=AC.createBuffer(2,b.length,b.sampleRate),r=(await fetch('/sep/'+f+'?'+Date.now())).body.getReader();let d=null,u=null,c=0,p=0;const incep=()=>{d=qr===1?o.getChannelData(c):new Float32Array(n);u=new Uint8Array(d.buffer,d.byteOffset,n*4);p=0},gata=()=>{if(qr!==1){const t=o.getChannelData(c);for(let i=0;i<t.length;i++)t[i]=cub(d,i/qr)}d=u=null;c++};incep();
+   for(;;){const{done,value}=await r.read();if(done)break;let v=value;while(v.length&&c<2){const m=Math.min(v.length,u.length-p);u.set(v.subarray(0,m),p);p+=m;v=v.subarray(m);if(p===u.length){gata();if(c<2)incep()}}}if(c<2)throw new Error('rezultat incomplet');return o};
+  const vb=await rd('voce.f32'),db=tobe?await rd('tobe.f32'):null;
+  BREP='telefon';return await brFin(b,vb,db,b.sampleRate,t0,key)}
  catch(e){console.warn('brSepApp',e);say(e&&e.message==='oprit'?'Am oprit separarea cu inteligență artificială.':e&&e.message==='memorie'?'Telefonul nu a avut destulă memorie pentru separarea cu inteligență artificială. Închide celelalte aplicații și încearcă din nou, sau folosește o melodie mai scurtă. Acum folosesc metoda simplă.':'Separarea cu inteligență artificială nu a mers pe acest telefon. Folosesc metoda simplă.',true);return null}
  finally{try{A.ecranAprins(false)}catch(e){}}}
 async function aiSep0(b,ce,tobe){if(!AIok)return brSep(b,ce,tobe);const q=$('aiq')&&$('aiq').checked?1:0,key=b;if(aiMem.has(key)&&aiMem.get(key).q===q)return aiMem.get(key).r;
@@ -1157,18 +1225,24 @@ const SEPS={db:null,MAX:5,
   try{await this.run('readwrite',st=>st.put(v,fp));this.scrie(l)}catch(e){console.warn('nu am putut păstra separarea',e);this.scrie(l.filter(x=>x.fp!==fp))}},
  async sterge(){this.scrie([]);try{await this.run('readwrite',st=>st.clear())}catch(e){}}};
 // f: ce făceam (descarc, separ), s: secțiunea. Când închizi tu pagina, semnul se șterge; dacă rămâne, pagina a căzut singură.
-function lucruStart(){try{localStorage.setItem('saLucru',JSON.stringify({t:Date.now(),f:'',s:$('nv').value}))}catch(e){}}
-function lucruFaza(f){try{const o=JSON.parse(localStorage.getItem('saLucru')||'null');if(o&&o.t){o.f=f;o.t=Date.now();localStorage.setItem('saLucru',JSON.stringify(o))}}catch(e){}}
-addEventListener('pagehide',()=>{lucruGata();try{if(/incerc$/.test(localStorage.getItem('sepF16')||''))localStorage.removeItem('sepF16')}catch(e){}});
-function lucruGata(){try{localStorage.removeItem('saLucru')}catch(e){}}
-async function aiSep(b,ce,tobe){if(!AIok&&!APP)lucruStart();try{return await aiSep_(b,ce,tobe)}finally{if(!AIok&&!APP)lucruGata()}}
+let LUCN=0;const lucruScrie=f=>{try{const o=JSON.parse(localStorage.getItem('saLucru')||'null');if(o&&o.t){f(o);localStorage.setItem('saLucru',JSON.stringify(o))}}catch(e){}};
+function lucruStart(f){if(LUCN++)return;try{localStorage.setItem('saLucru',JSON.stringify({t:Date.now(),f:f||'',s:$('nv').value,h:document.hidden,fis:ULTF}))}catch(e){}}
+function lucruFaza(f,p){lucruScrie(o=>{o.f=f;o.t=Date.now();if(p!=null)o.p=p;o.mod=BREP})}
+function lucruFis(){lucruScrie(o=>{o.fis=ULTF})}
+function lucruSterge(){LUCN=0;try{localStorage.removeItem('saLucru')}catch(e){}}
+document.addEventListener('visibilitychange',()=>lucruScrie(o=>{o.h=document.hidden}));
+addEventListener('pagehide',()=>{lucruSterge();try{if(/incerc$/.test(localStorage.getItem('sepF16')||''))localStorage.removeItem('sepF16')}catch(e){}});
+function lucruGata(){if(--LUCN<=0)lucruSterge()}
+async function aiSep(b,ce,tobe){lucruStart();try{return await aiSep_(b,ce,tobe)}finally{lucruFaza('');lucruGata()}}
 async function aiSep_(b,ce,tobe){const md=AIok?($('aiq')&&$('aiq').checked?1:0):'br',m=aiMem.get(b);
  if(m&&m.r&&(m.q===md||(m.q!==1&&md!==1))&&(!tobe||m.r.faraTobe))return m.r;
  const fp=await sepSha(b);let r=null;try{r=await SEPS.get(fp,b,md,tobe)||await SEPS.get(sepAmp(b),b,md,tobe)}catch(e){}
  if(r){aiMem.set(b,{q:md,r});say((ce||'Separ vocea')+': am găsit separarea făcută deja pentru această melodie, păstrată din data trecută, așa că e gata pe loc.',true);await tick(400);return r}
+ SEPMOTIV='';if(!AIok&&TELF){const lg=b.duration>600&&!APP;if(lg||CAD.n()>=2){SEPMOTIV=lg?'melodia are peste 10 minute, prea mult pentru memoria unui telefon. Taie din ea sau folosește un calculator.':'separarea cu inteligență artificială a închis pagina de '+(CAD.n()===2?'două':CAD.n())+' ori la rând pe acest telefon, așa că am oprit-o. O poți porni din nou cu butonul „Încearcă iar cu inteligența artificială”, de la „Scoate vocea”.';
+  MOD.nota('nu pornesc separarea: '+SEPMOTIV);SEPX=false;say('Folosesc metoda simplă. Motivul: '+SEPMOTIV,true);lucruFaza('simplu');CAD.arata();await tick(400);return null}}
  SEPX=false;const x=$('sepx');x.hidden=false;SEPP=0;etapa('pregătesc separarea');
  SEPFP=fp;try{r=await aiSep0(b,ce,tobe)}finally{x.hidden=true;etapa('')}
- if(r){try{await SEPS.put(fp,r,md)}catch(e){}if(!AIok&&!APP)await PART.sterge()}
+ if(r){lucruFaza('final');try{await SEPS.put(fp,r,md)}catch(e){}if(!AIok&&!APP)await PART.sterge();CAD.bine();CAD.arata()}
  return r}
 $('sepx').onclick=()=>{SEPX=true;if(SEPSTOP){SEPSTOP();return say('Opresc separarea.',true)}say('Opresc separarea. Durează puțin, până se termină bucata la care lucrez.',true)};
 $('sepls').onclick=()=>{const l=SEPS.lista(),mb=l.reduce((s,x)=>s+(x.mb||0),0);say(l.length?'Am păstrate separările pentru '+(l.length===1?'o melodie':l.length+' melodii')+', cam '+mb+' MB în total. Păstrez cel mult 5; când apare una nouă, o șterg pe cea folosită cel mai demult.':'Nu am nicio separare păstrată.',true)};
@@ -1181,7 +1255,9 @@ let vrSrc=null,vrOut=null;
 // Ultimele 3 fișiere făcute pentru player se păstrează (PLC), ca A/B să comute repede; cele mai vechi se eliberează din memorie.
 let plNow=null,plW0=0;const PLC=[];
 function plSrc(p,u){const o=p.src;if(o&&o.startsWith('blob:')&&o!==u&&!PLC.some(x=>x.u===o))URL.revokeObjectURL(o);p.src=u}
-function playBuf(b,at,w0){const p=$('pl');p.onloadedmetadata=null;let e=PLC.find(x=>x.b===b);if(!e){e={b,u:URL.createObjectURL(wav(b))};PLC.push(e);while(PLC.length>3)URL.revokeObjectURL(PLC.shift().u)}else{PLC.splice(PLC.indexOf(e),1);PLC.push(e)}
+// Eliberez fișierele de player care nu se aud acum.
+function plUsor(){const s=$('pl').src;for(let i=PLC.length-1;i>=0;i--)if(PLC[i].u!==s){URL.revokeObjectURL(PLC[i].u);PLC.splice(i,1)}}
+function playBuf(b,at,w0){const p=$('pl');p.onloadedmetadata=null;let e=PLC.find(x=>x.b===b);if(!e){e={b,u:URL.createObjectURL(wav(b))};PLC.push(e);while(PLC.length>(TELF&&b.duration>120?2:3))URL.revokeObjectURL(PLC.shift().u)}else{PLC.splice(PLC.indexOf(e),1);PLC.push(e)}
  plNow=b;plW0=w0||0;plSrc(p,e.u);p.load();if(at>0)p.onloadedmetadata=()=>{p.onloadedmetadata=null;try{p.currentTime=Math.min(at,Math.max(0,b.duration-0.2))}catch(x){}};p.play().catch(e=>(e&&/^(NotSupportedError|AbortError)$/.test(e.name))||say('Apasă Play pe player-ul din josul ecranului.',true))}
 
 $('vr').onclick=async()=>{if(!backing&&lastFile){say('Încarc fișierul ales. Poate dura câteva secunde.',true);try{backing=await dec(lastFile);fromC=false}catch(e){return say('Nu am putut citi fișierul ales. Încearcă mp3, m4a sau wav.',true)}}
@@ -2318,15 +2394,18 @@ const MEL={async db(){return this.d||(this.d=await new Promise((ok,no)=>{const q
  async run(mode,f){const db=await this.db();return new Promise((ok,no)=>{const t=db.transaction('m',mode),q=f(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
  pune(f){return this.run('readwrite',st=>st.put({nume:f.name||'melodie',tip:f.type||'',blob:f},'ultima')).catch(()=>{})},ia(){return this.run('readonly',st=>st.get('ultima')).catch(()=>null)}};
 // Semnul „lucrez” (saLucru): pus la începutul unei prelucrări lungi, scos la sfârșit. Dacă la pornire îl găsesc, pagina s-a reîncărcat în timpul lucrului.
-async function jIncarca(f,dupa){say('Se încarcă melodia.',true);try{backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;lastFile=f;playBuf(backing);MEL.pune(f);say(dupa||'Melodia este încărcată și pornește în player-ul din josul ecranului. Alege acum ce vrei să faci cu ea.',true);return true}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true);return false}}
+async function jIncarca(f,dupa){say('Se încarcă melodia.',true);try{MEL.pune(f);backing=await dec(f);jOrig=backing;jSt=0;jSpd=1;jTO=null;fromC=false;clubOut=null;lastFile=f;playBuf(backing);say(dupa||'Melodia este încărcată și pornește în player-ul din josul ecranului. Alege acum ce vrei să faci cu ea.',true);return true}catch(x){say(decMsg(),true);return false}}
 $('jf').onchange=e=>{const f=e.target.files[0];if(f)jIncarca(f)};
-setTimeout(async()=>{let o=null,p=0;try{o=JSON.parse(localStorage.getItem('saLucru')||'null');p=+localStorage.getItem('sepPart')||0}catch(e){}lucruGata();if(typeof o==='number')o={t:o};if(!o||!o.t||Date.now()-o.t>15*60000)return;const m=await MEL.ia(),i=await MOD.info(),v=o.s==='n4'&&window.N4&&N4.incarca;
- // spun ce s-a întâmplat de fapt: o descărcare întreruptă nu înseamnă lipsă de memorie, iar memoria de lucru nu este spațiul din telefon
- const exp=o.f==='descarc'?'Pagina s-a reîncărcat singură în timp ce se descărca separatorul de voce. '+(i&&i.gata?'Descărcarea este completă.':i&&i.n?'Am păstrat '+Math.min(86,i.n*8)+' MB din 86 și continui de acolo.':'O iau de la început.'):'Pagina s-a reîncărcat singură în timp ce prelucram melodia. Cel mai probabil nu a mai avut destulă memorie de lucru (RAM). Nu este vorba despre spațiul liber din telefon.'+(o.f==='separ'&&p?' Am păstrat separarea făcută până la '+p+' la sută și continui de acolo.':'');
- MOD.nota('pagina s-a reîncărcat singură; lucram la: '+(o.f||'prelucrare'));
- const sec=v?'n4':'a14',nume=v?'Scoate vocea':'Joacă-te cu o melodie';if(!m||!m.blob)return say(exp+' Alege din nou melodia, la '+nume+'.',true);
- showSec(sec);$('nv').value=sec;const h=$(sec);h.scrollIntoView();h.focus();const f=new File([m.blob],m.nume,{type:m.tip}),z=exp+' Am pus înapoi melodia '+m.nume+', la '+nume+'. '+(v?'Apasă din nou Scoate vocea.':'Apasă din nou butonul pe care l-ai ales.')+(o.f==='descarc'?'':' Dacă se repetă, închide celelalte aplicații.');
- if(v)await N4.incarca(f,z);else await jIncarca(f,z)},1200);
+// Butonul care pune înapoi melodia, la „Joacă-te cu o melodie”. Nu o încarc singur: dacă tocmai citirea ei a închis pagina, s-ar relua la nesfârșit.
+const jInapoi=f=>{let b=$('jInp');if(!b){b=document.createElement('button');b.id='jInp';$('jf').labels[0].before(b)}b.textContent='Pune înapoi melodia '+f.name;b.onclick=async()=>{if(await jIncarca(f))b.remove()};return b};
+setTimeout(async()=>{let o=null;try{o=JSON.parse(localStorage.getItem('saLucru')||'null')}catch(e){}const p=o&&o.p||0;if(!LUCN)lucruSterge();if(!o||!o.t||Date.now()-o.t>30*60000)return;const m=await MEL.ia(),i=APP?null:await MOD.info(),v=o.s==='n4';
+ // închisă în fundal nu este o cădere: sistemul eliberează memoria pentru aplicația din față
+ const nr=o.h?0:CAD.noteaza(o);MOD.nota((o.h?'telefonul a închis pagina cât era în fundal':'pagina s-a închis singură, căderea '+(nr||1)+' la rând')+'; lucram la: '+(o.f||'prelucrare')+(o.p?', '+o.p+' la sută':'')+(o.fis&&o.fis.c?'; fișier '+o.fis.c+', '+(o.fis.d||'?')+' secunde, '+(o.fis.sr||'?')+' Hz':''));CAD.arata();
+ const pas=o.f==='separ'&&p?' Am păstrat separarea făcută până la '+p+' la sută și continui de acolo.':o.f==='final'?' Separarea era gata și este păstrată.':'';
+ const exp=o.f==='descarc'?'Pagina s-a reîncărcat singură în timp ce se descărca separatorul de voce. '+(i&&i.gata?'Descărcarea este completă.':i&&i.n?'Am păstrat '+Math.min(86,i.n*8)+' MB din 86 și continui de acolo când apeși din nou.':'O iau de la început când apeși din nou.'):o.h?'Telefonul a închis pagina cât erai în altă aplicație.'+pas:o.f==='citesc'?'Pagina s-a închis singură în timp ce citeam fișierul. Cel mai probabil nu a mai avut destulă memorie de lucru.':'Pagina s-a închis singură în timp ce prelucram melodia. Cel mai probabil nu a mai avut destulă memorie de lucru (RAM). Nu este vorba despre spațiul liber din telefon.'+pas;
+ const sec=v?'n4':'a14',nume=v?'Scoate vocea':'Joacă-te cu o melodie',H=$(sec);if(SIGUR)return;showSec(sec);$('nv').value=sec;H.scrollIntoView();H.focus();if(!m||!m.blob)return say(exp+' Alege din nou melodia, la '+nume+'.',true);
+ const f=new File([m.blob],m.nume,{type:m.tip});if(v)N4.amana(f);else jInapoi(f);
+ say(exp+' Melodia '+m.nume+' este păstrată. '+(v?nr>=2?'S-a întâmplat de mai multe ori la rând, așa că data viitoare folosesc metoda simplă, mai ușoară. Poți încerca și cu inteligența artificială, de la butonul din josul secțiunii.':'Când ești gata, apasă din nou Scoate vocea.'+(nr?' Voi lucra în modul economic, mai lent, dar cu mai puțină memorie.':''):'Apasă „Pune înapoi melodia” ca să continui.')+(nr?' Închide celelalte aplicații înainte.':''),true)},1200);
 $('j1').onclick=()=>{if(!cur())return;backing=jOrig&&!vrOut?backing:backing;$('vr').click()};
 $('j2').onclick=async()=>{const b=cur();if(!b)return;
  if(await aiPing()){let r=null;try{r=await aiSep(b)}catch(e){}if(!r&&SEPX)return say('Am oprit separarea. Melodia a rămas cum era.',true);if(r){const a=r.acapela,o=mkBuf(a.getChannelData(0),a.getChannelData(1),b.sampleRate,b.length);NODR.add(o);backing=o;playBuf(o);return say('Am lăsat doar vocea, cu inteligență artificială. Ascultă-o în player-ul din josul ecranului.',true)}
@@ -4195,7 +4274,7 @@ let mr=null;const pre=async(b,fel)=>{const x=mono(b),K=gama(),met=c$('cpV').valu
  else{const m=await mdlMel(x,b.sampleRate,fix,K,met);if(!m)return zi('Nu am auzit note clare. Cântă cu „la, la”, o singură voce, fără muzică pe fundal.');st.mel=m;if(!st.rit&&c$('cpRt').checked){c$('cpB').value=Math.max(60,Math.min(180,m.bpm));vt()}scrie('cpI2','Am înțeles '+m.n.length+' note pe '+(m.P===1?'o măsură':m.P+' măsuri')+': '+m.n.slice(0,12).map(q=>NM[((q.iv+K.root)%12+12)%12]).join(', ')+(m.n.length>12?' și altele':'')+'.')}
  zi(c$(fel===1?'cpI1':'cpI2').textContent+' Ascultă modelul sau treci la pasul următor.')};
 const inreg=async fel=>{const B=c$('cpR'+fel);if(mr){mr.stop();return}taci();if(!(await micPre()))return;let s;try{s=await gum({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){return zi(micErr(e))}const p=[];mr=new MediaRecorder(s);const t0=B.textContent;mr.ondataavailable=e=>p.push(e.data);mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());mr=null;B.textContent=t0;B.setAttribute('aria-pressed','false');try{await pre(await AC.decodeAudioData(await new Blob(p).arrayBuffer()),fel)}catch(e){console.error(e);zi('Nu am putut citi înregistrarea. Încearcă din nou.')}};zi('Înregistrez. Când ai terminat, apasă din nou același buton.');setTimeout(()=>{if(mr){mr.start();setTimeout(()=>{if(mr&&mr.state==='recording')mr.stop()},20000)}},900);B.textContent='Oprește înregistrarea modelului';B.setAttribute('aria-pressed','true')};
-[1,2].forEach(f=>{c$('cpR'+f).onclick=()=>inreg(f);c$('cpF'+f).onchange=async e=>{const q=e.target.files[0];if(!q)return;try{await pre(await dec(q),f)}catch(x){zi('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.')}};c$('cpN'+f).onclick=()=>{const k=f===1?'rit':'mel';if(!st[k])return zi('Nu este nimic de șters.');st[k]=null;scrie('cpI'+f,f===1?'Nu ai încă un model de tobe.':'Nu ai încă o linie melodică.');zi(f===1?'Am șters modelul de tobe.':'Am șters linia melodică.')};
+[1,2].forEach(f=>{c$('cpR'+f).onclick=()=>inreg(f);c$('cpF'+f).onchange=async e=>{const q=e.target.files[0];if(!q)return;try{await pre(await dec(q),f)}catch(x){zi(decMsg())}};c$('cpN'+f).onclick=()=>{const k=f===1?'rit':'mel';if(!st[k])return zi('Nu este nimic de șters.');st[k]=null;scrie('cpI'+f,f===1?'Nu ai încă un model de tobe.':'Nu ai încă o linie melodică.');zi(f===1?'Am șters modelul de tobe.':'Am șters linia melodică.')};
  c$('cpY'+f).onclick=async()=>{const k=f===1?'rit':'mel';if(!st[k])return zi('Mai întâi înregistrează modelul.');if(st.lucru)return zi('Încă lucrez. Așteaptă puțin.');st.lucru=true;try{zi('Se pregătește modelul…');const o={g:c$('cpG').value,key:+c$('cpK').value,gam:c$('cpS').value,bpm:+c$('cpB').value,met:c$('cpV').value,tip:'cl',du:'s',rows:[['instrumental',Math.max(2,st[k].P)]],acc:[],tobe:'0',kit:c$('cpDk').value,den:40,tdb:0,duck:0,sem:7};if(f===1){o.mdlRit=st.rit;o.cinel=c$('cpH').checked}else o.mel={ins:c$('cpLi').value,cont:'arc',unde:'tot',den:40,oct:+c$('cpLo').value,db:0,mdl:st.mel};cant((await cpFa(o)).b);zi('Ascult modelul.')}catch(e){console.error(e);zi('Nu am putut reda modelul: '+e.message)}finally{st.lucru=false}}});
 c$('cpWv').onclick=()=>{const t=c$('cpW').value.trim();if(!t)return zi('Încă nu ai scris nimic.');const w=noteScrise(t),m=(w.spus.length?'Am înțeles: '+w.spus.join('; ')+'. ':'')+w.err.join(' ');scrie('cpWi',m);zi(m)};
 c$('cpG').value='man';optG();
@@ -4224,7 +4303,7 @@ function upd(){if(!st)return;const p=N.tn.parameters;p.get('tune').value=V('tune
  const w=V('warm')/25;if(w!==N.w){N.w=w;N.ws.curve=w?Float32Array.from({length:1025},(_,i)=>{const x=i/512-1;return Math.tanh((1+w)*x)/Math.tanh(1+w)}):null}N.lo.gain.value=V('low');N.mi.gain.value=V('mid');N.hi.gain.value=V('high');N.cp.ratio.value=pr?Math.max(4,1+V('comp')/15):1+V('comp')/15;N.cp.threshold.value=pr?Math.min(-26,-V('comp')*.4):-V('comp')*.4;N.hp.frequency.value=pr?130:80;if(N.mlo)N.mlo.gain.value=pr?-6:0;N.vb.gain.value=V('vib')/100*.6;N.ph.gain.value=V('pha')/110;N.amp.gain.value=10**(V('amp')/20);N.ab.gain.value=V('abs')/100*.6;N.h.forEach(h=>h.g.gain.value=$(h.k).checked?10**($('shv').value/20)*.7:0);N.rv.gain.value=V('rev')/120;N.ec.gain.value=V('echo')/150;N.db.gain.value=V('dbl')/120;N.mon.gain.value=$('sHp').checked||N.mode!=='live'?V('vg')/100:0;if(N.mel)N.mel.gain.value=V('mg')/100}
 $('sCtl').oninput=upd;['sPrt','sh3','sh4','sh7','sh12','shd'].forEach(i=>$(i).onchange=upd);$('shv').oninput=upd;$('sKey').insertAdjacentHTML('beforeend',NM.map((n,i)=>`<option value="${i}">${n}</option>`).join(''));$('sKey').onchange=$('sSc').onchange=upd;let raw=null,rawC=[],used0=null;$('sHp').onchange=upd;
 $('sPre').onchange=()=>{const p=PR[$('sPre').value];for(const k in C)if(!['vg','mg','lat'].includes(k))$('s_'+k).value=p[k]??C[k][3];upd();say('Efect: '+$('sPre').value,true)};
-$('sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mel=await dec(f);say('Melodia este pregătită.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
+$('sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mel=await dec(f);say('Melodia este pregătită.',true)}catch(x){say(decMsg(),true)}};
 function stop(){if(!st)return;try{src&&src.stop()}catch(e){}src=null;st.getTracks().forEach(t=>t.stop());st=null;N.s.disconnect();N.cap.port.onmessage=null;N.cap.disconnect();N.mon.disconnect();$('sRec').textContent='Înregistrează';if(N.rc){N.rc.port.onmessage=null;N.rc.disconnect();const n=rawC.reduce((a,c)=>a+c.length,0);if(n){raw=AC.createBuffer(1,n,AC.sampleRate);let o=0;for(const c of rawC){raw.getChannelData(0).set(c,o);o+=c.length}used0=N.used}}else try{N.s.stop()}catch(e){}if(N.mode!=='loop')render();else say('Am oprit ascultarea.',true)}
 async function render(){const n=chunks.reduce((a,c)=>a+c.length,0);if(!n)return;const sr=AC.sampleRate,v=AC.createBuffer(1,n,sr),d=v.getChannelData(0);let o=0;for(const c of chunks){d.set(c,o);o+=c.length}
  const m=N.used,off=V('lat')/1000,c=new OfflineAudioContext(2,n,sr),lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.connect(c.destination);
@@ -4379,7 +4458,7 @@ const audio=['backing','jOrig','nOut','made','voice','xOut','xBaza'],difera=(a,b
 let un=[],re=[],ult=iau(),cand=null,clic=0;
 const eticheta=e=>e?e.nume:'';
 const arata=()=>{for(const b of document.querySelectorAll('[data-undo]')){const r=b.dataset.undo==='re',l=r?re:un,gol=!l.length;b.setAttribute('aria-disabled',gol);b.textContent=(r?'Refă':'Anulează ultima acțiune')+(gol?'':': '+eticheta(l[l.length-1]))}};
-const adauga=e=>{un.push(e);let n=0;for(let i=un.length-1;i>=0;i--)if(un[i].tip==='audio'&&++n>MAX){un.splice(0,i+1);break}if(un.length>60)un.shift();re=[];arata()};
+const adauga=e=>{un.push(e);let n=0;for(let i=un.length-1;i>=0;i--)if(un[i].tip==='audio'&&++n>(tel&&backing&&backing.duration>120?1:MAX)){un.splice(0,i+1);break}if(un.length>60)un.shift();re=[];arata()};
 // verific de două ori pe secundă dacă s-a schimbat sunetul sau analiza; o consemnez abia când s-a așezat
 setInterval(()=>{const c=iau();if(!difera(c,ult)){cand=null;return}if(!cand||difera(c,cand)){cand=c;return}
  const v=un[un.length-1],nm=c.an&&(!ult.an||c.an.J!==ult.an.J)?'analiza piesei':c.voice!==ult.voice?'înregistrarea vocii':c.nume||'schimbarea sunetului';
@@ -4415,43 +4494,48 @@ window.__strict={aranjament,iau,get un(){return un},get re(){return re},get S(){
 <script>
 (()=>{
 // analiză pe felii: fn primește spectrele (stânga, dreapta) ale fiecărei felii și le modifică
-async function spec(L,R,fn){const N=2048,H=512,n=L.length,a=new Float32Array(n),b=new Float32Array(n),w=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));
+// q.out: unde scriu rezultatul (poate fi chiar L și R: scriu doar ce nu mai citesc); q.fara: doar analiză, fără rezultat; q.sub: lucrez pe L și R minus acestea
+async function spec(L,R,fn,q={}){const N=2048,H=512,n=L.length,U=q.sub,fara=q.fara,[a,b]=fara?[]:q.out||[new Float32Array(n),new Float32Array(n)],A=new Float32Array(N),B=new Float32Array(N),w=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/N));
  for(let p=-N+H,f=0;p<n;p+=H,f++){const lr=new Float64Array(N),li=new Float64Array(N),rr=new Float64Array(N),ri=new Float64Array(N);
-  for(let i=0;i<N;i++){const j=p+i;if(j>=0&&j<n){lr[i]=L[j]*w[i];rr[i]=R[j]*w[i]}}fft(lr,li);fft(rr,ri);fn(lr,li,rr,ri,p);
-  for(let k=1;k<N/2;k++){lr[N-k]=lr[k];li[N-k]=-li[k];rr[N-k]=rr[k];ri[N-k]=-ri[k]}fft(lr,li,true);fft(rr,ri,true);
-  for(let i=0;i<N;i++){const j=p+i;if(j>=0&&j<n){a[j]+=lr[i]*w[i]/1.5;b[j]+=rr[i]*w[i]/1.5}}if(f%200===0)await tick(0)}
+  for(let i=0;i<N;i++){const j=p+i;if(j>=0&&j<n){lr[i]=(U?Math.fround(L[j]-U[0][j]):L[j])*w[i];rr[i]=(U?Math.fround(R[j]-U[1][j]):R[j])*w[i]}}fft(lr,li);fft(rr,ri);fn(lr,li,rr,ri,p);
+  if(!fara){for(let k=1;k<N/2;k++){lr[N-k]=lr[k];li[N-k]=-li[k];rr[N-k]=rr[k];ri[N-k]=-ri[k]}fft(lr,li,true);fft(rr,ri,true);
+   for(let i=0;i<N;i++){A[i]+=lr[i]*w[i]/1.5;B[i]+=rr[i]*w[i]/1.5}
+   for(let i=0;i<H;i++){const j=p+i;if(j>=0&&j<n){a[j]=A[i];b[j]=B[i]}}A.copyWithin(0,H);A.fill(0,N-H);B.copyWithin(0,H);B.fill(0,N-H)}if(f%200===0)await tick(0)}
  return[a,b]}
 window.__spec=spec;
 // ===== Restaurare spectrală după scoaterea vocii =====
 // Acolo unde a fost voce, benzile de frecvență ale instrumentelor scad puțin față de clipele fără voce din jur; de aici vine sunetul înfundat.
 // Pentru fiecare bandă aflu nivelul instrumentelor din clipele curate din apropiere (±1,5 s) și îl refac, cu cel mult câțiva decibeli, doar unde a fost voce. Atacurile (tobe, corzi) primesc puțin înapoi din vârf.
 // A = negativul (două canale), W = vocea găsită (două canale), put = 1 naturală, 2 puternică
-window.restaur=async(A,W,sr,put)=>{if(!put||!window.__spec)return A;const N=2048,K=1025,F=[120,170,240,330,450,600,800,1050,1400,1850,2450,3200,4200,5500,7200,9500,14000],B=F.slice(0,-1).map((f,i)=>[Math.max(1,Math.round(f*N/sr)),Math.min(K-1,Math.round(F[i+1]*N/sr))]),nb=B.length,Ea=[],Ev=[];
+// peLoc: W este melodia întreagă (vocea = melodia minus A), iar rezultatul se scrie peste A, ca să nu fac alte copii
+window.restaur=async(A,W,sr,put,peLoc)=>{if(!put||!window.__spec)return A;const N=2048,K=1025,F=[120,170,240,330,450,600,800,1050,1400,1850,2450,3200,4200,5500,7200,9500,14000],B=F.slice(0,-1).map((f,i)=>[Math.max(1,Math.round(f*N/sr)),Math.min(K-1,Math.round(F[i+1]*N/sr))]),nb=B.length,Ea=[],Ev=[];
  const en=(r,i)=>B.map(([a,z])=>{let e=0;for(let k=a;k<z;k++)e+=r[k]*r[k]+i[k]*i[k];return e});
- await window.__spec(A[0],A[1],(lr,li,rr,ri)=>{const a=en(lr,li),b=en(rr,ri);Ea.push(a.map((x,q)=>10*Math.log10(x+b[q]+1e-9)))});await window.__spec(W[0],W[1],(lr,li,rr,ri)=>{const a=en(lr,li),b=en(rr,ri);Ev.push(a.map((x,q)=>10*Math.log10(x+b[q]+1e-9)))});
+ await window.__spec(A[0],A[1],(lr,li,rr,ri)=>{const a=en(lr,li),b=en(rr,ri);Ea.push(a.map((x,q)=>10*Math.log10(x+b[q]+1e-9)))},{fara:1});await window.__spec(W[0],W[1],(lr,li,rr,ri)=>{const a=en(lr,li),b=en(rr,ri);Ev.push(a.map((x,q)=>10*Math.log10(x+b[q]+1e-9)))},{fara:1,sub:peLoc?A:null});
  const n=Ea.length,R=Math.round(1.5*sr/512),mx=put>1?4.5:3,kk=put>1?.7:.5,G=Array.from({length:n},()=>new Float32Array(nb));
  for(let q=0;q<nb;q++){const w=new Float64Array(n),s=new Float64Array(n+1),t=new Float64Array(n+1),m=new Float64Array(n);let y=Ea[0][q];for(let i=0;i<n;i++){y+=.12*(Ea[i][q]-y);m[i]=y;const v=1/(1+10**((Ea[i][q]-Ev[i][q])/10));w[i]=(1-v)**3;if(Ea[i][q]<-60)w[i]=0;s[i+1]=s[i]+w[i];t[i+1]=t[i]+w[i]*y}
   let g=0;for(let i=0;i<n;i++){const a=Math.max(0,i-R),z=Math.min(n,i+R),c=s[z]-s[a],v=1-Math.cbrt(w[i]);let d=0;if(c>8&&Ea[i][q]>-60&&F[q]<5500)d=Math.max(0,Math.min(mx,kk*((t[z]-t[a])/c-m[i])))*v;g+=.08*(d-g);G[i][q]=g}
   if(F[q]>=1800)for(let i=3;i<n;i++){const f=Ea[i][q]-Math.max(Ea[i-1][q],Ea[i-2][q],Ea[i-3][q]);if(f>5&&Ev[i][q]<Ea[i][q])G[i][q]+=Math.min(put>1?1.8:1,(f-5)*.2)}}
- let f=0;return window.__spec(A[0],A[1],(lr,li,rr,ri)=>{const g=G[f++]||G[n-1];let q=0;for(let k=B[0][0];k<K;k++){while(q<nb-1&&k>=B[q][1])q++;const c=(B[q][0]+B[q][1])/2,j=k<c?Math.max(0,q-1):Math.min(nb-1,q+1),cj=(B[j][0]+B[j][1])/2,u=j===q?0:Math.min(1,Math.abs(k-c)/Math.abs(cj-c)),db=g[q]*(1-u)+g[j]*u;if(db<.01)continue;const l=10**(db/20);lr[k]*=l;li[k]*=l;rr[k]*=l;ri[k]*=l}})};
+ let f=0;return window.__spec(A[0],A[1],(lr,li,rr,ri)=>{const g=G[f++]||G[n-1];let q=0;for(let k=B[0][0];k<K;k++){while(q<nb-1&&k>=B[q][1])q++;const c=(B[q][0]+B[q][1])/2,j=k<c?Math.max(0,q-1):Math.min(nb-1,q+1),cj=(B[j][0]+B[j][1])/2,u=j===q?0:Math.min(1,Math.abs(k-c)/Math.abs(cj-c)),db=g[q]*(1-u)+g[j]*u;if(db<.01)continue;const l=10**(db/20);lr[k]*=l;li[k]*=l;rr[k]*=l;ri[k]*=l}},peLoc?{out:A}:{})};
 const buf=(a,b)=>{const o=AC.createBuffer(2,a.length,AC.sampleRate);o.copyToChannel(a,0);o.copyToChannel(b,1);return o};
 const two=x=>[x.getChannelData(0),x.getChannelData(x.numberOfChannels>1?1:0)];
-let xSrc=null,xOut=null,work=false,xErr='',xMt=false;const xStare=()=>xMt?'Încă mut negativul în altă gamă. Te anunț când e gata. ':'Încă scot vocea'+(SEPP?', am ajuns la '+SEPP+' la sută':', pregătesc separarea')+'. Te anunț când e gata. ';
+let xPend=null,xSrc=null,xOut=null,work=false,xErr='',xMt=false;const xStare=()=>xMt?'Încă mut negativul în altă gamă. Te anunț când e gata. ':'Încă scot vocea'+(SEPP?', am ajuns la '+SEPP+' la sută':', pregătesc separarea')+'. Te anunț când e gata. ';
 $('xMb').onclick=$('sepGo').onclick=()=>MOD.p?say('Separatorul se descarcă deja.',true):MOD.descarca();
-$('xMc').onclick=()=>MOD.curata();$('xMk').onclick=async()=>{const t='Studio audio accesibil, detalii separator\n'+navigator.userAgent+'\n'+await MOD.spatiuText()+'\n'+MOD.jur().join('\n');try{await navigator.clipboard.writeText(t);say('Am copiat detaliile. Le poți lipi într-un mesaj.',true)}catch(e){say('Browserul nu m-a lăsat să copiez.',true)}};
-if(APP){['xMc','xMj','xMd','xMb','sepH','sepI','sepGo'].forEach(k=>$(k).remove())}else setTimeout(()=>MOD.arata(),1500);
+$('xMc').onclick=()=>MOD.curata();$('xMk').onclick=async()=>{const t='Studio audio accesibil, detalii separator\n'+navigator.userAgent+'\n'+(APP?'':await MOD.spatiuText()+'\n')+Object.values(CAD.disp()).join('; ')+'\n'+(CAD.rezumat().join('\n')||'Nicio cădere a paginii.')+'\n'+MOD.jur().join('\n');try{await navigator.clipboard.writeText(t);say('Am copiat detaliile. Le poți lipi într-un mesaj.',true)}catch(e){say('Browserul nu m-a lăsat să copiez.',true)}};
+CAD.arata=()=>{const n=CAD.n(),d=CAD.disp(),z=CAD.rezumat();$('xMi').hidden=$('xMi2').hidden=n<2;$('xMi2').textContent='Separarea cu inteligență artificială este oprită, pentru că a închis pagina de mai multe ori. „Scoate vocea” folosește metoda simplă.';$('xMd2').textContent='Dispozitiv: '+d.dv+'. Sistem raportat de browser: '+d.os+'. Browser: '+d.br+'.'+(z.length?' Căderi ale paginii:':' Nicio cădere a paginii.');$('xMr').replaceChildren(...z.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));MOD.scrieJur()};
+$('xMi').onclick=()=>{CAD.scrie('sepRau',{n:1,p:CAD.rau().p,t:Date.now()});CAD.arata();MOD.nota('separarea cu inteligență artificială a fost pornită din nou, la cerere');say('Bine, încerc din nou cu inteligența artificială, în modul economic. Închide celelalte aplicații, apoi apasă Scoate vocea.',true);$('xGo').focus()};CAD.arata();
+if(APP)$('xMs').remove();if(APP){['xMc','xMd','xMb','sepH','sepI','sepGo'].forEach(k=>$(k).remove())}else setTimeout(()=>MOD.arata(),1500);
 window.__rz=window.__rz||{};window.__rz.n4={are:()=>work?null:xOut,st(){xOut=xBaza=xGm=xDes=xB=null;xSt=0;xArata()}};
-const xIa=async(f,t)=>{try{xSrc=await dec(f);MEL.pune(f);if(!work){xOut=null;xErr=''}say(t||'Melodia este încărcată. Acum apasă Scoate vocea.',true);MOD.singur()}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};$('xF').onchange=e=>{const f=e.target.files[0];if(f)xIa(f)};
+const xIa=async(f,t)=>{xPend=null;try{xSrc=null;MEL.pune(f);xSrc=await dec(f);if(!work){xOut=null;xErr=''}say(t||'Melodia este încărcată. Acum apasă Scoate vocea.',true);MOD.singur()}catch(x){say(decMsg(),true)}};$('xF').onchange=e=>{const f=e.target.files[0];if(f)xIa(f)};
 let xB=null,xBn='',xBl=false;
-const xPlus=async()=>{xBn='';const o=xB.o;if(!$('xBk').checked)return o;if(!xB.v){xBn=' Vocile de fundal nu s-au putut păstra separat, pentru că am folosit metoda simplă.';return o}if(!xB.bk){etapa('despart vocile de fundal');const r=await window.vociFundal(xB.v[0],xB.v[1],xB.sr);xB.bk=r.c;xB.rel=r.rel}
- if(xB.rel<-30){xBn=' Nu am găsit voci de fundal spre margini. Dacă există, sunt la mijloc, ca vocea principală, și nu le pot despărți.';return o}const g=+$('xBv').value/100;xBn=' Vocile de fundal sunt păstrate, la '+$('xBv').value+' la sută.';return o.map((x,c)=>x.map((v,i)=>v+g*xB.bk[c][i]))};
+const xPlus=async()=>{xBn='';const o=xB.o;if(!$('xBk').checked)return o;if(!xB.v&&!xB.bk&&xB.re){const r=await xB.re();if(r)xB.v=two(r.acapela)}if(!xB.v&&!xB.bk){xBn=' Vocile de fundal nu s-au putut păstra separat, pentru că am folosit metoda simplă.';return o}if(!xB.bk){etapa('despart vocile de fundal');const r=await window.vociFundal(xB.v[0],xB.v[1],xB.sr);xB.bk=r.c;xB.rel=r.rel;if(xB.re)xB.v=null}
+ if(xB.rel<-30){xBn=' Nu am găsit voci de fundal spre margini. Dacă există, sunt la mijloc, ca vocea principală, și nu le pot despărți.';return o}const g=+$('xBv').value/100*xB.k;xBn=' Vocile de fundal sunt păstrate, la '+$('xBv').value+' la sută.';return o.map((x,c)=>x.map((v,i)=>v+g*xB.bk[c][i]))};
 const xRe=async()=>{if(!xB||!xBaza||xBl||work)return;xBl=work=true;try{let k;const cum=()=>$('xBk').checked+'|'+$('xBv').value;do{k=cum();const o=await xPlus(),b=buf(o[0],o[1]),s=xSt,at=$('pl').currentTime||0;norm(b);xBaza=b;xDes=null;xSt=0;if(s){xMt=true;$('xTs').value=String(s);await xAplica()}else{xOut=b;backing=b;jOrig=b;fromC=false;playBuf(b,at)}}while(k!==cum());say(xBn.trim()||'Negativul este fără vocile de fundal.',true)}catch(e){console.warn('xBk',e);say('Nu am reușit să schimb vocile de fundal.',true)}finally{xBl=work=xMt=false;etapa('')}};
 {const t=()=>$('xBv').setAttribute('aria-valuetext',$('xBv').value+' la sută');t();$('xBv').oninput=t;$('xBv').onchange=xRe;$('xBk').onchange=()=>{$('xBw').hidden=!$('xBk').checked;if(xB&&xBaza)xRe();else say($('xBk').checked?'Păstrez vocile de fundal. Volumul lor se alege mai jos.':'Scot toate vocile.')}}
-window.N4={incarca:(f,t)=>xIa(f,t),ia:()=>[xOut,xBaza],pune:(a,b)=>{xOut=a;xBaza=b},lucru:()=>work};
-$('xGo').onclick=async()=>{const s=xSrc||(backing===xOut&&xBaza&&xSt?xBaza:backing);if(!s)return say('Mai întâi alege o melodie.',true);if(work)return say(xStare()+'Nu trebuie să apeși din nou.',true);work=true;SEPP=0;xOut=null;xErr='';xBaza=xGm=xDes=null;xSt=0;xB=null;xBn='';
+window.N4={incarca:(f,t)=>xIa(f,t),amana:f=>{xPend=f;xSrc=null},ia:()=>[xOut,xBaza],pune:(a,b)=>{xOut=a;xBaza=b},lucru:()=>work};
+$('xGo').onclick=async()=>{if(xPend&&!work){const f=xPend;xPend=null;say('Citesc melodia.',true);try{xSrc=await dec(f)}catch(e){return say(decMsg(),true)}}const s=xSrc||(backing===xOut&&xBaza&&xSt?xBaza:backing);if(!s)return say('Mai întâi alege o melodie.',true);if(work)return say(xStare()+'Nu trebuie să apeși din nou.',true);work=true;lucruStart();SEPP=0;xOut=null;xErr='';xBaza=xGm=xDes=null;xSt=0;xB=null;xBn='';
  try{const P=+$('xP').value,[L,R]=two(s);say('Scot vocea. Poate dura câteva minute. Nu închide pagina.',true);
   let ai=null,op=false;try{if(await aiPing()){ai=await aiSep(s);op=!ai&&SEPX}}catch(e){console.warn('xGo',e)}if(op){xErr='Ai oprit separarea.';return say('Am oprit separarea. Melodia a rămas cum era. Dacă apeși din nou Scoate vocea, continui de unde ai rămas.',true)}
-  let o;if(ai){ // scad vocea găsită și șterg și resturile ei
+  if(ai)CAD.bine();lucruFaza(ai?'final':'simplu',100);const xN=AC.createBuffer(2,s.length,s.sampleRate);let o;if(ai){ // scad vocea găsită și șterg și resturile ei
    const [vl,vr]=two(ai.acapela),N=2048,w=i=>.5-.5*Math.cos(2*Math.PI*i/N);
    // A = melodia minus vocea găsită de model. Restul mic de voce din A se micșorează cu g = |A|² / (|A|² + β·|V|²), unde V este vocea găsită.
    // Măsurat pe o melodie cu vocea cunoscută: filtrul vechi (β 2,5) cobora și acordurile cu până la 7 dB și strica negativul cu 3,5 dB. Acum β este mic, energia se netezește
@@ -4465,14 +4549,15 @@ $('xGo').onclick=async()=>{const s=xSrc||(backing===xOut&&xBaza&&xSt?xBaza:backi
     ST.forEach((q,c)=>{const xr=c?rr:lr,xi=c?ri:li,m=q.n++?.6:0;for(let i=0;i<N;i++){re[i]=(q.v[p+i]||0)*W1[i];im[i]=0}fft(re,im);
      for(let k=0;k<K;k++){xr[k]-=re[k];xi[k]-=im[k];q.ta[k]=m*q.ta[k]+(1-m)*(xr[k]*xr[k]+xi[k]*xi[k]);q.tv[k]=m*q.tv[k]+(1-m)*(re[k]*re[k]+im[k]*im[k])}
      net(q.ta,pa);net(q.tv,pv);for(let k=0;k<K;k++)G[k]=k<k0?1:pa[k]/(pa[k]+be*pv[k]+1e-12);
-     for(let k=k0;k<K-1;k++){const g=Math.max(pr,(G[k-1]+2*G[k]+G[k+1])/4);xr[k]*=g;xi[k]*=g}})})}
+     for(let k=k0;k<K-1;k++){const g=Math.max(pr,(G[k-1]+2*G[k]+G[k+1])/4);xr[k]*=g;xi[k]*=g}})},{out:two(xN)})}
   else{if(s.numberOfChannels<2)return say(xErr='Separarea cu inteligență artificială nu a mers, iar metoda simplă nu poate lucra pe această melodie, pentru că are un singur canal, nu stereo. Verifică internetul și apasă din nou Scoate vocea.',true);
    const hz=s.sampleRate/2048;o=await spec(L,R,(lr,li,rr,ri)=>{for(let k=Math.ceil(130/hz);k<Math.min(1025,14000/hz);k++){
-    const pl=lr[k]*lr[k]+li[k]*li[k],pr=rr[k]*rr[k]+ri[k]*ri[k],sim=Math.max(0,2*(lr[k]*rr[k]+li[k]*ri[k])/(pl+pr+1e-12)),m=Math.min(1,sim**(6/P)),cr=(lr[k]+rr[k])/2*m,ci=(li[k]+ri[k])/2*m;lr[k]-=cr;li[k]-=ci;rr[k]-=cr;ri[k]-=ci}})}
-  const rf=+$('xR').value;if(rf)try{etapa('refac sunetul instrumentelor');o=await restaur(o,[L.map((x,i)=>x-o[0][i]),R.map((x,i)=>x-o[1][i])],s.sampleRate,rf)}catch(e){console.warn('restaur',e)}
-  xB={o,v:ai?two(ai.acapela):null,sr:s.sampleRate,bk:null};try{o=await xPlus()}catch(e){console.warn('xBk',e);xBn=' Nu am reușit să păstrez vocile de fundal.'}
-  xOut=buf(o[0],o[1]);norm(xOut);backing=xOut;jOrig=xOut;fromC=false;xBaza=xOut;xGama();let xg=xBn;if(+$('xTs').value)try{xMt=true;await xAplica();xg+=' Negativul este mutat în '+xNume(xMut(xGm,xSt))+', '+xSem(xSt)+'.'}catch(e){console.warn('xTs',e);xg+=' Nu am reușit să îl mut în altă gamă.';playBuf(xOut)}finally{xMt=false}else playBuf(xOut);say(ai?'Gata, vocea este scoasă, cu inteligența artificială. Ascultă rezultatul, apoi apasă Salvează negativul.'+xg:'Gata, dar cu metoda simplă, deci poate rămâne puțin din voce. '+(SEPMOTIV?'Motivul: '+SEPMOTIV:'')+' Ascultă rezultatul, apoi apasă Salvează negativul.'+xg,true)
- }catch(e){console.warn('xGo',e);say(xErr='Melodia nu a putut fi prelucrată. Încearcă una mai scurtă.',true)}finally{work=false;etapa('')}};
+    const pl=lr[k]*lr[k]+li[k]*li[k],pr=rr[k]*rr[k]+ri[k]*ri[k],sim=Math.max(0,2*(lr[k]*rr[k]+li[k]*ri[k])/(pl+pr+1e-12)),m=Math.min(1,sim**(6/P)),cr=(lr[k]+rr[k])/2*m,ci=(li[k]+ri[k])/2*m;lr[k]-=cr;li[k]-=ci;rr[k]-=cr;ri[k]-=ci}},{out:two(xN)})}
+  const rf=+$('xR').value;if(rf)try{etapa('refac sunetul instrumentelor');await restaur(o,[L,R],s.sampleRate,rf,true)}catch(e){console.warn('restaur',e)}
+  // pe telefon nu țin vocea în memorie după aceea: dacă bifezi vocile de fundal, o iau de pe disc
+  xB={o:TELF?o:o.map(x=>x.slice()),k:1,v:ai&&(!TELF||$('xBk').checked)?two(ai.acapela):null,re:ai&&TELF?()=>aiSep(s,'Vocile de fundal'):null,sr:s.sampleRate,bk:null};if(TELF){ai=ai?1:null;aiMem.clear()}try{o=await xPlus()}catch(e){console.warn('xBk',e);xBn=' Nu am reușit să păstrez vocile de fundal.'}
+  xOut=o===xB.o?xN:buf(o[0],o[1]);{const pk=norm(xOut);if(TELF&&xOut===xN&&pk>0)xB.k=.9/pk}backing=xOut;jOrig=xOut;fromC=false;xBaza=xOut;xGama();let xg=xBn;if(+$('xTs').value)try{xMt=true;await xAplica();xg+=' Negativul este mutat în '+xNume(xMut(xGm,xSt))+', '+xSem(xSt)+'.'}catch(e){console.warn('xTs',e);xg+=' Nu am reușit să îl mut în altă gamă.';playBuf(xOut)}finally{xMt=false}else playBuf(xOut);say(ai?'Gata, vocea este scoasă, cu inteligența artificială. Ascultă rezultatul, apoi apasă Salvează negativul.'+xg:'Gata, dar cu metoda simplă, deci poate rămâne puțin din voce. '+(SEPMOTIV?'Motivul: '+SEPMOTIV:'')+' Ascultă rezultatul, apoi apasă Salvează negativul.'+xg,true);if(!ai)CAD.arata()
+ }catch(e){console.warn('xGo',e);say(xErr='Melodia nu a putut fi prelucrată. Încearcă una mai scurtă.',true)}finally{work=false;lucruGata();etapa('')}};
 $('xSv').onclick=()=>work?say(xStare()+'Abia atunci apasă Salvează negativul.',true):xOut?dl(xNf(),xOut):say(xErr?'Nu am ce salva. '+xErr:'Mai întâi apasă Scoate vocea.',true);
 // ===== Negativul în altă gamă =====
 // Tobele nu au gamă: le despart de restul (drumsOut), mut doar instrumentele, cu vocoderul de fază, apoi le pun la loc neatinse. Așa loviturile rămân clare și exact pe loc.
@@ -4502,7 +4587,7 @@ let ext=null,gataV=0,orig=null,mus=null,url=null,src=null,rec=null,busy=false;
 window.__rz=window.__rz||{};window.__rz.n5={are:()=>orig,st(){stop();if(url)URL.revokeObjectURL(url);url=null;vid.removeAttribute('src');vid.load();orig=ext=mus=null;gataV=0;$('vF').value='';$('vS').value='';$('vM').value=''}};
 $('vF').onchange=async e=>{const f=e.target.files[0];if(!f)return;stop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);vid.src=url;orig=null;ext=null;gataV=0;$('vS').value='';$('v_sy').value=0;say('Citesc sunetul videoclipului.',true);try{orig=await dec(f);say('Videoclipul este pregătit.',true)}catch(x){say('Videoclipul este încărcat, dar nu am găsit sunet pe care să-l citesc. Poți adăuga muzică.',true)}gataV=1;if($('vS').files[0])$('vS').onchange()};
 const potr=()=>{if(!ext||!orig)return false;const sr=44100,r=findLag(resamp(mono(ext),ext.sampleRate,sr),resamp(mono(orig),orig.sampleRate,sr),sr);if(!r||r.q<.03)return false;const ms=Math.round(-r.lag/sr*1000);if(Math.abs(ms)>3000)return false;$('v_sy').value=ms;return true};
-$('vS').onchange=async()=>{const f=$('vS').files[0];if(!f){ext=null;$('v_sy').value=0;return}say('Citesc sunetul și îl potrivesc cu imaginea.',true);try{ext=await dec(f);await tick();say(potr()?'Sunetul este potrivit cu imaginea. Dacă tot nu se potrivește, folosește glisorul „Potrivirea sunetului cu imaginea”.':'Sunetul este încărcat, dar nu am putut găsi singur potrivirea. Folosește glisorul „Potrivirea sunetului cu imaginea”.',true)}catch(x){ext=null;say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}};
+$('vS').onchange=async()=>{const f=$('vS').files[0];if(!f){ext=null;$('v_sy').value=0;return}say('Citesc sunetul și îl potrivesc cu imaginea.',true);try{ext=await dec(f);await tick();say(potr()?'Sunetul este potrivit cu imaginea. Dacă tot nu se potrivește, folosește glisorul „Potrivirea sunetului cu imaginea”.':'Sunetul este încărcat, dar nu am putut găsi singur potrivirea. Folosește glisorul „Potrivirea sunetului cu imaginea”.',true)}catch(x){ext=null;say(decMsg(),true)}};
 const repara=b=>{const C=[...Array(Math.min(2,b.numberOfChannels))].map((_,c)=>SP.declip(b.getChannelData(c)).x.slice());if(C[1]&&SP.cor(C[0],C[1])<-.5)C[1]=C[1].map(x=>-x);const o=AC.createBuffer(C.length,b.length,b.sampleRate);C.forEach((x,c)=>o.copyToChannel(x,c));return o};
 $('vM').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mus=await dec(f);say('Muzica este pregătită.',true)}catch(x){say('Nu am putut citi muzica.',true)}};
 async function clean(b){const ec=V('ec')/100,nz=V('nz')/100;if(!ec&&!nz)return b;const [L,R]=two(b),H=[],fl=[new Float64Array(1025).fill(1e9),new Float64Array(1025).fill(1e9)],sm=[[],[]];
@@ -4550,7 +4635,7 @@ rfetch=async(u,o)=>{if(FISIER&&/resurse\/instrumente\/|smpldsnds\.github\.io\//.
 const ALL=['acoustic_grand_piano','accordion','violin','clarinet','dulcimer','electric_bass_finger','acoustic_guitar_nylon','electric_guitar_clean','alto_sax','trumpet','pan_flute','string_ensemble_1','drawbar_organ','electric_piano_1','lead_2_sawtooth','pad_2_warm','synth_bass_1','harmonica','cello','flute','oboe','tenor_sax','trombone','tuba','french_horn','brass_section','acoustic_guitar_steel','distortion_guitar','acoustic_bass','banjo','xylophone','marimba','vibraphone','kalimba','bagpipe','choir_aahs'];
 // Deschis ca fișier: la prima deschidere descarc singur, în fundal, toate instrumentele noi (cam 55 MB) și le țin minte.
 // Data viitoare descarc doar ce lipsește (de exemplu instrumente adăugate între timp pe site). Aplicația se poate folosi în timpul descărcării.
-if(FISIER&&!APP)setTimeout(async()=>{const x=await insIdx();if(!x)return;const urls=[INSU+'tobe-acustice/kick.mp3'];
+if(FISIER&&!APP)setTimeout(async()=>{if(SIGUR)return;const x=await insIdx();if(!x)return;const urls=[INSU+'tobe-acustice/kick.mp3'];
  ['kick','snare','hatC','hatO','ride','clopot','crash','china','tom1','tom2','tom3','tom4'].forEach(k=>{urls.push(INSU+'tobe-acustice/'+k+'.mp3',INSU+'tobe-acustice/'+k+'-incet.mp3')});
  (x._f||[]).forEach(q=>urls.push(INSU+q));const seen=new Set();for(const v of Object.values(x)){if(!v||!v.d||seen.has(v.d))continue;seen.add(v.d);v.n.forEach(m=>urls.push(INSU+v.d+'/'+m+'.mp3'))}
  let have=new Set();try{have=new Set(await INSDB.keys())}catch(e){return}const lip=[...new Set(urls)].filter(u=>!have.has(u));if(!lip.length)return;
@@ -4779,7 +4864,7 @@ function dur(){const v=+$('nS').value,bpm=v>40?v:T[gen()];let n=0;for(let i=0;$(
 ['input','change'].forEach(e=>$('nDlg').addEventListener(e,dur));$('nOpen').addEventListener('click',dur);$('cm').addEventListener('click',()=>setTimeout(dur),true);dur();
 // cât durează negativul sau melodia, în secțiunile legate de ele
 const info=['a2','a14','n4'].map(id=>{const s=$(id).closest('section'),q=document.createElement('p');q.textContent='Durata: încă nu există un negativ sau o melodie.';s.querySelector('h2').after(q);
- s.addEventListener('change',async e=>{const f=e.target.type==='file'&&e.target.id!=='myF'&&e.target.files[0];if(!f)return;try{const b=await dec(f);q.textContent='Melodia aleasă durează '+min(b.duration)+'.';say(q.textContent,true)}catch(x){}});return q});
+ s.addEventListener('change',async e=>{const f=e.target.type==='file'&&e.target.id!=='myF'&&e.target.files[0];if(!f)return;try{const d=DECP&&DECP.f===f?(await DECP.p).duration:(await antetF(f)).d;if(!d)return;q.textContent='Melodia aleasă durează '+min(d)+'.';say(q.textContent,true)}catch(x){}});return q});
 let last=null;setInterval(()=>{if(backing&&backing!==last){last=backing;info.forEach(q=>q.textContent='Negativul sau melodia din aplicație durează '+min(backing.duration)+'.')}},1500);
 // dicționar pe înțelesul tuturor
 const D=[['Negativ',/negativ/i,'muzica fără voce, peste care cânți tu.'],['Pozitiv',/pozitiv/i,'melodia întreagă, cu voce și muzică.'],['Măsură',/măsur/i,'o bucățică de muzică în care numeri 1, 2, 3, 4. O strofă are de obicei 8 măsuri. Cu cât sunt mai multe, cu atât piesa e mai lungă.'],['Ritm sau tempo',/ritm|tempo/i,'cât de repede merge melodia, adică câte bătăi sunt într-un minut. 70 e lent, 130 e rapid.'],['Gen',/\bgen/i,'felul muzicii, de exemplu manele, pop sau baladă.'],['Notă de bază și gamă',/notă de bază|tonalit|gam[aă]/i,'nota în jurul căreia e făcută melodia și grupul de note folosite. Dacă nu știi, lasă Automat.'],['Strofă',/strof/i,'partea care spune povestea.'],['Refren',/refren/i,'partea care se repetă și se ține minte.'],['Returnelă',/returnel/i,'bucata în care cântă numai instrumentele.'],['Intro și final',/intro/i,'începutul și sfârșitul piesei.'],['Autotune',/autotune/i,'împinge vocea spre nota corectă.'],['Egalizator',/egaliz|sunete joase/i,'mărește sau micșorează sunetele groase, mijlocii și subțiri.'],['Compresor',/compresor/i,'apropie ca volum șoaptele de strigăte.'],['Reverb',/reverb/i,'sunetul unei săli mari.'],['Ecou',/ecou/i,'sunetul care se repetă.'],['Chorus, flanger, phaser',/chorus|flanger/i,'efecte care fac sunetul să pară mai multe voci sau să se legene.'],['Vibrato și tremolo',/tremolo|vibrato/i,'tremur al înălțimii, respectiv al volumului.'],['Lo-fi',/lo-fi/i,'sunet ca de aparat vechi.'],['De-esser',/sâsâit/i,'îndulcește sunetele s și ș.']];
@@ -5020,7 +5105,7 @@ async function useBuf(b,name,secId){const W=['Folosește-l ca negativ, adică mu
  <div hidden data-w="app"><label for="${k}t">Înregistrarea din aplicație</label><select id="${k}t"></select><button id="${k}u">Folosește înregistrarea aleasă</button></div>`;
  (sec.querySelector(':scope > h2 + details')||h).after(d);const sel=$(k),wt=d.querySelector('[data-w=tel]'),wa=d.querySelector('[data-w=app]');
  sel.onchange=()=>{wt.hidden=sel.value!=='tel';wa.hidden=sel.value!=='app';if(sel.value==='app'){$(k+'t').innerHTML=takes.map((t,i)=>`<option value="${i}">${t.n}, ${Math.round(t.v.duration)} secunde</option>`).join('')||'<option value="">Nu ai încă înregistrări</option>'}};
- $(k+'f').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Citesc fișierul.',true);try{const b=await dec(f);await useBuf(b,f.name,sid)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}e.target.value=''};
+ $(k+'f').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Citesc fișierul.',true);try{const b=await dec(f);await useBuf(b,f.name,sid)}catch(x){say(decMsg(),true)}e.target.value=''};
  $(k+'u').onclick=()=>{const t=takes[+$(k+'t').value];if(!t)return say('Nu ai încă înregistrări. Înregistrează-te întâi.',true);useBuf(t.v,t.n,sid)}});
 // ---------- 9. După „Importă audio din telefon”: „Ce vrei să faci cu fișierul ales” te duce direct în secțiunea aleasă ----------
 (()=>{const inp=document.getElementById('if');if(!inp)return;
@@ -5032,7 +5117,7 @@ async function useBuf(b,name,secId){const W=['Folosește-l ca negativ, adică mu
   const L=RT.filter(r=>document.getElementById(r[1])&&(r[1]!=='n5'||/^video\//.test(f.type))&&(!r[2]||document.getElementById(r[2])));
   const i=await popup('Ce vrei să faci cu fișierul ales',`<p>Ai importat ${f.name.replace(/[<>&]/g,'')}. Sunt ${L.length} opțiuni, prima este Modul automat. Alege secțiunea în care îl duc; fișierul intră acolo singur, iar ce ai lucrat până acum rămâne. Dacă închizi fereastra, rămâi aici.</p>`,L.map(r=>r[0]));
   if(i<0)return;const [,sec,id,role,mod]=L[i];
-  try{if(role){const b=await dec(f);if(role==='b'){backing=b;fromC=false}else{const mb=AC.createBuffer(1,b.length,b.sampleRate);mb.copyToChannel(mono(b),0);if(voice!==mb&&!(takes.length&&takes[takes.length-1].raw&&takes[takes.length-1].raw.length===mb.length)){takes.push({n:'Importat '+(takes.length+1),raw:mb,v:mb});tkUp()}voice=mb;voiceRaw=mb}}}catch(x){return say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}
+  try{if(role){const b=await dec(f);if(role==='b'){backing=b;fromC=false}else{const mb=AC.createBuffer(1,b.length,b.sampleRate);mb.copyToChannel(mono(b),0);if(voice!==mb&&!(takes.length&&takes[takes.length-1].raw&&takes[takes.length-1].raw.length===mb.length)){takes.push({n:'Importat '+(takes.length+1),raw:mb,v:mb});tkUp()}voice=mb;voiceRaw=mb}}}catch(x){return say(decMsg(),true)}
   goSec(sec);if(id==='npI'||id==='msF'){const d=$(id).closest('.fgrp');if(d&&window.wzGo)wzGo(sec,[...d.parentElement.querySelectorAll(':scope > .fgrp')].indexOf(d),false)}
    if(mod==='E')return setTimeout(()=>AE.deschide(role),120);
   if(mod==='A')return SPui.fisier(f,$('im').value);
@@ -5355,7 +5440,7 @@ const benzi=async b=>{const sr=b.sampleRate,n=Math.min(b.length,sr*60),r=[];for(
 $('msRm').onclick=()=>lucru(async()=>{const f=$('msRf').files[0];if(!f)return say('Alege întâi piesa de referință.',true);say('Compar sunetele. Așteaptă.',true);const c=await SP.mix({bk:neg(),lin:true,z:60});if(!c)return say('Adaugă întâi pistele, ca să am ce compara.',true);const a=await benzi(await dec(f)),x=await benzi(c),q=v=>cl(Math.round(v*1.6)/2,-6,6);M.b=cl(M.b+q((a[0]-a[1])-(x[0]-x[1])),-12,12);M.a=cl(M.a+q((a[2]-a[1])-(x[2]-x[1])),-12,12);arata('ms',M);say('Am potrivit tonul. Bas '+v1(M.b)+', aer '+v1(M.a)+' decibeli. Ascultă în buclă și ajustează după ureche.',true)});
 // ---------- masterizarea negativului ----------
 let npV=null,npN=null;
-$('npI').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Citesc fișierul.',true);try{SP.bucla(false);backing=await dec(f);jOrig=backing;fromC=false;say('Fișierul este acum negativul din aplicație.',true)}catch(x){say('Nu am putut citi fișierul. Încearcă mp3, m4a sau wav.',true)}e.target.value=''};
+$('npI').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Citesc fișierul.',true);try{SP.bucla(false);backing=await dec(f);jOrig=backing;fromC=false;say('Fișierul este acum negativul din aplicație.',true)}catch(x){say(decMsg(),true)}e.target.value=''};
 const lungeste=(b,p,k)=>{if(!p&&k<2)return b;const sr=b.sampleRate,x=Math.floor(sr*.02),n=b.length,s=Math.floor(p*sr),o=AC.createBuffer(b.numberOfChannels,s+k*n-(k-1)*x,sr);for(let c=0;c<b.numberOfChannels;c++){const y=o.getChannelData(c),d=b.getChannelData(c);for(let r=0;r<k;r++){const a=s+r*(n-x);for(let i=0;i<n;i++)y[a+i]+=d[i]*(r&&i<x?i/x:1)*(r<k-1&&i>=n-x?(n-1-i)/x:1)}}return o};
 $('npGo').onclick=()=>lucru(async()=>{if(!backing)return say('Nu ai încă un negativ în aplicație.',true);say('Masterizez negativul. Așteaptă.',true);const v=backing,r=await SP.mix({tr:[],bk:lungeste(v,0,+$('npX').value),m:NN,lin:true}),o=lungeste(r,+$('npL').value,1);npV=v;npN=o;backing=o;jOrig=o;fromC=false;$('npU').hidden=false;playBuf(o);$('npRes').textContent=SP.analiza(o).slice(0,2).join(' ');say('Gata. Negativul masterizat este acum negativul din aplicație.',true)});
 $('npU').onclick=()=>{if(!npV)return;SP.bucla(false);backing=npV;jOrig=npV;npV=npN=null;playBuf(backing);say('Am pus la loc negativul de dinainte.',true);$('npU').hidden=true;$('npGo').focus()};
